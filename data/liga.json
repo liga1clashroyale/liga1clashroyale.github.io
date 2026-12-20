@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-20T19:30:00Z",
+ "updatedAt": "2026-12-20T20:47:02Z",
  "season": {
   "number": 1,
   "name": "Temporada 1",
@@ -3095,11 +3095,11 @@
      "id": "xq8r7uqq",
      "p1": "#011",
      "p2": "#015",
-     "played": false,
-     "s1": 0,
-     "s2": 0,
-     "c1": 0,
-     "c2": 0,
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 1,
+     "c2": 2,
      "date": "",
      "time": ""
     },
