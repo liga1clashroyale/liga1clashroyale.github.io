@@ -1,0 +1,4025 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-20T19:30:00Z",
+ "season": {
+  "number": 1,
+  "name": "Temporada 1",
+  "start": "2026-11-29"
+ },
+ "players": [
+  {
+   "id": "#001",
+   "name": "Danilo",
+   "nick": "Joresclylson",
+   "city": "Saquarema",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#002",
+   "name": "Gabryel",
+   "nick": "Dr. Fanático",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#003",
+   "name": "Anthony",
+   "nick": "Anthony Patrick",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#004",
+   "name": "Filipe",
+   "nick": "Lp",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#005",
+   "name": "Douglas",
+   "nick": "Oborn",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#006",
+   "name": "Pedro",
+   "nick": "XxpedroscxX",
+   "city": "Saquarema",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#007",
+   "name": "Kauan",
+   "nick": "kauan",
+   "city": "Saquarema",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#008",
+   "name": "Caio",
+   "nick": "•Xim-Matrix•",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#009",
+   "name": "Davi",
+   "nick": "Satoro",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#010",
+   "name": "Patrick",
+   "nick": "Kira",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 1,
+   "photo": ""
+  },
+  {
+   "id": "#011",
+   "name": "Yuri",
+   "nick": "Thorloco",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#012",
+   "name": "Marcelo",
+   "nick": "Marcelo",
+   "city": "Campo Grande",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#013",
+   "name": "Wellinghton",
+   "nick": "Wellinghton!",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#014",
+   "name": "Vinícios",
+   "nick": "Vsprince",
+   "city": "Saquarema",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#015",
+   "name": "Bernardo",
+   "nick": "Bernardo",
+   "city": "Saquarema",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#016",
+   "name": "Samy Patrick",
+   "nick": "☢†SAMY†LAVA†☢",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#017",
+   "name": "Adrian",
+   "nick": "❤️ Adrian❤️",
+   "city": "",
+   "state": "",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#018",
+   "name": "Carlos",
+   "nick": "Carlinhosxz",
+   "city": "",
+   "state": "DF",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#019",
+   "name": "Riquelme",
+   "nick": "Riquelme_apenas",
+   "city": "Araruama",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  },
+  {
+   "id": "#020",
+   "name": "Felipe",
+   "nick": "Felipe",
+   "city": "Campo Grande",
+   "state": "RJ",
+   "division": 2,
+   "photo": ""
+  }
+ ],
+ "rounds": [
+  {
+   "division": 1,
+   "number": 1,
+   "start": "2026-11-29",
+   "end": "2026-12-05",
+   "matches": [
+    {
+     "id": "ucdkg09s",
+     "p1": "#003",
+     "p2": "#005",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 5,
+     "c2": 0,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Megacavaleiro · Evoluída",
+         "Flechas",
+         "Gangue de Goblins",
+         "Barril de Goblins",
+         "Dragão Infernal",
+         "Morcegos"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Mosqueteira · Evoluída",
+         "Destruidores de Muros",
+         "Foguete",
+         "Tronco",
+         "Mineiro",
+         "Cavaleiro"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Megacavaleiro · Evoluída",
+         "Flechas",
+         "Gangue de Goblins",
+         "Barril de Goblins",
+         "Dragão Infernal",
+         "Morcegos"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Cavaleiro · Evoluída",
+         "Foguete",
+         "Morteiro",
+         "Goblin com Dardo",
+         "Goblins",
+         "Tronco"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Porcos Reais",
+         "Mago de Gelo · Heróico",
+         "Valquíria · Evoluída",
+         "Arqueiras",
+         "Morcegos",
+         "Cabana de Goblins",
+         "Bola de Fogo",
+         "Tronco"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Cavaleiro · Evoluída",
+         "Foguete",
+         "Morteiro",
+         "Goblin com Dardo",
+         "Goblins",
+         "Tronco"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "0r0r60pw",
+     "p1": "#002",
+     "p2": "#007",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 4,
+     "c2": 2,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Guardas",
+         "Arqueiras",
+         "Flechas",
+         "Tesla",
+         "Morcegos"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Executor",
+         "Mago · Evoluída",
+         "Horda de Servos",
+         "Torre Inferno",
+         "Cemitério",
+         "Tornado",
+         "Corredor"
+        ]
+       }
+      },
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Guardas",
+         "Arqueiras",
+         "Flechas",
+         "Tesla",
+         "Morcegos"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Mago · Heróico",
+         "Bárbaros · Evoluída",
+         "Gigante Real",
+         "Dragão Infernal",
+         "Gelo",
+         "Executor",
+         "Torre Inferno"
+        ]
+       }
+      },
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Guardas",
+         "Arqueiras",
+         "Flechas",
+         "Tesla",
+         "Morcegos"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Executor",
+         "Mago · Evoluída",
+         "Horda de Servos",
+         "Torre Inferno",
+         "Cemitério",
+         "Tornado",
+         "Corredor"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "rlewv7qt",
+     "p1": "#008",
+     "p2": "#006",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 3,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Tesla · Evoluída",
+         "Carrinho de Canhão",
+         "Bola de Fogo",
+         "Corredor",
+         "Tronco",
+         "Espírito de Fogo"
+        ]
+       },
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Princesa · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Barril de Goblins · Evoluída",
+         "Goblins Lanceiros",
+         "Goblin com Dardo",
+         "Ronin",
+         "Canhão",
+         "Espírito de Gelo"
+        ]
+       }
+      },
+      {
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Rei Esqueleto",
+         "Arqueiras · Evoluída",
+         "Carrinho de Canhão",
+         "Corredor",
+         "Tronco",
+         "Bola de Fogo",
+         "Mago Elétrico"
+        ]
+       },
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Mineiro Bombado",
+         "Princesa",
+         "Servos",
+         "Esqueletos",
+         "Lápide",
+         "Zap"
+        ]
+       }
+      },
+      {
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Megacavaleiro · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A",
+         "Corredor",
+         "Tesla",
+         "Bola de Fogo",
+         "Tronco"
+        ]
+       },
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Princesa · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Barril de Goblins · Evoluída",
+         "Goblins Lanceiros",
+         "Goblin com Dardo",
+         "Ronin",
+         "Canhão",
+         "Espírito de Gelo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "eeaxusae",
+     "p1": "#004",
+     "p2": "#010",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 1,
+     "c2": 5,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "P.E.K.K.A · Evoluída",
+         "Príncipe das Trevas · Heróico",
+         "Bruxa · Evoluída",
+         "Lenhador",
+         "Espírito de Gelo",
+         "Tronco",
+         "Bola de Fogo",
+         "Tesla"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Recrutas Reais · Evoluída",
+         "Mosqueteira · Heróico",
+         "Valquíria · Evoluída",
+         "Príncipe",
+         "Gangue de Goblins",
+         "Barril de Esqueletos",
+         "Flechas",
+         "Bola de Neve"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Zap",
+         "Bombardeiro",
+         "Gigante · Heróico",
+         "Megasservo",
+         "Príncipe",
+         "Mineiro",
+         "Bola de Fogo",
+         "Príncipe das Trevas"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Lenhador · Evoluída",
+         "Balão · Heróico",
+         "Pequeno Príncipe",
+         "Flechas",
+         "Recrutas Reais",
+         "Pescador",
+         "Dragões Esqueleto",
+         "Bola de Neve"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro · Heróico",
+         "Exército de Esqueletos · Evoluída",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Tronco",
+         "Barril de Goblins",
+         "Goblin com Dardo"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Zap · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Megasservo · Heróico",
+         "Príncipe das Trevas",
+         "Príncipe",
+         "Veneno",
+         "Gigante",
+         "Espírito de Gelo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "brems92k",
+     "p1": "#001",
+     "p2": "#009",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 1,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Fornalha · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Cavaleiro · Evoluída",
+         "Cemitério",
+         "Esqueletos",
+         "Veneno",
+         "Cabana de Goblins",
+         "Barril de Bárbaro"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Bruxa · Evoluída",
+         "Bandida",
+         "Tronco",
+         "Mago de Gelo",
+         "Espírito de Gelo",
+         "Vinhas"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Bruxa · Evoluída",
+         "Lançador · Heróico",
+         "Bola de Neve · Evoluída",
+         "Cemitério",
+         "Eletrocutadores",
+         "Gigante",
+         "Flechas",
+         "Servos"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Bruxa · Evoluída",
+         "Bandida",
+         "Tronco",
+         "Mago de Gelo",
+         "Espírito de Gelo",
+         "Vinhas"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Cavaleiro · Heróico",
+         "Goblin com Dardo · Evoluída",
+         "Exército de Esqueletos",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Torre Inferno",
+         "Tronco"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Bruxa · Evoluída",
+         "Bandida",
+         "Tronco",
+         "Mago de Gelo",
+         "Espírito de Gelo",
+         "Vinhas"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 2,
+   "start": "2026-12-06",
+   "end": "2026-12-12",
+   "matches": [
+    {
+     "id": "m35x03qw",
+     "p1": "#003",
+     "p2": "#007",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 4,
+     "c2": 2,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Bárbaros de Elite · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Megasservo · Heróico",
+         "Golem",
+         "Bombardeiro",
+         "Bruxa Sombria",
+         "Zap",
+         "Flechas"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Bárbaros · Evoluída",
+         "Mago · Heróico",
+         "Espelho · Evoluída",
+         "Executor",
+         "Barril de Goblins",
+         "Fúria",
+         "Clone",
+         "Torre Inferno"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Megacavaleiro · Evoluída",
+         "Flechas",
+         "Gangue de Goblins",
+         "Barril de Goblins",
+         "Dragão Infernal",
+         "Morcegos"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Mago · Heróico",
+         "Espelho · Evoluída",
+         "Horda de Servos",
+         "Torre Inferno",
+         "Executor",
+         "Flechas",
+         "Corredor"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Morteiro · Evoluída",
+         "Carrinho de Canhão",
+         "Bola de Fogo",
+         "Gangue de Goblins",
+         "Patifes",
+         "Bárbaros"
+        ]
+       },
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Balão · Heróico",
+         "Bárbaros · Evoluída",
+         "Bruxa",
+         "Valquíria",
+         "Mago de Gelo",
+         "Barril de Esqueletos",
+         "Dragões Esqueleto"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "pwr242ci",
+     "p1": "#005",
+     "p2": "#006",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 5,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Valquíria · Evoluída",
+         "Destruidores de Muros",
+         "Gangue de Goblins",
+         "Goblin com Dardo",
+         "Flechas",
+         "Torre Inferno"
+        ]
+       },
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Pirotécnica · Evoluída",
+         "Barril de Goblins",
+         "Destruidores de Muros",
+         "Bola de Fogo",
+         "Espírito de Fogo",
+         "Tronco"
+        ]
+       }
+      },
+      {
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Goblin com Dardo · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Valquíria · Heróico",
+         "Bola de Fogo",
+         "Tronco",
+         "Morteiro",
+         "Cavaleiro",
+         "Barril de Goblins"
+        ]
+       },
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Mini P.E.K.K.A",
+         "Mago Elétrico · Heróico",
+         "Tesla · Evoluída",
+         "Espírito de Fogo",
+         "Ronin",
+         "Golem",
+         "Tronco",
+         "Bola de Fogo"
+        ]
+       }
+      },
+      {
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Canhão · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Morcegos",
+         "Gigante Servo",
+         "Cavaleiro",
+         "Relâmpago",
+         "Esqueletos",
+         "Barril de Bárbaro"
+        ]
+       },
+       "#006": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Tesla · Evoluída",
+         "Carrinho de Canhão",
+         "Bola de Fogo",
+         "Corredor",
+         "Tronco",
+         "Espírito de Fogo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "oau56bdx",
+     "p1": "#002",
+     "p2": "#010",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 2,
+     "c2": 3,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real · Evoluída",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Tesla",
+         "Tronco",
+         "Morcegos",
+         "Guardas",
+         "Goblin com Dardo"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Megacavaleiro · Evoluída",
+         "Cavaleiro Dourado",
+         "Bruxa · Evoluída",
+         "Príncipe",
+         "Aríete de Batalha",
+         "Pirotécnica",
+         "Flechas",
+         "Zap"
+        ]
+       }
+      },
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Porcos Reais",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Guardas",
+         "Tronco",
+         "Mini P.E.K.K.A",
+         "Mago de Gelo",
+         "Morcegos"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Porcos Reais · Evoluída",
+         "Berserker · Heróico",
+         "Fornalha · Evoluída",
+         "Cabana de Goblins",
+         "Lançador",
+         "Bola de Fogo",
+         "Barril de Bárbaro",
+         "Eletrocutadores"
+        ]
+       }
+      },
+      {
+       "#002": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Porcos Reais",
+         "Valquíria · Heróico",
+         "Mineiro",
+         "Guardas",
+         "Tronco",
+         "Mini P.E.K.K.A",
+         "Mago de Gelo",
+         "Morcegos"
+        ]
+       },
+       "#010": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Cavaleiro · Heróico",
+         "Goblin com Dardo · Evoluída",
+         "Princesa",
+         "Tronco",
+         "Torre Inferno",
+         "Foguete",
+         "Espírito de Gelo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "kpy79vdm",
+     "p1": "#008",
+     "p2": "#009",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 5,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Cavaleiro · Evoluída",
+         "Terremoto",
+         "Barril de Esqueletos · Evoluída",
+         "Tronco",
+         "Pirotécnica",
+         "Tesla",
+         "Corredor",
+         "Esqueletos"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro Dourado",
+         "Pirotécnica · Evoluída",
+         "Mago de Gelo",
+         "Corredor",
+         "Tronco",
+         "Bandida",
+         "Espírito de Gelo"
+        ]
+       }
+      },
+      {
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Cavaleiro · Evoluída",
+         "Terremoto",
+         "Barril de Esqueletos · Evoluída",
+         "Tronco",
+         "Pirotécnica",
+         "Tesla",
+         "Corredor",
+         "Esqueletos"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro Dourado",
+         "Pirotécnica · Evoluída",
+         "Mago de Gelo",
+         "Corredor",
+         "Tronco",
+         "Bandida",
+         "Espírito de Gelo"
+        ]
+       }
+      },
+      {
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real",
+         "Esqueletos",
+         "Caçador",
+         "Relâmpago",
+         "Pescador",
+         "Fantasma Real",
+         "Espírito Elétrico",
+         "Tronco"
+        ]
+       },
+       "#009": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Bruxa · Evoluída",
+         "Bandida",
+         "Tronco",
+         "Mago de Gelo",
+         "Espírito Elétrico",
+         "Vinhas"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "vgjmwb56",
+     "p1": "#004",
+     "p2": "#001",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 1,
+     "c2": 5,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Porcos Reais · Evoluída",
+         "Rainha Arqueira",
+         "Canhão · Evoluída",
+         "Espírito de Gelo",
+         "Tronco",
+         "Esqueletos",
+         "Encomenda Real",
+         "Relâmpago"
+        ]
+       },
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Bruxa · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Mago de Gelo · Heróico",
+         "Cavaleiro",
+         "Valquíria",
+         "Corredor",
+         "Bola de Fogo",
+         "Tronco"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Gigante Real · Evoluída",
+         "Esqueletos",
+         "Caçador · Evoluída",
+         "Relâmpago",
+         "Pescador",
+         "Fantasma Real",
+         "Espírito Elétrico",
+         "Tronco"
+        ]
+       },
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Destruidores de Muros",
+         "Mini P.E.K.K.A · Heróico",
+         "Tesla · Evoluída",
+         "Pirotécnica",
+         "Valquíria",
+         "Flechas",
+         "Princesa",
+         "Barril de Goblins"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Bandida Líder",
+         "Goblin com Dardo · Evoluída",
+         "Arbusto Traiçoeiro",
+         "Gangue de Goblins",
+         "Espírito de Gelo",
+         "Maldição Goblin",
+         "Fúria"
+        ]
+       },
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "P.E.K.K.A · Evoluída",
+         "Príncipe das Trevas · Heróico",
+         "Bruxa · Evoluída",
+         "Corredor",
+         "Espírito de Gelo",
+         "Tronco",
+         "Bola de Fogo",
+         "Tesla"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 3,
+   "start": "2026-12-13",
+   "end": "2026-12-19",
+   "matches": [
+    {
+     "id": "bk7ayldf",
+     "p1": "#003",
+     "p2": "#006",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 5,
+     "c2": 0,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#003": {
+        "tower": "",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Lançador · Heróico",
+         "Lenhador · Evoluída",
+         "Ronin",
+         "Bruxa Mãe",
+         "Bandida",
+         "Eletrocutadores",
+         "Flechas"
+        ]
+       },
+       "#006": {
+        "tower": "",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Tesla · Evoluída",
+         "Carrinho de Canhão",
+         "Bola de Fogo",
+         "Corredor",
+         "Tronco",
+         "Espírito de Fogo"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Megacavaleiro · Evoluída",
+         "Flechas",
+         "Gangue de Goblins",
+         "Barril de Goblins",
+         "Dragão Infernal",
+         "Morcegos"
+        ]
+       },
+       "#006": {
+        "tower": "",
+        "troops": [
+         "Mini P.E.K.K.A",
+         "Mago Elétrico · Heróico",
+         "Tesla · Evoluída",
+         "Espírito de Fogo",
+         "Ronin",
+         "Golem",
+         "Tronco",
+         "Bola de Fogo"
+        ]
+       }
+      },
+      {
+       "#003": {
+        "tower": "",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Lançador · Heróico",
+         "Lenhador · Evoluída",
+         "Ronin",
+         "Bruxa Mãe",
+         "Bandida",
+         "Eletrocutadores",
+         "Flechas"
+        ]
+       },
+       "#006": {
+        "tower": "",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mago Elétrico · Heróico",
+         "Tesla",
+         "Megacavaleiro · Evoluída",
+         "Bola de Fogo",
+         "Corredor",
+         "Tronco",
+         "Espírito de Fogo"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "cuuva56n",
+     "p1": "#007",
+     "p2": "#010",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 3,
+     "c2": 3,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Veneno",
+         "Bárbaros de Elite",
+         "Bruxa",
+         "Valquíria",
+         "Mago de Gelo",
+         "Barril de Esqueletos",
+         "Dragões Esqueleto"
+        ]
+       },
+       "#010": {
+        "tower": "",
+        "troops": [
+         "Barril de Esqueletos · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Morteiro · Evoluída",
+         "Carrinho de Canhão",
+         "Barril de Bárbaro",
+         "Bola de Fogo",
+         "Patifes",
+         "Gangue de Goblins"
+        ]
+       }
+      },
+      {
+       "#007": {
+        "tower": "",
+        "troops": [
+         "Cemitério",
+         "Gigante Real",
+         "Espelho · Evoluída",
+         "Espírito de Gelo",
+         "Horda de Servos · Evoluída",
+         "Tornado",
+         "Executor",
+         "Veneno"
+        ]
+       },
+       "#010": {
+        "tower": "",
+        "troops": [
+         "Porcos Reais · Evoluída",
+         "Berserker · Heróico",
+         "Fornalha · Evoluída",
+         "Cabana de Goblins",
+         "Lançador",
+         "Bola de Fogo",
+         "Barril de Bárbaro",
+         "Eletrocutadores"
+        ]
+       }
+      },
+      {
+       "#007": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Aríete de Batalha · Evoluída",
+         "Veneno",
+         "Bárbaros de Elite",
+         "Bruxa",
+         "Valquíria",
+         "Mago de Gelo",
+         "Barril de Esqueletos",
+         "Dragões Esqueleto"
+        ]
+       },
+       "#010": {
+        "tower": "",
+        "troops": [
+         "Recrutas Reais · Evoluída",
+         "Mosqueteira · Heróico",
+         "Valquíria · Evoluída",
+         "Príncipe",
+         "Gangue de Goblins",
+         "Barril de Esqueletos",
+         "Flechas",
+         "Bola de Neve"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "qplhm6p8",
+     "p1": "#005",
+     "p2": "#009",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 3,
+     "c2": 0,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#005": {
+        "tower": "",
+        "troops": [
+         "Destruidores de Muros · Evoluída",
+         "Valquíria · Heróico",
+         "Barril de Goblins · Evoluída",
+         "Goblin com Dardo",
+         "Berserker",
+         "Canhão",
+         "Princesa",
+         "Espírito de Gelo"
+        ]
+       },
+       "#009": {
+        "tower": "",
+        "troops": [
+         "Mineiro",
+         "Cemitério",
+         "Bruxa · Evoluída",
+         "Gigante",
+         "Lenhador",
+         "Valquíria",
+         "Torre Inferno",
+         "Balão"
+        ]
+       }
+      },
+      {
+       "#005": {
+        "tower": "",
+        "troops": [
+         "Canhão · Evoluída",
+         "Cavaleiro · Heróico",
+         "Mosqueteira · Evoluída",
+         "Bola de Fogo",
+         "Tronco",
+         "Corredor",
+         "Espírito de Gelo",
+         "Esqueletos"
+        ]
+       },
+       "#009": {
+        "tower": "",
+        "troops": [
+         "Pirotécnica · Evoluída",
+         "Mini P.E.K.K.A · Heróico",
+         "Bruxa · Evoluída",
+         "Bandida",
+         "Tronco",
+         "Mago de Gelo",
+         "Espírito Elétrico",
+         "Vinhas"
+        ]
+       }
+      },
+      {
+       "#005": {
+        "tower": "",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro Dourado",
+         "Pirotécnica · Evoluída",
+         "Mago de Gelo",
+         "Corredor",
+         "Tronco",
+         "Bandida",
+         "Espírito de Gelo"
+        ]
+       },
+       "#009": {
+        "tower": "",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Princesa · Evoluída",
+         "Espírito de Gelo",
+         "Tronco",
+         "Foguete",
+         "Cavaleiro",
+         "Torre Inferno"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "xzcfcp4o",
+     "p1": "#002",
+     "p2": "#001",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 3,
+     "c2": 2,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#001": {
+        "tower": "",
+        "troops": [
+         "Bruxa · Evoluída",
+         "Lançador · Heróico",
+         "Bola de Neve · Evoluída",
+         "Cemitério",
+         "Eletrocutadores",
+         "Gigante",
+         "Flechas",
+         "Servos"
+        ]
+       },
+       "#002": {
+        "tower": "",
+        "troops": [
+         "P.E.K.K.A",
+         "Valquíria · Heróico",
+         "Pequeno Príncipe",
+         "Veneno",
+         "Bruxa Mãe",
+         "Domadora de Carneiro",
+         "Tronco",
+         "Espelho"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "",
+        "troops": [
+         "Bebê Dragão · Evoluída",
+         "Lançador · Heróico",
+         "Barril de Bárbaro",
+         "Bruxa Mãe",
+         "Relâmpago",
+         "Cabana de Goblins",
+         "Tornado",
+         "Gigante Elétrico"
+        ]
+       },
+       "#002": {
+        "tower": "",
+        "troops": [
+         "P.E.K.K.A",
+         "Valquíria · Heróico",
+         "Pequeno Príncipe",
+         "Veneno",
+         "Bruxa Mãe",
+         "Domadora de Carneiro",
+         "Tronco",
+         "Espelho"
+        ]
+       }
+      },
+      {
+       "#001": {
+        "tower": "",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Cavaleiro · Heróico",
+         "Goblin com Dardo · Evoluída",
+         "Exército de Esqueletos",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Torre Inferno",
+         "Tronco"
+        ]
+       },
+       "#002": {
+        "tower": "",
+        "troops": [
+         "Porcos Reais",
+         "Valquíria · Heróico",
+         "Morcegos",
+         "Guardas",
+         "Flechas",
+         "Goblin com Dardo",
+         "Esqueletos",
+         "Tesla"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "urrarzl7",
+     "p1": "#008",
+     "p2": "#004",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 2,
+     "c2": 3,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#004": {
+        "tower": "",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro · Heróico",
+         "Exército de Esqueletos · Evoluída",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Tronco",
+         "Barril de Goblins",
+         "Goblin com Dardo"
+        ]
+       },
+       "#008": {
+        "tower": "",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Princesa · Evoluída",
+         "Ronin",
+         "Clone",
+         "Goblin com Dardo",
+         "Lápide",
+         "Vinhas"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "",
+        "troops": [
+         "P.E.K.K.A · Evoluída",
+         "Príncipe das Trevas · Heróico",
+         "Bruxa · Evoluída",
+         "Corredor",
+         "Espírito de Gelo",
+         "Tronco",
+         "Bola de Fogo",
+         "Tesla"
+        ]
+       },
+       "#008": {
+        "tower": "",
+        "troops": [
+         "Cavaleiro · Evoluída",
+         "Terremoto",
+         "Barril de Esqueletos · Evoluída",
+         "Tronco",
+         "Pirotécnica",
+         "Tesla",
+         "Corredor",
+         "Esqueletos"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro · Heróico",
+         "Exército de Esqueletos · Evoluída",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Tronco",
+         "Barril de Goblins",
+         "Goblin com Dardo"
+        ]
+       },
+       "#008": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Cavaleiro · Evoluída",
+         "Terremoto",
+         "Barril de Esqueletos · Evoluída",
+         "Tronco",
+         "Pirotécnica",
+         "Tesla",
+         "Corredor",
+         "Esqueletos"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 4,
+   "start": "2026-12-20",
+   "end": "2026-12-26",
+   "matches": [
+    {
+     "id": "sfz8uaba",
+     "p1": "#003",
+     "p2": "#010",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 3,
+     "c2": 5,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "fqfikha6",
+     "p1": "#006",
+     "p2": "#009",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 1,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "gm7ko3vb",
+     "p1": "#007",
+     "p2": "#001",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 1,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "0zt1rrfi",
+     "p1": "#005",
+     "p2": "#004",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": "",
+     "games": [
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Eletrocutadores",
+         "Porcos Reais · Evoluída",
+         "Máquina Voadora",
+         "Esqueletos",
+         "Recrutas Reais",
+         "Flechas",
+         "Barril de Bárbaro"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Valquíria · Heróico",
+         "Destruidores de Muros · Evoluída",
+         "Canhão",
+         "Goblin com Dardo",
+         "Berserker",
+         "Espírito de Gelo",
+         "Princesa"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Tesla · Evoluída",
+         "Cavaleiro · Heróico",
+         "Exército de Esqueletos · Evoluída",
+         "Barril de Esqueletos",
+         "Princesa",
+         "Tronco",
+         "Barril de Goblins",
+         "Goblin com Dardo"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Canhão · Evoluída",
+         "Cavaleiro · Heróico",
+         "Mosqueteira · Evoluída",
+         "Bola de Fogo",
+         "Tronco",
+         "Corredor",
+         "Espírito de Gelo",
+         "Esqueletos"
+        ]
+       }
+      },
+      {
+       "#004": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "P.E.K.K.A · Evoluída",
+         "Príncipe das Trevas · Heróico",
+         "Bruxa · Evoluída",
+         "Corredor",
+         "Espírito de Gelo",
+         "Tronco",
+         "Bola de Fogo",
+         "Tesla"
+        ]
+       },
+       "#005": {
+        "tower": "Princesa da Torre",
+        "troops": [
+         "Barril de Goblins · Evoluída",
+         "Mago de Gelo · Heróico",
+         "Princesa · Evoluída",
+         "Espírito de Gelo",
+         "Tronco",
+         "Foguete",
+         "Cavaleiro",
+         "Torre Inferno"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "id": "be81bab3",
+     "p1": "#002",
+     "p2": "#008",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 4,
+     "c2": 3,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 5,
+   "start": "2026-12-27",
+   "end": "2027-01-02",
+   "matches": [
+    {
+     "id": "gckwrvvr",
+     "p1": "#003",
+     "p2": "#009",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 4,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "h6qwmg2q",
+     "p1": "#010",
+     "p2": "#001",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 6,
+     "c2": 3,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "68xwemn8",
+     "p1": "#006",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "6mhq65bj",
+     "p1": "#007",
+     "p2": "#008",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 4,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "zvu3dg5a",
+     "p1": "#005",
+     "p2": "#002",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 5,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 6,
+   "start": "2027-01-03",
+   "end": "2027-01-09",
+   "matches": [
+    {
+     "id": "b91clzbw",
+     "p1": "#003",
+     "p2": "#001",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "abh5hr0b",
+     "p1": "#009",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "mj7hf3gv",
+     "p1": "#010",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "v1x8pvmt",
+     "p1": "#006",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hllascrs",
+     "p1": "#007",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 7,
+   "start": "2027-01-10",
+   "end": "2027-01-16",
+   "matches": [
+    {
+     "id": "abhjnh3y",
+     "p1": "#003",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "g4rezvyi",
+     "p1": "#001",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "up1qhoto",
+     "p1": "#009",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "t9mwmacf",
+     "p1": "#010",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "14gyri81",
+     "p1": "#006",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 8,
+   "start": "2027-01-17",
+   "end": "2027-01-23",
+   "matches": [
+    {
+     "id": "wfthozv0",
+     "p1": "#003",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "e9n6g3c8",
+     "p1": "#004",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "nyfh4ac8",
+     "p1": "#001",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "zvxvdqn3",
+     "p1": "#009",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "xdh5f9jd",
+     "p1": "#010",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 9,
+   "start": "2027-01-24",
+   "end": "2027-01-30",
+   "matches": [
+    {
+     "id": "kg6pwk74",
+     "p1": "#003",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "2rjfcezr",
+     "p1": "#008",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "i5tki3di",
+     "p1": "#004",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "6s5i6u0d",
+     "p1": "#001",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "lb75mzkv",
+     "p1": "#009",
+     "p2": "#010",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 10,
+   "start": "2027-01-31",
+   "end": "2027-02-06",
+   "matches": [
+    {
+     "id": "d39l0yh0",
+     "p1": "#005",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "198sgwab",
+     "p1": "#007",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "v2nx82tq",
+     "p1": "#006",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "fp54v1hy",
+     "p1": "#010",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hshmxhnw",
+     "p1": "#009",
+     "p2": "#001",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 11,
+   "start": "2027-02-07",
+   "end": "2027-02-13",
+   "matches": [
+    {
+     "id": "a6s4awu8",
+     "p1": "#007",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "zyl4i3iq",
+     "p1": "#006",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "veg0zz0x",
+     "p1": "#010",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "a1yidcj2",
+     "p1": "#009",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ddj3xod7",
+     "p1": "#001",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 12,
+   "start": "2027-02-14",
+   "end": "2027-02-20",
+   "matches": [
+    {
+     "id": "pk40x2f8",
+     "p1": "#006",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ven95mv2",
+     "p1": "#010",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "1sadqcx6",
+     "p1": "#009",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "q0rg5q9t",
+     "p1": "#001",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ujizm9my",
+     "p1": "#004",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 13,
+   "start": "2027-02-21",
+   "end": "2027-02-27",
+   "matches": [
+    {
+     "id": "kbpronfv",
+     "p1": "#010",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ha0ojldn",
+     "p1": "#009",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ddmfvhsa",
+     "p1": "#001",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "j48xs6xx",
+     "p1": "#004",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "so42ef3j",
+     "p1": "#008",
+     "p2": "#002",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 14,
+   "start": "2027-02-28",
+   "end": "2027-03-06",
+   "matches": [
+    {
+     "id": "jtxzs1v5",
+     "p1": "#009",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "6p0ipouf",
+     "p1": "#001",
+     "p2": "#010",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "kwp1n5jj",
+     "p1": "#004",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ac5kjk0i",
+     "p1": "#008",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "40upmiuw",
+     "p1": "#002",
+     "p2": "#005",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 15,
+   "start": "2027-03-07",
+   "end": "2027-03-13",
+   "matches": [
+    {
+     "id": "s053pcrh",
+     "p1": "#001",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "mkyn3xs8",
+     "p1": "#004",
+     "p2": "#009",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "pza51fev",
+     "p1": "#008",
+     "p2": "#010",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "zstp0zg9",
+     "p1": "#002",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "pg16orhs",
+     "p1": "#005",
+     "p2": "#007",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 16,
+   "start": "2027-03-14",
+   "end": "2027-03-20",
+   "matches": [
+    {
+     "id": "efqx11tv",
+     "p1": "#004",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "73y3axit",
+     "p1": "#008",
+     "p2": "#001",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "aj7f198u",
+     "p1": "#002",
+     "p2": "#009",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "4ov1w7y1",
+     "p1": "#005",
+     "p2": "#010",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "mhqfqxf6",
+     "p1": "#007",
+     "p2": "#006",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 17,
+   "start": "2027-03-21",
+   "end": "2027-03-27",
+   "matches": [
+    {
+     "id": "metz7lu8",
+     "p1": "#008",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "h0e6ygqa",
+     "p1": "#002",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "2ymq0gbn",
+     "p1": "#005",
+     "p2": "#001",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "nnvx74dx",
+     "p1": "#007",
+     "p2": "#009",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "b44clf7q",
+     "p1": "#006",
+     "p2": "#010",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 1,
+   "number": 18,
+   "start": "2027-03-28",
+   "end": "2027-04-03",
+   "matches": [
+    {
+     "id": "w9fbnw7t",
+     "p1": "#002",
+     "p2": "#003",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ifytj4z5",
+     "p1": "#005",
+     "p2": "#008",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "qoc8blvi",
+     "p1": "#007",
+     "p2": "#004",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "9v1tv4cp",
+     "p1": "#006",
+     "p2": "#001",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "n0xtf7gx",
+     "p1": "#010",
+     "p2": "#009",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 1,
+   "start": "2026-11-29",
+   "end": "2026-12-05",
+   "matches": [
+    {
+     "id": "ijytodfc",
+     "p1": "#017",
+     "p2": "#020",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 3,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "j9ntrqel",
+     "p1": "#019",
+     "p2": "#018",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 5,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hxrhvjaz",
+     "p1": "#013",
+     "p2": "#011",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 4,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "u4kneoqi",
+     "p1": "#015",
+     "p2": "#014",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "oqkdes0f",
+     "p1": "#012",
+     "p2": "#016",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 1,
+     "c2": 6,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 2,
+   "start": "2026-12-06",
+   "end": "2026-12-12",
+   "matches": [
+    {
+     "id": "9lfvm8x5",
+     "p1": "#017",
+     "p2": "#018",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "rf4sr77v",
+     "p1": "#020",
+     "p2": "#011",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "4jet0cg7",
+     "p1": "#019",
+     "p2": "#014",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 4,
+     "c2": 5,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "y0953wmh",
+     "p1": "#013",
+     "p2": "#016",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 5,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7khcx5q4",
+     "p1": "#015",
+     "p2": "#012",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 3,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 3,
+   "start": "2026-12-13",
+   "end": "2026-12-19",
+   "matches": [
+    {
+     "id": "bwfbtyp8",
+     "p1": "#017",
+     "p2": "#011",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 6,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "crfty0a1",
+     "p1": "#018",
+     "p2": "#014",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 6,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7z0xnugp",
+     "p1": "#020",
+     "p2": "#016",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7gxrt0bf",
+     "p1": "#019",
+     "p2": "#012",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "isx6iwqx",
+     "p1": "#013",
+     "p2": "#015",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 4,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 4,
+   "start": "2026-12-20",
+   "end": "2026-12-26",
+   "matches": [
+    {
+     "id": "4a0qd32p",
+     "p1": "#017",
+     "p2": "#014",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 7,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "vjb8lv53",
+     "p1": "#011",
+     "p2": "#016",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 1,
+     "c2": 8,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "d887xirb",
+     "p1": "#018",
+     "p2": "#012",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 4,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "tque1gi1",
+     "p1": "#020",
+     "p2": "#015",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 6,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "i3kqwags",
+     "p1": "#019",
+     "p2": "#013",
+     "played": true,
+     "s1": 0,
+     "s2": 3,
+     "c1": 1,
+     "c2": 7,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 5,
+   "start": "2026-12-27",
+   "end": "2027-01-02",
+   "matches": [
+    {
+     "id": "rf614hg6",
+     "p1": "#017",
+     "p2": "#016",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 2,
+     "c2": 1,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "j4oghjgp",
+     "p1": "#014",
+     "p2": "#012",
+     "played": true,
+     "s1": 1,
+     "s2": 2,
+     "c1": 2,
+     "c2": 5,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "xq8r7uqq",
+     "p1": "#011",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "j339ixfm",
+     "p1": "#018",
+     "p2": "#013",
+     "played": true,
+     "s1": 2,
+     "s2": 1,
+     "c1": 3,
+     "c2": 2,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "5pzjotd2",
+     "p1": "#020",
+     "p2": "#019",
+     "played": true,
+     "s1": 3,
+     "s2": 0,
+     "c1": 3,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 6,
+   "start": "2027-01-03",
+   "end": "2027-01-09",
+   "matches": [
+    {
+     "id": "djaj0t9w",
+     "p1": "#017",
+     "p2": "#012",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "q41msbpr",
+     "p1": "#016",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "k7ku0wxi",
+     "p1": "#014",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "bci0omca",
+     "p1": "#011",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "d3xuui98",
+     "p1": "#018",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 7,
+   "start": "2027-01-10",
+   "end": "2027-01-16",
+   "matches": [
+    {
+     "id": "lc5joq8k",
+     "p1": "#017",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "4dosfeiz",
+     "p1": "#012",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "0nsc5244",
+     "p1": "#016",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7uq785x1",
+     "p1": "#014",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "1t1wo2da",
+     "p1": "#011",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 8,
+   "start": "2027-01-17",
+   "end": "2027-01-23",
+   "matches": [
+    {
+     "id": "2vr78yv0",
+     "p1": "#017",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "0op18jwu",
+     "p1": "#015",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "zoo7yqr9",
+     "p1": "#012",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ahyvqtq1",
+     "p1": "#016",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "4n6boaz4",
+     "p1": "#014",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 9,
+   "start": "2027-01-24",
+   "end": "2027-01-30",
+   "matches": [
+    {
+     "id": "0dbt23j5",
+     "p1": "#017",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hi2plapi",
+     "p1": "#013",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "usheyqqu",
+     "p1": "#015",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "2ssz2jsr",
+     "p1": "#012",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "16eoq646",
+     "p1": "#016",
+     "p2": "#014",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 10,
+   "start": "2027-01-31",
+   "end": "2027-02-06",
+   "matches": [
+    {
+     "id": "5hyx60jt",
+     "p1": "#020",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "l6dr1gy7",
+     "p1": "#018",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "dn0sf741",
+     "p1": "#011",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ka4j0zko",
+     "p1": "#014",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "neqofyhb",
+     "p1": "#016",
+     "p2": "#012",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 11,
+   "start": "2027-02-07",
+   "end": "2027-02-13",
+   "matches": [
+    {
+     "id": "1mro8cp6",
+     "p1": "#018",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "jm9e75t2",
+     "p1": "#011",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "51le6qid",
+     "p1": "#014",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ow5b2mwz",
+     "p1": "#016",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7paev3u8",
+     "p1": "#012",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 12,
+   "start": "2027-02-14",
+   "end": "2027-02-20",
+   "matches": [
+    {
+     "id": "rnr1nq90",
+     "p1": "#011",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "r0kkj3b9",
+     "p1": "#014",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "rxur4cpl",
+     "p1": "#016",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hx9ycp0e",
+     "p1": "#012",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "jnsvnev2",
+     "p1": "#015",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 13,
+   "start": "2027-02-21",
+   "end": "2027-02-27",
+   "matches": [
+    {
+     "id": "zr81fb4v",
+     "p1": "#014",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ho4r1uja",
+     "p1": "#016",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7pnx9b48",
+     "p1": "#012",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "pqu0looe",
+     "p1": "#015",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "2dp59qt3",
+     "p1": "#013",
+     "p2": "#019",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 14,
+   "start": "2027-02-28",
+   "end": "2027-03-06",
+   "matches": [
+    {
+     "id": "6kmi6cjj",
+     "p1": "#016",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "veokh3v5",
+     "p1": "#012",
+     "p2": "#014",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7tw9kahd",
+     "p1": "#015",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "ysn6ha3g",
+     "p1": "#013",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "c15tl5dw",
+     "p1": "#019",
+     "p2": "#020",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 15,
+   "start": "2027-03-07",
+   "end": "2027-03-13",
+   "matches": [
+    {
+     "id": "08xuf06c",
+     "p1": "#012",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "rrvc8pa6",
+     "p1": "#015",
+     "p2": "#016",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hrjfzma4",
+     "p1": "#013",
+     "p2": "#014",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "7o93m0e8",
+     "p1": "#019",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "i69xizxu",
+     "p1": "#020",
+     "p2": "#018",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 16,
+   "start": "2027-03-14",
+   "end": "2027-03-20",
+   "matches": [
+    {
+     "id": "z0vi8kh0",
+     "p1": "#015",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "raogzi6p",
+     "p1": "#013",
+     "p2": "#012",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "vle2irbs",
+     "p1": "#019",
+     "p2": "#016",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "hype5gpw",
+     "p1": "#020",
+     "p2": "#014",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "snwui8l5",
+     "p1": "#018",
+     "p2": "#011",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 17,
+   "start": "2027-03-21",
+   "end": "2027-03-27",
+   "matches": [
+    {
+     "id": "22q31vqv",
+     "p1": "#013",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "m8dg1zq0",
+     "p1": "#019",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "6p02lli2",
+     "p1": "#020",
+     "p2": "#012",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "fk4p5eto",
+     "p1": "#018",
+     "p2": "#016",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "nnkgdyw0",
+     "p1": "#011",
+     "p2": "#014",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  },
+  {
+   "division": 2,
+   "number": 18,
+   "start": "2027-03-28",
+   "end": "2027-04-03",
+   "matches": [
+    {
+     "id": "92exw8u8",
+     "p1": "#019",
+     "p2": "#017",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "bzgv0rbx",
+     "p1": "#020",
+     "p2": "#013",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "pyz0anl1",
+     "p1": "#018",
+     "p2": "#015",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "1o4qtuz5",
+     "p1": "#011",
+     "p2": "#012",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    },
+    {
+     "id": "95fcs0pi",
+     "p1": "#014",
+     "p2": "#016",
+     "played": false,
+     "s1": 0,
+     "s2": 0,
+     "c1": 0,
+     "c2": 0,
+     "date": "",
+     "time": ""
+    }
+   ]
+  }
+ ],
+ "duel": {
+  "p1": null,
+  "p2": null,
+  "s1": 0,
+  "s2": 0
+ },
+ "tournament": null,
+ "champions": []
+}
