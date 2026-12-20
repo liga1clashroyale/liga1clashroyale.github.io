@@ -8,6 +8,10 @@ create table if not exists public.league_state (
 
 alter table public.league_state enable row level security;
 
+-- Permissões básicas (projetos novos do Supabase não liberam sozinhos)
+grant select on public.league_state to anon, authenticated;
+grant insert, update on public.league_state to authenticated;
+
 -- Qualquer pessoa pode VER os dados do site
 drop policy if exists "leitura publica" on public.league_state;
 create policy "leitura publica" on public.league_state
