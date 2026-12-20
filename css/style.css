@@ -211,3 +211,18 @@ body.overlay .duel{width:min(1100px,100%);border:3px solid var(--gold)}
 .ov-single{text-align:center}
 .ov-single .duel-ava{width:220px;height:220px;font-size:80px;border-radius:48px}
 .ov-single .duel-name{font-size:56px;text-shadow:0 4px 0 rgba(0,0,0,.5)}
+
+/* Copa Arena Real (identidade própria) */
+.copa{position:relative;overflow:hidden;border-radius:24px;background:#0b1f4d;border:1px solid rgba(255,184,0,.25);box-shadow:var(--shadow)}
+.copa-in{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:24px;padding:44px 40px}
+.copa-kicker{font-family:"Poppins",var(--font);font-weight:800;font-size:14px;letter-spacing:4px;text-transform:uppercase;color:#ffb800}
+.copa-title{font-family:"Anton","Bebas Neue",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;font-size:clamp(52px,8vw,104px);line-height:.95;margin:14px 0 18px;letter-spacing:.5px}
+.copa-lead{font-family:"Poppins",var(--font);font-weight:700;font-size:22px;color:#ffb800;margin:0 0 6px}
+.copa-sub{font-family:"Poppins",var(--font);font-size:15px;color:#d9e1ff;margin:0;max-width:440px}
+.copa-logo{width:100%;max-width:400px;justify-self:center}
+.copa-bar{height:8px;background:#a238ff}
+@media (max-width:700px){
+  .copa-in{grid-template-columns:1fr;text-align:center;padding:30px 20px}
+  .copa-logo{order:-1;max-width:260px}
+  .copa-sub{margin:0 auto}
+}

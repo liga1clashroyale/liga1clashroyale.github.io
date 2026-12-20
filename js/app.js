@@ -253,24 +253,18 @@ function viewCartas() {
 }
 
 function viewTorneio() {
-  const q1 = standings(1).slice(0, 4), q2 = standings(2).slice(0, 4);
-  const t = state.tournament;
-  const pairs = t?.quarters || [[q1[0], q2[3]], [q1[1], q2[2]], [q1[2], q2[1]], [q1[3], q2[0]]].map(([a, b]) => [a?.p.id, b?.p.id]);
-  const seed = (id) => { const i1 = q1.findIndex((r) => r.p.id === id); if (i1 >= 0) return `${i1 + 1}º D1`; const i2 = q2.findIndex((r) => r.p.id === id); return i2 >= 0 ? `${i2 + 1}º D2` : ""; };
-  const bm = ([a, b]) => `<div class="bm"><div><span><span class="seed">${seed(a)}</span>${esc(a ? P(a).nick : "A definir")}</span></div><div><span><span class="seed">${seed(b)}</span>${esc(b ? P(b).nick : "A definir")}</span></div></div>`;
-  const tbd = `<div class="bm"><div><span>A definir</span></div><div><span>A definir</span></div></div>`;
   return `
-  <section class="panel" style="padding:18px;margin-bottom:22px">
-    <h2 class="h2">🏆 Copa Liga 1</h2>
-    <p style="color:var(--muted);margin:8px 0 0">A Copa é formada ao fim da temporada: os 4 primeiros da 1ª divisão e os 4 primeiros da 2ª divisão (8 jogadores, mata-mata).</p>
-  </section>
-  <section class="panel" style="padding:18px">
-    <div class="panel-h" style="padding:0 0 16px"><h2 class="h2">${t ? "Chaveamento" : "Projeção do chaveamento"}</h2>${t ? "" : '<span class="chip">Pela classificação atual</span>'}</div>
-    <div class="bracket">
-      <div><div class="stage">Quartas</div><div style="display:grid;gap:12px">${pairs.map(bm).join("")}</div></div>
-      <div><div class="stage">Semifinal</div><div style="display:grid;gap:12px">${(t?.semis || [[], []]).map((p) => p.length ? bm(p) : tbd).join("")}</div></div>
-      <div><div class="stage">Final</div>${t?.final?.length ? bm(t.final) : tbd}</div>
+  <section class="copa">
+    <div class="copa-in">
+      <div class="copa-txt">
+        <span class="copa-kicker">Torneio oficial da Liga 1</span>
+        <h2 class="copa-title">Copa<br>Arena Real</h2>
+        <p class="copa-lead">Em breve novas informações.</p>
+        <p class="copa-sub">Formato, classificados e chaveamento serão divulgados aqui. Fique de olho!</p>
+      </div>
+      <img class="copa-logo" src="assets/copa-arena-real.webp" alt="Logo da Copa Arena Real" width="520" height="569">
     </div>
+    <div class="copa-bar"></div>
   </section>`;
 }
 
