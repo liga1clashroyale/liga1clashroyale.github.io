@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ftorres1920.github.io/liga1-clash-royale/sitemap.xml
+Sitemap: https://liga1clashroyale.github.io/sitemap.xml

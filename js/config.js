@@ -11,4 +11,4 @@ export const EDITORS = [
   "cartolacartola105@gmail.com",
 ];
 
-export const SITE_URL = "https://ftorres1920.github.io/liga1-clash-royale/";
+export const SITE_URL = "https://liga1clashroyale.github.io/";
