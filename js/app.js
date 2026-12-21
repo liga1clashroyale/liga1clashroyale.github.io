@@ -1,6 +1,8 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=3";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=3";
-import { DECK_IDS } from "./deckids.js?v=3";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=4";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=4";
+import { DECK_IDS } from "./deckids.js?v=4";
+import { tabela } from "./calc.js?v=4";
+import { criarNovidades } from "./novidades.js?v=4";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -103,20 +105,7 @@ function avatar(p, cls = "ava") {
 }
 const loc = (p) => [p.city, p.state].filter(Boolean).join("/");
 
-function standings(div) {
-  const rows = new Map(state.players.filter((p) => p.division === div).map((p) => [p.id, { p, pj: 0, v: 0, pts: 0, d: 0, cg: 0, cp: 0 }]));
-  for (const r of state.rounds.filter((r) => r.division === div)) {
-    for (const m of r.matches) {
-      if (!m.played) continue;
-      const a = rows.get(m.p1), b = rows.get(m.p2);
-      if (!a || !b) continue;
-      a.pj++; b.pj++; a.pts += m.s1; b.pts += m.s2; a.cg += m.c1; a.cp += m.c2; b.cg += m.c2; b.cp += m.c1;
-      if (m.s1 > m.s2) { a.v++; b.d++; } else if (m.s2 > m.s1) { b.v++; a.d++; }
-    }
-  }
-  return [...rows.values()].map((r) => ({ ...r, sc: r.cg - r.cp }))
-    .sort((x, y) => y.v - x.v || y.pts - x.pts || y.sc - x.sc || y.cg - x.cg || x.p.nick.localeCompare(y.p.nick));
-}
+const standings = (div) => tabela(state, div);
 function zone(div, pos) {
   if (div === 1) return pos <= 4 ? "copa" : pos >= 8 ? "rebx" : "";
   return pos <= 3 ? "acesso" : pos === 4 ? "copa2" : "";
@@ -227,18 +216,19 @@ const ICONS = {
   partidas: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
   cartas: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
   torneio: '<circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/>',
+  mais: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
   campeoes: '<path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7Z"/>',
 };
-const ROUTES = [["tabela", "Tabela"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["campeoes", "Campeões"]];
+const ROUTES = [["tabela", "Tabela"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
 const route = () => (location.hash.replace(/^#\/?/, "").split("?")[0] || "tabela");
 const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
 const pid2q = (id) => encodeURIComponent(String(id).replace("#", ""));
 const purl = (id) => `#/jogador?id=${pid2q(id)}`;
 const byQ = (v) => state.players.find((p) => p.id.replace("#", "") === v);
-const TITLES = { jogador: "Jogador", comparar: "Comparar jogadores", regulamento: "Regulamento" };
+const TITLES = { campeoes: "Campeões", jogador: "Jogador", comparar: "Comparar jogadores", regulamento: "Regulamento" };
 
 function chrome(inner) {
-  const r = route();
+  const r = ROUTES.some(([k]) => k === route()) ? route() : TITLES[route()] && !["jogador"].includes(route()) || nov.views[route()] ? "mais" : "tabela";
   const nav = ROUTES.map(([k, l]) => `<a href="#/${k}" class="${r === k ? "on" : ""}">${l}</a>`).join("");
   const mob = ROUTES.map(([k, l]) => `<a href="#/${k}" class="${r === k ? "on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${l}</a>`).join("");
   const acct = user
@@ -272,6 +262,7 @@ function viewTabela() {
     ${leaders.map((l, i) => l ? `<span class="chip">Líder ${i + 1}ª: <b>${esc(l.p.nick)}</b></span>` : "").join("")}</div>
     <div class="chips"><a class="btn ghost sm" href="#/regulamento">📜 Regulamento</a><a class="btn ghost sm" href="#/comparar">⚔️ Comparar jogadores</a></div></div>
   </section>
+  ${nov.inicio()}
   ${nextStrip()}
   <div class="grid2">${standingsPanel(1)}${standingsPanel(2)}</div>
   ${highlights()}
@@ -315,7 +306,7 @@ function highlights() {
   const wd = weekDeck();
   const deck = wd ? `<div class="hl wide"><small>🃏 Deck da semana · rodada ${wd.n}</small><a class="who" href="${purl(wd.pid)}">${avatar(P(wd.pid))}<b>${esc(P(wd.pid).nick)}</b></a>
     <p>${wd.w} ${wd.w === 1 ? "partida vencida" : "partidas vencidas"} na rodada.</p><div class="deck eight">${wd.d.troops.map((n) => cardTile(n)).join("")}</div><div style="margin-top:12px">${copyBtn(wd.d)}</div></div>` : "";
-  const all = [...stars, ...streaks, deck].filter(Boolean).join("");
+  const all = [...stars, ...nov.craques(), ...streaks, deck].filter(Boolean).join("");
   return all ? `<section class="sec"><div class="sec-h"><h2 class="h2">Destaques</h2></div><div class="hls">${all}</div></section>` : "";
 }
 function standingsPanel(div, live = true) {
@@ -461,8 +452,9 @@ function viewJogador() {
     ${avatar(p, "duel-ava")}
     <div><h1>${esc(p.nick)}</h1><p>${esc(p.name)}${loc(p) ? " · " + esc(loc(p)) : ""} · ${p.division}ª divisão</p>
     <div class="form5">${formDots(p.id)}</div>
-    <a class="btn sm" href="#/comparar?a=${pid2q(p.id)}">⚔️ Comparar</a></div>
+    <div class="acts wrap"><a class="btn sm" href="#/comparar?a=${pid2q(p.id)}">⚔️ Comparar</a><a class="btn ghost sm" href="#/figurinhas?id=${pid2q(p.id)}">🎴 Figurinha</a><a class="btn ghost sm" href="#/retro?id=${pid2q(p.id)}">🎬 Retrospectiva</a></div></div>
   </section>
+  ${nov.selosDe(p.id)}
   <div class="sboxes">${box(s.pos + "º", "Posição")}${box(s.v, "Vitórias")}${box(s.d, "Derrotas")}${box(s.pts, "Pontos")}${box((s.sc > 0 ? "+" : "") + s.sc, "Saldo de coroas")}${box(s.pj ? Math.round((100 * s.v) / s.pj) + "%" : "–", "Aproveitamento")}</div>
   <div class="grid2">
     <section class="panel"><div class="panel-h"><h2 class="h2">Próximos</h2></div>${next.map((x) => matchRow(x)).join("") || `<div class="empty">Sem confrontos pendentes.</div>`}</section>
@@ -485,7 +477,7 @@ function viewComparar() {
     body = `<div class="cmp-top">${avatar(a, "duel-ava")}<span class="duel-vs">VS</span>${avatar(b, "duel-ava")}</div>
       ${a.division === b.division ? line("Posição", x.pos, y.pos, true, (n) => n + "º") : `<div class="cmp"><b>${x.pos}º<small> ${a.division}ª div</small></b><span>Posição</span><b>${y.pos}º<small> ${b.division}ª div</small></b></div>`}
       ${line("Vitórias", x.v, y.v)}${line("Derrotas", x.d, y.d, true)}${line("Pontos", x.pts, y.pts)}${line("Coroas ganhas", x.cg, y.cg)}${line("Saldo de coroas", x.sc, y.sc, false, sg)}${line("Sequência de vitórias", streak(a.id), streak(b.id))}
-      <h2 class="h2" style="margin:24px 0 10px">Confronto direto</h2>${h2h.length ? h2h.map((m) => matchRow(m)).join("") : `<p class="mini">Eles estão em divisões diferentes e não se enfrentam nesta temporada.</p>`}
+      <h2 class="h2" style="margin:24px 0 10px">Confronto direto</h2>${h2h.length ? h2h.map((m) => matchRow(m)).join("") + `<p><a href="#/rivalidade?a=${pid2q(a.id)}&b=${pid2q(b.id)}">Ver a página deste clássico</a></p>` : `<p class="mini">Eles estão em divisões diferentes e não se enfrentam nesta temporada.</p>`}
       <h2 class="h2" style="margin:24px 0 10px">Cartas preferidas</h2><div class="cmp-fav">${fav(a)}${fav(b)}</div>`;
   }
   return `<section class="panel" style="padding:18px"><h2 class="h2" style="margin-bottom:14px">⚔️ Comparar jogadores</h2><div class="cmp-sel">${sel("a", a)}${sel("b", b)}</div>${body}</section>`;
@@ -574,8 +566,10 @@ async function shareImage(kind, div, num) {
     txt(m.played ? `${m.s1} x ${m.s2}` : "vs", W / 2, c0 + 2, `46px ${F}`, m.played ? "#231600" : "#a3acd6", "center");
   });
   txt("liga1clashroyale.github.io", W / 2, H - 42, `700 28px ${I}`, "#ffe58a", "center");
+  await saveCanvas(c, kind === "t" ? `tabela-${div}a-divisao.png` : `rodada-${num}-${div}a-divisao.png`);
+}
+async function saveCanvas(c, name) {
   const blob = await new Promise((ok) => c.toBlob(ok, "image/png"));
-  const name = kind === "t" ? `tabela-${div}a-divisao.png` : `rodada-${num}-${div}a-divisao.png`;
   const file = new File([blob], name, { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; }
@@ -711,14 +705,15 @@ function render() {
   if (!state) return;
   if (OVERLAY) return renderOverlay();
   const r = route();
-  const view = { tabela: viewTabela, duelo: viewDuelo, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento }[r] || viewTabela;
+  const view = { tabela: viewTabela, duelo: viewDuelo, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento, ...nov.views }[r] || viewTabela;
   app.innerHTML = chrome(view());
-  document.title = `${(r === "jogador" && byQ(query().get("id"))?.nick) || TITLES[r] || ROUTES.find(([k]) => k === r)?.[1] || "Tabela"} · Liga 1 de Clash Royale`;
+  document.title = `${(r === "jogador" && byQ(query().get("id"))?.nick) || TITLES[r] || nov.titulos[r] || ROUTES.find(([k]) => k === r)?.[1] || "Tabela"} · Liga 1 de Clash Royale`;
 }
 
 app.addEventListener("click", async (e) => {
   const t = e.target.closest("button, a");
   if (!t) return;
+  if (t.dataset.n) return nov.clique(t);
   if (t.id === "login") return loginDialog();
   if (t.id === "logout") { await sb.auth.signOut(); user = null; toast("Você saiu."); return render(); }
   if (t.dataset.div) { duelDiv = +t.dataset.div; return render(); }
@@ -740,6 +735,7 @@ app.addEventListener("click", async (e) => {
   if (t.id === "duel-clear") return commit((s) => { s.duel = { p1: null, p2: null, s1: 0, s2: 0 }; }, "Duelo limpo.");
 });
 app.addEventListener("change", (e) => {
+  if (e.target.dataset.nc) return nov.mudou(e.target);
   if (!e.target.dataset.cmp) return;
   const v = (k) => $(`[data-cmp="${k}"]`).value;
   location.hash = `#/comparar?a=${v("a")}&b=${v("b")}`;
@@ -775,13 +771,17 @@ function loginDialog() {
 
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
+const nov = criarNovidades({ S: () => state, sb: () => sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render: () => render(), fmtDate, todayISO, saveCanvas, streak, zone });
+
 (async function start() {
   await loadSupabase();
   await loadData();
   render();
+  if (!OVERLAY) nov.carregar();
   // atualiza sozinho: a cada 5 s na transmissão, a cada 60 s no site
   setInterval(async () => {
     if (document.querySelector(".modal")) return;
+    if (!OVERLAY) nov.carregar();
     const remote = (await fetchRow()).row?.data;
     if (document.querySelector(".modal") || document.activeElement?.matches?.("select, input")) return;
     if (remote && (remote.updatedAt || "") > (state.updatedAt || "")) { state = remote; render(); }

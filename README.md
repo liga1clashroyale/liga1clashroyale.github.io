@@ -20,3 +20,11 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Cada alteração feita pelo site guarda a versão anterior nas linhas 1000 a 1199 (últimas 200). O botão "Histórico" restaura.
 - `w` em cada confronto guarda quem venceu cada uma das 3 partidas (usado na taxa de vitória das cartas).
 - Códigos do botão "Abrir deck no jogo": `js/deckids.js`.
+
+## Bolão, craque, inscrições e mural
+- Bolão, craque da rodada e inscrições usam o banco: rode `supabase/novidades.sql` uma vez no SQL Editor (passo a passo em `#/ativar`). Sem isso, as telas mostram "abre em breve".
+- Participantes entram com apelido + PIN. O contato das inscrições só é visível para os organizadores, em `#/inscricao`, depois do login.
+- **Ao lançar um resultado à mão em `data/liga.json`, preencha também `at`** (data e hora em UTC, ex.: `2027-01-05T22:30:00Z`). O bolão só conta palpites feitos até 2 horas antes desse momento, ou até o horário marcado do confronto (`date` e `time`). Sem `at` nem horário, o confronto não dá pontos.
+- Mural: campo `wall` dos dados, lista de `{id, texto, quem, alvo, data, st}`; `st` é `aberta`, `cumpriu`, `pipocou` ou `resenha`.
+- Contas (tabela, chances, conquistas, bolão): `js/calc.js`. Telas: `js/novidades.js`.
+- Ao mudar arquivos `.js` ou `.css`, aumente o número `?v=` em `index.html` e nos `import`.
