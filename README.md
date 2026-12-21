@@ -13,3 +13,10 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Duelo: `https://liga1clashroyale.github.io/?overlay=vs`
 - Jogador 1 / 2: `?overlay=j1` / `?overlay=j2`
 - Tabela: `?overlay=tabela&div=1` ou `&div=2`
+
+## Como os dados são salvos
+- O site mostra a versão mais nova entre `data/liga.json` e o banco (linha `id = 1`), comparando `updatedAt`.
+- **Antes de mudar `data/liga.json` à mão**, copie primeiro a versão atual do banco. Senão, um `updatedAt` mais novo no arquivo esconde o que foi salvo pelo site.
+- Cada alteração feita pelo site guarda a versão anterior nas linhas 1000 a 1199 (últimas 200). O botão "Histórico" restaura.
+- `w` em cada confronto guarda quem venceu cada uma das 3 partidas (usado na taxa de vitória das cartas).
+- Códigos do botão "Abrir deck no jogo": `js/deckids.js`.
