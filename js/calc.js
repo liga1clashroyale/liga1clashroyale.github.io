@@ -150,3 +150,68 @@ export function ranking(state, lista) {
   }
   return [...t.values()].sort((a, b) => b.pts - a.pts || b.exatos - a.exatos || b.certos - a.certos || a.feitos - b.feitos || a.a.localeCompare(b.a));
 }
+
+/* ---------- Cartola da Liga ---------- */
+export const CARTOLA = { inicial: 60, base: 10, folga: 2 };
+const um = (n) => Math.round(n * 10) / 10;
+// Valor interno -> preço. Acima de 12 o preço sobe em dobro: craque custa caro de verdade.
+const preco = (v) => um(Math.min(28, Math.max(3, v + Math.max(0, v - 12) * CARTOLA.luxo)));
+CARTOLA.luxo = .8;  // quanto encarece quem passa de 12
+CARTOLA.passo = 2;   // quanto o preço mexe a cada rodada
+// Pontos de um jogador no confronto: 2 por partida vencida, 3 pela vitória e 0,5 por coroa de saldo.
+export const pontosCartola = (s, os, c, oc) => 2 * s + (s > os ? 3 : 0) + (c - oc) / 2;
+// Passa por todos os resultados na ordem em que entraram no site. Quem ganha sempre valoriza e quem perde sempre desvaloriza;
+// ganhar de alguém mais caro vale mais, e o 3 x 0 mexe mais que o 2 x 1.
+export function mercado(state) {
+  const v = new Map(state.players.map((p) => [p.id, CARTOLA.base])), passos = [];
+  const js = state.rounds.flatMap((r) => r.matches.filter((m) => m.played).map((m) => ({ r, m, t: m.at ? Date.parse(m.at) : 0 }))).sort((a, b) => a.t - b.t || a.r.number - b.r.number || (a.m.id < b.m.id ? -1 : 1));
+  for (const { r, m, t } of js) {
+    if (!v.has(m.p1) || !v.has(m.p2)) continue;
+    const g = m.s1 > m.s2 ? [m.p1, m.p2] : [m.p2, m.p1], esperado = 1 / (1 + 10 ** ((v.get(g[1]) - v.get(g[0])) / 10));
+    const d = Math.max(.3, (r.number > 5 ? CARTOLA.passo : 3.6) * (1 - esperado) * (Math.abs(m.s1 - m.s2) === 3 ? 1.25 : .9)), var_ = {};
+    for (const [id, x] of [[g[0], d], [g[1], -d]]) { const a = preco(v.get(id)); v.set(id, Math.max(3, v.get(id) + x)); var_[id] = um(preco(v.get(id)) - a); }
+    passos.push({ t, r, m, v: var_ });
+  }
+  return passos;
+}
+export function precos(state, passos, ate = Infinity) {
+  const p = new Map(state.players.map((x) => [x.id, { preco: preco(CARTOLA.base), ultima: 0 }]));
+  for (const x of passos) if (x.t <= ate) for (const [id, d] of Object.entries(x.v)) p.set(id, { preco: um(p.get(id).preco + d), ultima: d });
+  return p;
+}
+// Quem dá para escalar na rodada: preço congelado na abertura do mercado, adversário e se o jogo já aconteceu.
+export function elenco(state, passos, w) {
+  const p = precos(state, passos, Date.parse(w.abre)), fecha = Date.parse(w.fecha), o = new Map();
+  for (const x of state.players) o.set(x.id, { id: x.id, div: x.division, ...p.get(x.id), adv: null, jogou: false, m: null });
+  for (const r of state.rounds) if (r.number === w.r) for (const m of r.matches) for (const [a, b] of [[m.p1, m.p2], [m.p2, m.p1]]) { const x = o.get(a); if (x) Object.assign(x, { adv: b, m, jogou: m.played && (!m.at || Date.parse(m.at) < fecha) }); }
+  return o;
+}
+export function defeitoTime(state, el, js, cap, dinheiro, eu) {
+  if (new Set(js).size !== 6 || js.some((i) => !el.has(i)) || [1, 2].some((d) => js.filter((i) => el.get(i).div === d).length !== 3)) return "Escolha 3 jogadores de cada divisão.";
+  if (!js.includes(cap)) return "Escolha o capitão.";
+  if (eu && js.some((i) => el.get(i).adv === eu)) return "Você não pode escalar o seu adversário da rodada.";
+  if (um(js.reduce((s, i) => s + el.get(i).preco, 0)) > um(dinheiro)) return "O time passou do seu dinheiro.";
+  return "";
+}
+// Refaz a história de todo mundo a partir dos times salvos. dados = { gente:[{a,j}], mercado:[{r,abre,fecha}], times:[{a,r,js,c}] }
+export function cartola(state, dados, passos = mercado(state)) {
+  const ws = [...dados.mercado].sort((a, b) => a.r - b.r), el = new Map(ws.map((w) => [w.r, elenco(state, passos, w)])), porJogo = new Map(passos.map((x) => [x.m.id, x])), out = new Map();
+  for (const g of dados.gente) {
+    const ganhos = [], rod = {}, meus = new Map(dados.times.filter((t) => t.a === g.a).map((t) => [t.r, t]));
+    const din = (ate) => um(CARTOLA.inicial + ganhos.filter((x) => x.t <= ate).reduce((s, x) => s + x.v, 0));
+    for (const w of ws) {
+      const t = meus.get(w.r); if (!t) continue;
+      const e = el.get(w.r), dinheiro = din(Date.parse(w.abre));
+      if (defeitoTime(state, e, t.js, t.c, dinheiro + CARTOLA.folga, g.j)) { rod[w.r] = { invalido: true, pts: 0, itens: [] }; continue; }
+      const itens = t.js.map((id) => {
+        const x = e.get(id), m = x.m, i = { id, cap: id === t.c, preco: x.preco, pts: null, v: 0, anulado: x.jogou };
+        if (!m?.played || x.jogou) return i;
+        const p1 = m.p1 === id; i.pts = pontosCartola(p1 ? m.s1 : m.s2, p1 ? m.s2 : m.s1, p1 ? m.c1 : m.c2, p1 ? m.c2 : m.c1) * (i.cap ? 2 : 1);
+        const ps = porJogo.get(m.id); i.v = ps?.v[id] || 0; ganhos.push({ t: ps?.t || 0, v: i.v }); return i;
+      });
+      rod[w.r] = { itens, pts: itens.reduce((s, i) => s + (i.pts || 0), 0), feitos: itens.filter((i) => i.pts !== null).length, v: um(itens.reduce((s, i) => s + i.v, 0)) };
+    }
+    out.set(g.a, { ...g, rod, total: Object.values(rod).reduce((s, r) => s + r.pts, 0), dinheiro: din(Infinity), dinheiroEm: (w) => din(Date.parse(w.abre)) });
+  }
+  return { gente: out, elencos: el };
+}

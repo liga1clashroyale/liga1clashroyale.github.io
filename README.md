@@ -28,3 +28,10 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Mural: campo `wall` dos dados, lista de `{id, texto, quem, alvo, data, st}`; `st` é `aberta`, `cumpriu`, `pipocou` ou `resenha`.
 - Contas (tabela, chances, conquistas, bolão): `js/calc.js`. Telas: `js/novidades.js`.
 - Ao mudar arquivos `.js` ou `.css`, aumente o número `?v=` em `index.html` e nos `import`.
+
+## Cartola da Liga
+- Ativar: rodar `supabase/cartola.sql` (depois de `novidades.sql`). O mercado de cada rodada fica na tabela `liga_mercado`; o fechamento pode ser mudado na própria tela, com login de organizador.
+- Calendário: rodadas pares de domingo a quarta, ímpares de quinta a sábado. O mercado abre às 12h do 1º dia da rodada anterior e fecha às 23:59 da véspera da rodada.
+- Preços, pontos e dinheiro são recalculados a partir dos resultados em `js/calc.js` (`mercado`, `elenco`, `cartola`). O preço de um mercado usa só resultados com `at` anterior à abertura dele.
+- **Todo resultado novo precisa de `at` com a hora real em que foi lançado. Nunca use hora retroativa nem apague o `at` de um resultado: isso muda preços já usados.**
+- Nova temporada: inserir as rodadas em `liga_mercado` com o número da temporada.

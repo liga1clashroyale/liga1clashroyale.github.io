@@ -1,5 +1,6 @@
 // Telas novas: bolão, craque, mural, simulador, chances, posições, conquistas, figurinhas, clássicos, retrospectiva e inscrição.
-import * as C from "./calc.js?v=4";
+import * as C from "./calc.js?v=5";
+import { criarCartola } from "./cartola.js?v=5";
 
 export function criarNovidades(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render, fmtDate, todayISO, saveCanvas, zone } = ctx;
@@ -21,12 +22,13 @@ export function criarNovidades(ctx) {
   /* ---------- comunidade (Supabase) ---------- */
   const token = () => guarda.ler("liga-token");
   async function carregar() {
+    cart.carregar();
     if (!sb()) { comEstado = "erro"; return; }
     const { data, error } = await sb().rpc("liga_comunidade", { p_token: token() });
     const antes = comEstado + comTxt;
     if (error) comEstado = error.code === "PGRST202" || error.code === "42883" ? "desligado" : com ? "ok" : "erro";
     else { com = data; comEstado = "ok"; comTxt = JSON.stringify(data); if (token() && !data.eu) guarda.por("liga-token", null); }
-    if (antes !== comEstado + comTxt && !document.querySelector(".modal") && !document.activeElement?.matches?.("select, input, textarea") && ["tabela", "", "bolao", "craque", "inscricao", "mais"].includes(route())) desenhar();
+    if (antes !== comEstado + comTxt && !document.querySelector(".modal") && !document.activeElement?.matches?.("select, input, textarea") && ["tabela", "", "bolao", "craque", "inscricao", "mais", "ativar"].includes(route())) desenhar();
   }
   // redesenha sem perder o foco do teclado
   function desenhar() { const k = document.activeElement?.dataset?.n; render(); if (k) document.querySelector(`[data-n="${CSS.escape(k)}"]`)?.focus({ preventScroll: true }); }
@@ -37,10 +39,10 @@ export function criarNovidades(ctx) {
     if (data?.sair) { guarda.por("liga-token", null); if (com) com.eu = null; toast(data.erro); desenhar(); contaDialog(); return null; }
     return data;
   }
-  function indisponivel(oque) {
-    if (comEstado === "ok") return "";
-    if (comEstado === "carregando") return `<section class="panel"><div class="empty">Carregando…</div></section>`;
-    if (comEstado === "erro") return `<section class="panel"><div class="empty">Não consegui falar com o servidor. Recarregue a página em instantes.</div></section>`;
+  function indisponivel(oque, st = comEstado) {
+    if (st === "ok") return "";
+    if (st === "carregando") return `<section class="panel"><div class="empty">Carregando…</div></section>`;
+    if (st === "erro") return `<section class="panel"><div class="empty">Não consegui falar com o servidor. Recarregue a página em instantes.</div></section>`;
     return `<section class="panel"><div class="empty"><b>${oque} abre em breve.</b><br>Os organizadores estão preparando tudo.${isEditor() ? `<br><br><a class="btn sm" href="#/ativar">Ativar agora</a>` : ""}</div></section>`;
   }
   function contaBarra(para) {
@@ -58,7 +60,7 @@ export function criarNovidades(ctx) {
       e.preventDefault(); const b = $("form .btn", md); b.disabled = true;
       const r = await rpc("liga_entrar", { p_apelido: $("#ap", md).value, p_pin: $("#pn", md).value, p_nova: nova }); b.disabled = false;
       if (!r) return; if (r.erro) { $(".erro", md).textContent = r.erro; return; }
-      guarda.por("liga-token", r.token); md.remove(); toast(`Bem-vindo, ${r.apelido}!`); await carregar(); desenhar(); depois?.();
+      guarda.por("liga-token", r.token); md.remove(); toast(`Bem-vindo, ${r.apelido}!`); await Promise.all([carregar(), cart.carregar()]); desenhar(); depois?.();
     };
     $("#ap", md).focus();
   }
@@ -276,7 +278,7 @@ export function criarNovidades(ctx) {
   function viewInscricao() {
     const aberta = S().signup?.open !== false, cab = topo("📝 Próxima temporada", "Quer jogar a Liga 1? Deixe seus dados e os organizadores chamam você.");
     if (comEstado !== "ok") return cab + indisponivel("A inscrição");
-    return `${cab}${isEditor() ? `<div class="acts wrap esq"><button class="btn sm" data-n="inscritos">Ver inscritos (${com.inscritos})</button><button class="btn ghost sm" data-n="abrir">${aberta ? "Fechar inscrições" : "Abrir inscrições"}</button><button class="btn ghost sm" data-n="contas">Contas do bolão</button></div>` : ""}
+    return `${cab}${isEditor() ? `<div class="acts wrap esq"><button class="btn sm" data-n="inscritos">Ver inscritos (${com.inscritos})</button><button class="btn ghost sm" data-n="abrir">${aberta ? "Fechar inscrições" : "Abrir inscrições"}</button><button class="btn ghost sm" data-n="contas">Contas</button></div>` : ""}
       ${aberta ? `<section class="panel cx"><form id="insc" class="insc"><div class="form-row"><div><label class="f" for="i1">Seu nome</label><input class="input" id="i1" required maxlength="60" autocomplete="name"></div><div><label class="f" for="i2">Nick no Clash Royale</label><input class="input" id="i2" required maxlength="30" autocomplete="off"></div></div>
       <div class="form-row"><div><label class="f" for="i3">Tag do jogador (opcional)</label><input class="input" id="i3" placeholder="#ABC123" maxlength="13" autocomplete="off"></div><div><label class="f" for="i4">Cidade e estado</label><input class="input" id="i4" maxlength="60"></div></div>
       <label class="f" for="i5">WhatsApp com DDD</label><input class="input" id="i5" type="tel" inputmode="tel" required maxlength="20" autocomplete="tel"><p class="mini">Só os organizadores veem o seu WhatsApp, e usam apenas para falar da Liga. A inscrição entra na lista de espera; não garante vaga.</p><p class="erro" role="alert"></p><button class="btn" data-n="inscrever" type="button">Enviar inscrição</button></form></section>`
@@ -297,29 +299,31 @@ export function criarNovidades(ctx) {
   }
   async function contasDialog() {
     const l = await rpc("liga_admin", { p_acao: "listar" }); if (!l || l.erro) return l && toast(l.erro);
-    const md = dialog(`Contas do bolão (${l.length})`, l.map((x) => `<div class="hrow"><div><b>${esc(x.apelido)}</b><small>${plural(x.palpites, "palpite", "palpites")} · ${plural(x.votos, "voto", "votos")} · desde ${new Date(x.criado).toLocaleDateString("pt-BR")}</small></div><div class="acts"><button class="btn ghost sm" data-p="${x.id}">Novo PIN</button><button class="btn ghost sm" data-r="${x.id}">Remover</button></div></div>`).join("") || `<div class="empty">Nenhuma conta criada ainda.</div>`);
+    const nicks = cart.nicks(); const md = dialog(`Contas (${l.length})`, l.map((x) => `<div class="hrow"><div><b>${esc(x.apelido)}</b><small>${nicks[x.apelido] ? `Joga como ${nick(nicks[x.apelido])} · ` : ""}${plural(x.palpites, "palpite", "palpites")} · ${plural(x.votos, "voto", "votos")} · desde ${new Date(x.criado).toLocaleDateString("pt-BR")}</small></div><div class="acts"><button class="btn ghost sm" data-p="${x.id}">Novo PIN</button>${nicks[x.apelido] ? `<button class="btn ghost sm" data-s="${x.id}">Soltar nick</button>` : ""}<button class="btn ghost sm" data-r="${x.id}">Remover</button></div></div>`).join("") || `<div class="empty">Nenhuma conta criada ainda.</div>`);
     md.querySelectorAll("[data-p]").forEach((b) => b.onclick = async () => { const n = prompt("Novo PIN (4 a 8 números):"); if (!n) return; if (!/^\d{4,8}$/.test(n)) return toast("Use de 4 a 8 números."); const r = await rpc("liga_admin", { p_acao: "pin", p_id: +b.dataset.p, p_pin: n }); if (r) toast(r.erro || "PIN trocado. Avise a pessoa."); });
+    md.querySelectorAll("[data-s]").forEach((b) => b.onclick = async () => { if (!confirm("Desligar esta conta do nick? A pessoa poderá escolher de novo.")) return; const r = await rpc("liga_admin_cartola", { p_acao: "soltar", p_id: +b.dataset.s }); if (r) { toast(r.erro || "Nick liberado."); if (r.ok) { b.remove(); cart.carregar(); } } });
     md.querySelectorAll("[data-r]").forEach((b) => b.onclick = async () => { if (!confirm("Remover esta conta, com palpites e votos?")) return; const r = await rpc("liga_admin", { p_acao: "remover", p_id: +b.dataset.r }); if (r?.ok) { b.closest(".hrow").remove(); carregar(); } });
   }
   function viewAtivar() {
-    if (comEstado === "ok") return topo("Tudo ativado ✅", "Bolão, craque da rodada e inscrições já estão funcionando.") + `<a class="btn" href="#/bolao">Ir para o bolão</a>`;
-    return topo("Ativar bolão, craque e inscrições", "Para os organizadores. Só precisa ser feito uma vez.") + `<section class="panel cx passos"><ol><li>Toque em <b>Copiar código</b>.<br><button class="btn sm" data-n="copiar">Copiar código</button></li><li>Abra o <a href="https://supabase.com/dashboard/project/gcazyjtwzlumklxkwrdg/sql/new" target="_blank" rel="noopener">editor do Supabase</a> e entre na sua conta.</li><li>Cole o código na área em branco e toque em <b>Run</b>. Se aparecer um aviso, confirme.</li><li>Deve aparecer "Pronto!". Volte aqui e <a href="#/bolao" data-n="conferir">confira o bolão</a>.</li></ol></section>`;
+    if (comEstado === "ok" && cart.estado() === "ok") return topo("Tudo ativado ✅", "Cartola, bolão, craque da rodada e inscrições já estão funcionando.") + `<a class="btn" href="#/cartola">Ir para o Cartola</a>`;
+    if (comEstado === "carregando" || cart.estado() === "carregando") return topo("Ativar", "Conferindo…");
+    return topo(comEstado === "ok" ? "Ativar o Cartola da Liga" : "Ativar tudo", "Para os organizadores. Só precisa ser feito uma vez.") + `<section class="panel cx passos"><ol><li>Toque em <b>Copiar código</b>.<br><button class="btn sm" data-n="copiar">Copiar código</button></li><li>Abra o <a href="https://supabase.com/dashboard/project/gcazyjtwzlumklxkwrdg/sql/new" target="_blank" rel="noopener">editor do Supabase</a> e entre na sua conta.</li><li>Cole o código na área em branco e toque em <b>Run</b>. Se aparecer um aviso, confirme.</li><li>Deve aparecer "Pronto!". Volte aqui e recarregue a página para conferir.</li></ol></section>`;
   }
 
   /* ---------- entradas ---------- */
-  const TILES = [["bolao", "🎯", "Bolão", "Palpite e dispute o ranking", 1], ["craque", "⭐", "Craque da rodada", "Vote em quem jogou mais", 1], ["mural", "💬", "Mural da resenha", "Promessas com carimbo"], ["simulador", "🔮", "Simulador", "Monte o fim da temporada"], ["chances", "📊", "Chances", "Título, G4 e queda"], ["posicoes", "📈", "Sobe e desce", "A corrida rodada a rodada"], ["conquistas", "🏅", "Conquistas", "Os selos de cada um"], ["figurinhas", "🎴", "Figurinhas", "O álbum da Liga"], ["rivalidades", "🔥", "Clássicos", "Os duelos mais quentes"], ["retro", "🎬", "Retrospectiva", "A temporada em cartões"], ["inscricao", "📝", "Inscrição", "Jogue a próxima temporada", 1], ["campeoes", "👑", "Campeões", "Os donos da coroa"], ["comparar", "⚔️", "Comparar", "Dois jogadores lado a lado"], ["regulamento", "📜", "Regulamento", "Como funciona a Liga"]];
-  const tiles = (l) => `<div class="tiles">${l.map(([k, i, t, d, s]) => `<a class="tile" href="#/${k}"><i>${i}</i><b>${t}</b><span>${s && comEstado === "desligado" ? "Abre em breve" : d}</span></a>`).join("")}</div>`;
+  const TILES = [["cartola", "🎩", "Cartola da Liga", "Escale 6 e dispute"], ["bolao", "🎯", "Bolão", "Palpite e dispute o ranking", 1], ["craque", "⭐", "Craque da rodada", "Vote em quem jogou mais", 1], ["mural", "💬", "Mural da resenha", "Promessas com carimbo"], ["simulador", "🔮", "Simulador", "Monte o fim da temporada"], ["chances", "📊", "Chances", "Título, G4 e queda"], ["posicoes", "📈", "Sobe e desce", "A corrida rodada a rodada"], ["conquistas", "🏅", "Conquistas", "Os selos de cada um"], ["figurinhas", "🎴", "Figurinhas", "O álbum da Liga"], ["rivalidades", "🔥", "Clássicos", "Os duelos mais quentes"], ["retro", "🎬", "Retrospectiva", "A temporada em cartões"], ["inscricao", "📝", "Inscrição", "Jogue a próxima temporada", 1], ["campeoes", "👑", "Campeões", "Os donos da coroa"], ["comparar", "⚔️", "Comparar", "Dois jogadores lado a lado"], ["regulamento", "📜", "Regulamento", "Como funciona a Liga"]];
+  const tiles = (l) => `<div class="tiles">${l.map(([k, i, t, d, s]) => `<a class="tile" href="#/${k}"><i>${i}</i><b>${t}</b><span>${(s && comEstado === "desligado") || (k === "cartola" && cart.estado() === "desligado") ? "Abre em breve" : d}</span></a>`).join("")}</div>`;
   const viewMais = () => topo("Mais da Liga", "Tudo o que dá para fazer por aqui.") + tiles(TILES);
   function inicio() {
-    const f = falas()[0], ids = comEstado === "ok" ? ["bolao", "craque", "simulador", "chances"] : ["simulador", "chances", "posicoes", "figurinhas"];
-    return `<section class="sec"><div class="sec-h"><h2 class="h2">Entre no jogo</h2><a href="#/mais">Ver tudo</a></div>${tiles(TILES.filter((t) => ids.includes(t[0])))}${f ? `<div class="mural um">${fala(f)}</div>` : ""}</section>`;
+    const f = falas()[0], ids = comEstado === "ok" ? ["cartola", "bolao", "craque", "simulador"] : ["simulador", "chances", "posicoes", "figurinhas"];
+    return `<section class="sec"><div class="sec-h"><h2 class="h2">Entre no jogo</h2><a href="#/mais">Ver tudo</a></div>${cart.faixa()}${tiles(TILES.filter((t) => ids.includes(t[0])))}${f ? `<div class="mural um">${fala(f)}</div>` : ""}</section>`;
   }
 
   async function clique(t) {
     const [a, x, y] = t.dataset.n.split(":");
     if (a === "div") { div = +x; return desenhar(); }
     if (a === "conta") return contaDialog();
-    if (a === "sair") { await rpc("liga_sair", { p_token: token() }); guarda.por("liga-token", null); com.eu = null; com.meus = {}; return desenhar(); }
+    if (a === "sair") { await rpc("liga_sair", { p_token: token() }); guarda.por("liga-token", null); com.eu = null; com.meus = {}; cart.saiu(); return desenhar(); }
     if (a === "pal" || a === "voto") {
       if (!com?.eu) return contaDialog(() => clique(t));
       t.disabled = true;
@@ -338,13 +342,14 @@ export function criarNovidades(ctx) {
     if (a === "inscritos") return inscritosDialog();
     if (a === "contas") return contasDialog();
     if (a === "abrir") return commit((s) => { s.signup = { ...(s.signup || {}), open: s.signup?.open === false }; }, "Inscrições atualizadas!", "Abriu ou fechou as inscrições");
-    if (a === "conferir") return carregar();
-    if (a === "copiar") { try { await navigator.clipboard.writeText(await (await fetch("supabase/novidades.sql")).text()); toast("Código copiado!"); } catch { toast("Não consegui copiar. Abra pelo Chrome ou Safari."); } }
+    if (a[0] === "@") return cart.clique(t);
+    if (a === "copiar") { try { await navigator.clipboard.writeText((await Promise.all((comEstado === "ok" ? ["cartola"] : ["novidades", "cartola"]).map(async (f) => (await fetch(`supabase/${f}.sql?v=5`)).text()))).join("\n\n")); toast("Código copiado!"); } catch { toast("Não consegui copiar. Abra pelo Chrome ou Safari."); } }
   }
-  function mudou(t) { if (t.dataset.nc === "foco") { foco[div] = t.value; t.blur(); render(); } if (t.dataset.nc === "retro") { t.blur(); location.hash = t.value ? `#/retro?id=${t.value}` : "#/retro"; } }
+  function mudou(t) { if (t.dataset.nc[0] === "@") return cart.mudou(t); if (t.dataset.nc === "foco") { foco[div] = t.value; t.blur(); render(); } if (t.dataset.nc === "retro") { t.blur(); location.hash = t.value ? `#/retro?id=${t.value}` : "#/retro"; } }
   document.addEventListener("click", (e) => { const g = e.target.closest?.("[data-foco]"); if (g) { foco[div] = g.dataset.foco; render(); } });
 
-  return { views: { mais: viewMais, bolao: viewBolao, craque: viewCraque, mural: viewMural, simulador: viewSimulador, chances: viewChances, posicoes: viewPosicoes, conquistas: viewConquistas, figurinhas: viewFigurinhas, rivalidades: viewRivalidades, rivalidade: viewRivalidade, retro: viewRetro, inscricao: viewInscricao, ativar: viewAtivar },
-    titulos: { bolao: "Bolão", craque: "Craque da rodada", mural: "Mural da resenha", simulador: "Simulador", chances: "Chances", posicoes: "Sobe e desce", conquistas: "Conquistas", figurinhas: "Figurinhas", rivalidades: "Clássicos", rivalidade: "Clássico", retro: "Retrospectiva", inscricao: "Inscrição", ativar: "Ativar" },
+  const cart = criarCartola({ ...ctx, token, rpc, contaDialog, topo, quem, nick, plural, desenhar, indisponivel: (o, st) => indisponivel(o, st) });
+  return { views: { mais: viewMais, cartola: cart.view, bolao: viewBolao, craque: viewCraque, mural: viewMural, simulador: viewSimulador, chances: viewChances, posicoes: viewPosicoes, conquistas: viewConquistas, figurinhas: viewFigurinhas, rivalidades: viewRivalidades, rivalidade: viewRivalidade, retro: viewRetro, inscricao: viewInscricao, ativar: viewAtivar },
+    titulos: { cartola: "Cartola da Liga", bolao: "Bolão", craque: "Craque da rodada", mural: "Mural da resenha", simulador: "Simulador", chances: "Chances", posicoes: "Sobe e desce", conquistas: "Conquistas", figurinhas: "Figurinhas", rivalidades: "Clássicos", rivalidade: "Clássico", retro: "Retrospectiva", inscricao: "Inscrição", ativar: "Ativar" },
     inicio, craques, selosDe, clique, mudou, carregar };
 }

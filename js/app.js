@@ -1,8 +1,8 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=4";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=4";
-import { DECK_IDS } from "./deckids.js?v=4";
-import { tabela } from "./calc.js?v=4";
-import { criarNovidades } from "./novidades.js?v=4";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=5";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=5";
+import { DECK_IDS } from "./deckids.js?v=5";
+import { tabela } from "./calc.js?v=5";
+import { criarNovidades } from "./novidades.js?v=5";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -197,7 +197,8 @@ const copyBtn = (d) => { const l = deckLink(d); return l ? `<a class="btn sm" hr
 const pct = (o) => Math.round((100 * o.w) / o.n) + "%";
 function currentRound(div) {
   const t = todayISO();
-  return state.rounds.find((r) => r.division === div && r.start <= t && t <= r.end)?.number || 0;
+  // se as datas se cruzarem, vale a rodada mais nova
+  return state.rounds.filter((r) => r.division === div && r.start <= t && t <= r.end).at(-1)?.number || 0;
 }
 
 /* ============ Componentes ============ */
@@ -257,7 +258,7 @@ function viewTabela() {
   const leaders = [1, 2].map((d) => standings(d)[0]);
   return `
   <section class="hero"><img src="assets/logo.webp" alt="">
-    <div><h1>Liga 1 de Clash Royale</h1><p>Campeonato de Clash Royale em duas divisões, com confrontos semanais em melhor de 3 partidas. Acompanhe a classificação, os resultados, os decks e as cartas mais usadas.</p>
+    <div><h1>Liga 1 de Clash Royale</h1><p>Campeonato de Clash Royale em duas divisões, com duas rodadas por semana e 3 partidas por confronto. Acompanhe a classificação, os resultados, os decks e as cartas mais usadas.</p>
     <div class="chips"><span class="chip">Rodada <b>${rd}</b> de 18</span><span class="chip"><b>${total}</b>/${all} confrontos jogados</span>
     ${leaders.map((l, i) => l ? `<span class="chip">Líder ${i + 1}ª: <b>${esc(l.p.nick)}</b></span>` : "").join("")}</div>
     <div class="chips"><a class="btn ghost sm" href="#/regulamento">📜 Regulamento</a><a class="btn ghost sm" href="#/comparar">⚔️ Comparar jogadores</a></div></div>
@@ -368,7 +369,7 @@ function viewPartidas() {
   const rounds = state.rounds.filter((r) => r.division === partDiv).map((r) => {
     const rows = r.matches.map((m) => matchRow({ r, m }, false)).join("");
     const some = r.matches.some((m) => m.played);
-    return `<section class="panel round d${partDiv}" id="r${partDiv}-${r.number}"><div class="round-h"><div>Rodada ${r.number}${r.number === cur ? '<span class="live">AGORA</span>' : ""}</div><span class="acts"><span>${fmtDate(r.start)} – ${fmtDate(r.end)}</span>${some ? `<button class="btn ghost sm" data-share="r:${partDiv}:${r.number}">Compartilhar</button>` : ""}</span></div>${rows}</section>`;
+    return `<section class="panel round d${partDiv}" id="r${partDiv}-${r.number}"><div class="round-h"><div>Rodada ${r.number}${r.number === cur ? '<span class="live">AGORA</span>' : ""}</div><span class="acts"><span>${r.matches.every((m) => m.played) ? "Encerrada" : `${fmtDate(r.start)} – ${fmtDate(r.end)}`}</span>${some ? `<button class="btn ghost sm" data-share="r:${partDiv}:${r.number}">Compartilhar</button>` : ""}</span></div>${rows}</section>`;
   }).join("");
   return `<div class="tabs" role="tablist">${[1, 2].map((x) => `<button data-pdiv="${x}" class="${partDiv === x ? "on" : ""}">${x}ª divisão</button>`).join("")}</div>${rounds}`;
 }
@@ -426,7 +427,7 @@ function viewCampeoes() {
   return `
   <section class="panel" style="padding:18px;margin-bottom:22px"><h2 class="h2">👑 Campeões por temporada</h2>
     ${ch.length ? ch.map((c) => `<div class="match" style="cursor:default"><span><b>${esc(c.season)}</b></span><span class="chip">${esc(c.title)}</span><span class="side r"><b>${esc(c.nick)}</b></span></div>`).join("")
-      : `<div class="empty">Nenhuma temporada encerrada ainda. A primeira termina na rodada 18 (abril).</div>`}
+      : `<div class="empty">Nenhuma temporada encerrada ainda. A primeira termina na rodada 18, em ${fmtDate(state.rounds.reduce((e, r) => (r.end > e ? r.end : e), ""))}.</div>`}
   </section>`;
 }
 
@@ -487,7 +488,7 @@ function viewRegulamento() {
   const li = (a) => `<ul>${a.map((t) => `<li>${t}</li>`).join("")}</ul>`;
   return `<section class="panel rules">
     <h2 class="h2">📜 Regulamento</h2>
-    <h3>Formato</h3>${li([`Duas divisões com ${state.players.filter((p) => p.division === 1).length} jogadores cada.`, `${n} rodadas, uma por semana, de domingo a sábado. A temporada termina em ${fmtDate(last)}.`, "Todos se enfrentam duas vezes dentro da divisão.", "Cada confronto tem 3 partidas, e as 3 contam para a pontuação."])}
+    <h3>Formato</h3>${li([`Duas divisões com ${state.players.filter((p) => p.division === 1).length} jogadores cada.`, `${n} rodadas, duas por semana: uma de domingo a quarta, até 23:59, e outra de quinta a sábado, até 23:59. A temporada termina em ${fmtDate(last)}.`, "Todos se enfrentam duas vezes dentro da divisão.", "Cada confronto tem 3 partidas, e as 3 contam para a pontuação."])}
     <h3>Pontuação e desempate</h3>${li(["Vence o confronto quem ganhar mais partidas.", "Cada partida vencida vale 1 ponto.", "A classificação segue esta ordem: vitórias em confrontos, pontos, saldo de coroas e coroas ganhas."])}
     <h3>Fim da temporada</h3>${li(["<b>1ª divisão:</b> do 1º ao 4º, vaga na Copa. Do 8º ao 10º, rebaixamento.", "<b>2ª divisão:</b> do 1º ao 3º, acesso à 1ª divisão e vaga na Copa. O 4º também vai para a Copa."])}
     ${state.rules ? `<h3>Outras regras</h3><div class="rules-x">${esc(state.rules)}</div>` : ""}
