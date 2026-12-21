@@ -1,5 +1,5 @@
 // Cartola da Liga: mercado, escalação, ranking e times da rodada. As contas ficam em calc.js.
-import * as C from "./calc.js?v=5";
+import * as C from "./calc.js?v=6";
 
 export function criarCartola(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, toast, dialog, route, token, rpc, contaDialog, topo, nick, plural, desenhar, indisponivel } = ctx;
@@ -92,8 +92,8 @@ export function criarCartola(ctx) {
   }
   const regras = () => `<details class="panel cx ca-r"><summary>Como funciona</summary><ul>
     <li><b>Time:</b> 3 jogadores da 1ª divisão e 3 da 2ª. Confirme de novo a cada rodada.</li>
-    <li><b>Pontos:</b> 2 por partida vencida, mais 3 por vencer o confronto e 0,5 por coroa de saldo. Saldo negativo tira pontos. O capitão pontua em dobro.</li>
-    <li><b>Dinheiro:</b> todos começam com ${cs(C.CARTOLA.inicial)}. Quem ganha valoriza e quem perde desvaloriza; vencer alguém mais caro vale mais. O que o seu time valorizar ou perder muda o seu dinheiro.</li>
+    <li><b>Pontos:</b> 2 por partida vencida, mais 3 por vencer o confronto e 1 por coroa feita. Cada coroa sofrida tira 0,5. O capitão pontua em dobro.</li>
+    <li><b>Dinheiro:</b> todos começam com ${cs(C.CARTOLA.inicial)}. Quem ganha valoriza e quem perde desvaloriza; vencer alguém mais caro vale mais, e quanto maior o saldo de coroas, maior a mudança. O que o seu time valorizar ou perder muda o seu dinheiro.</li>
     <li><b>Mercado:</b> fecha quarta e sábado, às 23:59. Abre ao meio-dia de domingo e de quinta, para a rodada seguinte.</li>
     <li><b>Preços:</b> ficam parados enquanto o mercado está aberto. Resultado que entrar no site depois da abertura só mexe no preço do mercado seguinte.</li>
     <li><b>Jogo adiantado:</b> confronto com resultado antes de o mercado fechar não vale pontos. Jogo atrasado vale quando o resultado sair.</li>

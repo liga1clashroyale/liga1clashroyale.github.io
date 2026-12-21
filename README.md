@@ -35,3 +35,4 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Preços, pontos e dinheiro são recalculados a partir dos resultados em `js/calc.js` (`mercado`, `elenco`, `cartola`). O preço de um mercado usa só resultados com `at` anterior à abertura dele.
 - **Todo resultado novo precisa de `at` com a hora real em que foi lançado. Nunca use hora retroativa nem apague o `at` de um resultado: isso muda preços já usados.**
 - Nova temporada: inserir as rodadas em `liga_mercado` com o número da temporada.
+- Coroas: valem 1 ponto cada (sofrida, -0,5) e entram no preço pelo saldo do vencedor. Resultados sem `at` usam a conta antiga, sem coroas, para manter os preços de abertura da rodada 7.
