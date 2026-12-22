@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=7";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=7";
-import { DECK_IDS } from "./deckids.js?v=7";
-import { tabela } from "./calc.js?v=7";
-import { criarNovidades } from "./novidades.js?v=7";
-import { viewInicio } from "./inicio.js?v=7";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=8";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=8";
+import { DECK_IDS } from "./deckids.js?v=8";
+import { tabela } from "./calc.js?v=8";
+import { criarNovidades } from "./novidades.js?v=8";
+import { viewInicio } from "./inicio.js?v=8";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -98,19 +98,8 @@ const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" &&
 
 /* ============ Cálculos ============ */
 const P = (id) => state.players.find((p) => p.id === id) || { id, nick: "?", name: "", city: "" };
-// Escudo do jogador: cores da liga, desenho próprio e iniciais. Com foto cadastrada, a foto entra no escudo.
-const CORES = [["#c4213a", "#7d1226", "#fff"], ["#2456d6", "#16348a", "#fff"], ["#eab92d", "#b98a10", "#1a1300"], ["#e9ecf7", "#bcc4e0", "#0d1636"], ["#34427f", "#1d2756", "#fff"], ["#c4213a", "#2456d6", "#fff"]];
-const FAIXAS = ["M24 2H46V31C46 42 36 49 24 53Z", "M46 2V31C46 42 36 49 24 53L10 46Z", "M2 2H46V17H2Z", "M16 2H32V50L24 53L16 50Z"];
-function iniciais(p) {
-  const w = (p.nick || "?").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean).map((x) => (x.length > 6 ? x.replace(/^x+/i, "") : x));
-  return ((w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)) || "?").toUpperCase();
-}
-function avatar(p, cls = "ava") {
-  const i = Math.max(0, state.players.findIndex((x) => x.id === p.id)), [a, b, t] = CORES[i % 6], id = "e" + i;
-  return `<span class="${cls} escudo"><svg viewBox="0 0 48 55" aria-hidden="true"><path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z" fill="${a}"/>${p.photo
-    ? `<clipPath id="${id}"><path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z"/></clipPath><image href="${esc(p.photo)}" width="48" height="55" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`
-    : `<path d="${FAIXAS[Math.floor(i / 6) % 4]}" fill="${b}"/><text x="24" y="33" fill="${t}">${iniciais(p)}</text>`}<path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/></svg></span>`;
-}
+// Sem foto cadastrada, mostra o rei da logo. Moldura vermelha na 1ª divisão e azul na 2ª.
+const avatar = (p, cls = "ava") => `<span class="${cls} king" style="--c:${p.division === 2 ? "#2f63e6" : "#d2283f"};background-image:url('${esc(p.photo || "assets/rei.webp")}')"></span>`;
 const loc = (p) => [p.city, p.state].filter(Boolean).join("/");
 
 const standings = (div) => tabela(state, div);
@@ -201,7 +190,7 @@ function deckLink(d) {
   const ids = (d?.troops || []).map((n) => DECK_IDS[findCard(n).base]);
   return ids.length === 8 && ids.every(Boolean) ? `https://link.clashroyale.com/deck/en?deck=${ids.join(";")}` : "";
 }
-const copyBtn = (d) => { const l = deckLink(d); return l ? `<a class="btn sm" href="${l}" target="_blank" rel="noopener">⚔️ Abrir deck no jogo</a>` : ""; };
+const copyBtn = (d) => { const l = deckLink(d); return l ? `<a class="btn sm" href="${l}" target="_blank" rel="noopener">Abrir deck no jogo</a>` : ""; };
 const pct = (o) => Math.round((100 * o.w) / o.n) + "%";
 function currentRound(div) {
   const t = todayISO();
@@ -219,15 +208,6 @@ function cardTile(name, extra = "") {
   return `<div class="card"><div class="img">${img}${badge}</div>${esc(name.replace(/ · (Evoluída|Heróico)$/, ""))}${extra}</div>`;
 }
 
-const ICONS = {
-  tabela: '<path d="M7 4h10v3a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3M12 12v4M8 20h8M9 16h6v4H9z"/>',
-  duelo: '<path d="m14.5 17.5 6-6V4h-7.5l-6 6M13 19l6-6M16 16l4 4M19 21l2-2M4 4l6 6M3 9l4 4M6 13l-3 3 5 5 3-3"/>',
-  partidas: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',
-  cartas: '<path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 17l9 5 9-5"/>',
-  torneio: '<circle cx="12" cy="8" r="6"/><path d="M8.2 13 7 22l5-3 5 3-1.2-9"/>',
-  mais: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
-  campeoes: '<path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7Z"/>',
-};
 const ROUTES = [["tabela", "Início"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
 const route = () => (location.hash.replace(/^#\/?/, "").split("?")[0] || "tabela");
 const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
@@ -254,7 +234,7 @@ function chrome(inner) {
 function editorBar() {
   if (!user) return "";
   if (!isEditor()) return `<div class="bar" style="background:rgba(227,38,59,.12);border-color:rgba(227,38,59,.4)">Você entrou como ${esc(user.email)}, mas este e-mail não tem permissão para editar.</div>`;
-  return `<div class="bar"><span>✏️ Modo edição ativo — ${esc(user.email)}. Toque em um confronto para lançar o resultado.</span><button class="btn ghost sm" id="history">🕘 Histórico</button></div>`;
+  return `<div class="bar"><span>Modo edição ativo: ${esc(user.email)}. Toque em um confronto para lançar o resultado.</span><button class="btn ghost sm" id="history">Histórico</button></div>`;
 }
 
 /* ============ Telas ============ */
@@ -262,7 +242,7 @@ const viewTabela = () => viewInicio({ S: state, esc, P, avatar, purl, pid2q, fmt
 function matchRow({ r, m }, tag = true) {
   const a = P(m.p1), b = P(m.p2), w1 = m.played && m.s1 > m.s2, w2 = m.played && m.s2 > m.s1;
   const score = m.played ? `<span class="score">${m.s1} x ${m.s2}</span>` : `<span class="score pend">${m.date ? fmtDate(m.date) + (m.time ? " " + esc(m.time) : "") : "vs"}</span>`;
-  const sub = [tag ? `R${r.number} · ${r.division}ª div` : "", m.played ? `👑 ${m.c1} · ${m.c2}` : ""].filter(Boolean).map((t) => `<span class="crown-mini">${t}</span>`).join("");
+  const sub = [tag ? `R${r.number} · ${r.division}ª div` : "", m.played ? `Coroas ${m.c1} a ${m.c2}` : ""].filter(Boolean).map((t) => `<span class="crown-mini">${t}</span>`).join("");
   return `<button class="match" data-match="${m.id}">
     <span class="side ${w1 ? "win" : ""}"><span class="who">${avatar(a)}<b>${esc(a.nick)}</b></span></span>
     <span style="text-align:center">${score}${sub}</span>
@@ -271,34 +251,6 @@ function matchRow({ r, m }, tag = true) {
 function whenText({ r, m }) {
   if (m.date) return fmtDate(m.date) + (m.time ? " às " + esc(m.time) : "");
   return r.end < todayISO() ? `<span class="late">Atrasado</span>` : `${fmtDate(r.start)} a ${fmtDate(r.end)}`;
-}
-function nextStrip() {
-  const list = [...upcoming(1).slice(0, 5), ...upcoming(2).slice(0, 5)].sort((a, b) => a.r.number - b.r.number || a.r.division - b.r.division);
-  if (!list.length) return "";
-  return `<section class="sec"><div class="sec-h"><h2 class="h2">Próximos confrontos</h2><a href="#/partidas">Ver todos</a></div>
-    <div class="strip">${list.map((x) => `<button class="next d${x.r.division}" data-match="${x.m.id}">
-      <small>Rodada ${x.r.number} · ${x.r.division}ª divisão</small>
-      <span class="who">${avatar(P(x.m.p1))}<b>${esc(P(x.m.p1).nick)}</b></span><i>vs</i>
-      <span class="who">${avatar(P(x.m.p2))}<b>${esc(P(x.m.p2).nick)}</b></span>
-      <em>${whenText(x)}</em></button>`).join("")}</div></section>`;
-}
-function latestPanel() {
-  const l = latest().slice(0, 6);
-  return l.length ? `<section class="panel sec"><div class="panel-h"><h2 class="h2">Últimos resultados</h2></div>${l.map((x) => matchRow(x)).join("")}</section>` : "";
-}
-function highlights() {
-  const stars = [1, 2].map((d) => { const s = roundStar(d); return s && `<div class="hl"><small>⭐ Destaque da rodada ${s.r.number} · ${d}ª divisão</small>
-    <a class="who" href="${purl(s.p.id)}">${avatar(s.p)}<b>${esc(s.p.nick)}</b></a><p>${s.s} x ${s.os} contra ${esc(s.o.nick)}, com ${s.c} coroas a ${s.oc}.</p></div>`; });
-  const streaks = [1, 2].map((d) => {
-    const ps = state.players.filter((p) => p.division === d).map((p) => [p, streak(p.id)]), max = Math.max(0, ...ps.map((x) => x[1]));
-    if (max < 2) return "";
-    return `<div class="hl"><small>🔥 Maior sequência atual · ${d}ª divisão</small>${ps.filter((x) => x[1] === max).map(([p]) => `<a class="who" href="${purl(p.id)}">${avatar(p)}<b>${esc(p.nick)}</b></a>`).join("")}<p>${max} vitórias seguidas.</p></div>`;
-  });
-  const wd = weekDeck();
-  const deck = wd ? `<div class="hl wide"><small>🃏 Deck da semana · rodada ${wd.n}</small><a class="who" href="${purl(wd.pid)}">${avatar(P(wd.pid))}<b>${esc(P(wd.pid).nick)}</b></a>
-    <p>${wd.w} ${wd.w === 1 ? "partida vencida" : "partidas vencidas"} na rodada.</p><div class="deck eight">${wd.d.troops.map((n) => cardTile(n)).join("")}</div><div style="margin-top:12px">${copyBtn(wd.d)}</div></div>` : "";
-  const all = [...stars, ...nov.craques(), ...streaks, deck].filter(Boolean).join("");
-  return all ? `<section class="sec"><div class="sec-h"><h2 class="h2">Destaques</h2></div><div class="hls">${all}</div></section>` : "";
 }
 function standingsPanel(div, live = true) {
   {
@@ -311,7 +263,7 @@ function standingsPanel(div, live = true) {
       : `<span><i style="background:var(--green)"></i>Acesso à 1ª divisão e Copa</span><span><i style="background:var(--cyan)"></i>Classificação para a Copa</span>`;
     return `<section class="panel d${div}">
       <div class="panel-h"><h2 class="h2">${div}ª Divisão <span class="tag d${div}">Liga 1</span></h2>
-        ${live ? `<span class="acts"><button class="btn sm" data-share="t:${div}">Compartilhar</button><a class="btn ghost sm" href="?overlay=tabela&div=${div}" target="_blank" rel="noopener" title="Abrir tela para a live" aria-label="Transmitir na live">📡</a></span>` : ""}</div>
+        ${live ? `<span class="acts"><button class="btn sm" data-share="t:${div}">Compartilhar</button><a class="btn ghost sm" href="?overlay=tabela&div=${div}" target="_blank" rel="noopener" title="Abrir tela para a live">Live</a></span>` : ""}</div>
       <div style="overflow-x:auto"><table class="table"><thead><tr><th>#</th><th class="l">Jogador</th><th title="Partidas jogadas">PJ</th><th title="Vitórias">V</th><th title="Pontos">P</th><th title="Derrotas">D</th><th title="Coroas ganhas">CG</th><th title="Coroas perdidas">CP</th><th title="Saldo de coroas">SC</th></tr></thead><tbody>${rows}</tbody></table></div>
       <div class="legend">${legend}<span class="mini" style="flex-basis:100%">V = confrontos vencidos · P = partidas vencidas (de 3 por confronto) · Ordem: vitórias, pontos, saldo de coroas, coroas ganhas.</span></div>
     </section>`;
@@ -345,9 +297,9 @@ function viewDuelo() {
   <div class="tabs" role="tablist">${[1, 2].map((x) => `<button data-div="${x}" class="${duelDiv === x ? "on" : ""}">${x}ª divisão</button>`).join("")}</div>
   <section class="panel" style="padding:18px">
     <div class="panel-h" style="padding:0 0 14px"><h2 class="h2">Duelo em destaque</h2>
-      <span style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn sm" target="_blank" rel="noopener" href="?overlay=vs">📡 VS</a><a class="btn red sm" target="_blank" rel="noopener" href="?overlay=j1">📡 J1</a><a class="btn blue sm" target="_blank" rel="noopener" href="?overlay=j2">📡 J2</a></span></div>
+      <span class="live-b"><small>Telas para a live</small><a class="btn ghost sm" target="_blank" rel="noopener" href="?overlay=tabela&div=1">Tabela 1ª</a><a class="btn ghost sm" target="_blank" rel="noopener" href="?overlay=tabela&div=2">Tabela 2ª</a><a class="btn sm" target="_blank" rel="noopener" href="?overlay=vs">VS</a><a class="btn red sm" target="_blank" rel="noopener" href="?overlay=j1">J1</a><a class="btn blue sm" target="_blank" rel="noopener" href="?overlay=j2">J2</a></span></div>
     ${duelBoard(d)}${ctrl}
-    ${ed ? "" : `<p class="mini" style="text-align:center;margin:12px 0 0">Os botões 📡 abrem a tela limpa para colocar na live (OBS / Streamlabs). Ela atualiza sozinha.</p>`}
+    ${ed ? "" : `<p class="mini" style="text-align:center;margin:12px 0 0">Os botões acima abrem a tela limpa para colocar na live (OBS / Streamlabs). Ela atualiza sozinha.</p>`}
   </section>
   <h2 class="h2" style="margin:26px 0 4px">Jogadores da ${duelDiv}ª divisão</h2>
   <div class="players">${cards}</div>`;
@@ -364,11 +316,15 @@ function viewPartidas() {
   return `<div class="tabs" role="tablist">${[1, 2].map((x) => `<button data-pdiv="${x}" class="${partDiv === x ? "on" : ""}">${x}ª divisão</button>`).join("")}</div>${rounds}`;
 }
 
+function deckSemana() {
+  const w = weekDeck(); if (!w) return "";
+  return `<section class="panel cx" style="margin-bottom:22px"><h2 class="h2">Deck da semana</h2><p class="mini">Usado por <a href="${purl(w.pid)}">${esc(P(w.pid).nick)}</a> na rodada ${w.n}, com ${w.w} ${w.w === 1 ? "partida vencida" : "partidas vencidas"}.</p><div class="deck eight">${w.d.troops.map((n) => cardTile(n)).join("")}</div><div style="margin-top:14px">${copyBtn(w.d)}</div></section>`;
+}
 const MIN_GAMES = 4;
 function winPanel(troops) {
   const l = troops.filter(([, c]) => c.n >= MIN_GAMES).sort((a, b) => b[1].w / b[1].n - a[1].w / a[1].n || b[1].n - a[1].n).slice(0, 10);
   if (!l.length) return "";
-  return `<section class="panel" style="padding:18px;margin-bottom:22px"><h2 class="h2" style="margin-bottom:12px">📈 Maior taxa de vitória</h2>
+  return `<section class="panel" style="padding:18px;margin-bottom:22px"><h2 class="h2" style="margin-bottom:12px">Maior taxa de vitória</h2>
     ${l.map(([n, c]) => `<div class="wr"><div class="wr-c">${cardTile(n)}</div><div><b>${esc(n)}</b><div class="wr-bar"><i style="width:${(100 * c.w) / c.n}%"></i></div><small>${c.w} vitórias em ${c.n} partidas</small></div><strong>${pct(c)}</strong></div>`).join("")}
     <p class="mini" style="margin:12px 0 0">Só entram cartas com pelo menos ${MIN_GAMES} partidas de vencedor conhecido. Nos confrontos 2 x 1, o vencedor de cada partida precisa ser marcado pelos organizadores.</p></section>`;
 }
@@ -381,11 +337,12 @@ function viewCartas() {
   const list = CATALOG.filter((c) => (cardFilter === "all" || (cardFilter === "tower" ? c.tower : !c.tower && c.variant === cardFilter)) && (!cardQuery || norm(c.name).includes(norm(cardQuery))));
   return `
   <section class="panel" style="padding:18px;margin-bottom:22px">
-    <h2 class="h2" style="margin-bottom:16px">🏆 Top 8 cartas · ${esc(state.season?.name || "Temporada 1")}</h2>
+    <h2 class="h2" style="margin-bottom:16px">Top 8 cartas · ${esc(state.season?.name || "Temporada 1")}</h2>
     ${top ? `<div class="top8">${top}</div>` : `<div class="empty">Ainda não há decks cadastrados.</div>`}
-    ${tw ? `<div style="display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap"><h3 class="h2" style="font-size:20px">👑 Torre mais usada</h3><div style="width:92px">${cardTile(tw[0])}</div><b style="color:var(--gold)">${tw[1].uses} usos</b></div>` : ""}
+    ${tw ? `<div style="display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap"><h3 class="h2" style="font-size:20px">Torre mais usada</h3><div style="width:92px">${cardTile(tw[0])}</div><b style="color:var(--gold)">${tw[1].uses} usos</b></div>` : ""}
     <p class="mini" style="margin:14px 0 0">Contagem feita a partir dos decks cadastrados nos confrontos (cada partida conta).</p>
   </section>
+  ${deckSemana()}
   ${winPanel(troops)}
   <section class="panel" style="padding:18px">
     <h2 class="h2">Catálogo Clash Royale</h2>
@@ -415,7 +372,7 @@ function viewTorneio() {
 function viewCampeoes() {
   const ch = state.champions || [];
   return `
-  <section class="panel" style="padding:18px;margin-bottom:22px"><h2 class="h2">👑 Campeões por temporada</h2>
+  <section class="panel" style="padding:18px;margin-bottom:22px"><h2 class="h2">Campeões por temporada</h2>
     ${ch.length ? ch.map((c) => `<div class="match" style="cursor:default"><span><b>${esc(c.season)}</b></span><span class="chip">${esc(c.title)}</span><span class="side r"><b>${esc(c.nick)}</b></span></div>`).join("")
       : `<div class="empty">Nenhuma temporada encerrada ainda. A primeira termina na rodada 18, em ${fmtDate(state.rounds.reduce((e, r) => (r.end > e ? r.end : e), ""))}.</div>`}
   </section>`;
@@ -443,7 +400,7 @@ function viewJogador() {
     ${avatar(p, "duel-ava")}
     <div><h1>${esc(p.nick)}</h1><p>${esc(p.name)}${loc(p) ? " · " + esc(loc(p)) : ""} · ${p.division}ª divisão</p>
     <div class="form5">${formDots(p.id)}</div>
-    <div class="acts wrap"><a class="btn sm" href="#/comparar?a=${pid2q(p.id)}">⚔️ Comparar</a><a class="btn ghost sm" href="#/figurinhas?id=${pid2q(p.id)}">🎴 Figurinha</a><a class="btn ghost sm" href="#/retro?id=${pid2q(p.id)}">🎬 Retrospectiva</a></div></div>
+    <div class="acts wrap"><a class="btn sm" href="#/comparar?a=${pid2q(p.id)}">Comparar</a><a class="btn ghost sm" href="#/figurinhas?id=${pid2q(p.id)}">Figurinha</a><a class="btn ghost sm" href="#/retro?id=${pid2q(p.id)}">Retrospectiva</a></div></div>
   </section>
   ${nov.selosDe(p.id)}
   <div class="sboxes">${box(s.pos + "º", "Posição")}${box(s.v, "Vitórias")}${box(s.d, "Derrotas")}${box(s.pts, "Pontos")}${box((s.sc > 0 ? "+" : "") + s.sc, "Saldo de coroas")}${box(s.pj ? Math.round((100 * s.v) / s.pj) + "%" : "–", "Aproveitamento")}</div>
@@ -471,18 +428,18 @@ function viewComparar() {
       <h2 class="h2" style="margin:24px 0 10px">Confronto direto</h2>${h2h.length ? h2h.map((m) => matchRow(m)).join("") + `<p><a href="#/rivalidade?a=${pid2q(a.id)}&b=${pid2q(b.id)}">Ver a página deste clássico</a></p>` : `<p class="mini">Eles estão em divisões diferentes e não se enfrentam nesta temporada.</p>`}
       <h2 class="h2" style="margin:24px 0 10px">Cartas preferidas</h2><div class="cmp-fav">${fav(a)}${fav(b)}</div>`;
   }
-  return `<section class="panel" style="padding:18px"><h2 class="h2" style="margin-bottom:14px">⚔️ Comparar jogadores</h2><div class="cmp-sel">${sel("a", a)}${sel("b", b)}</div>${body}</section>`;
+  return `<section class="panel" style="padding:18px"><h2 class="h2" style="margin-bottom:14px">Comparar jogadores</h2><div class="cmp-sel">${sel("a", a)}${sel("b", b)}</div>${body}</section>`;
 }
 function viewRegulamento() {
   const last = state.rounds.reduce((e, r) => (r.end > e ? r.end : e), ""), n = Math.max(...state.rounds.map((r) => r.number));
   const li = (a) => `<ul>${a.map((t) => `<li>${t}</li>`).join("")}</ul>`;
   return `<section class="panel rules">
-    <h2 class="h2">📜 Regulamento</h2>
+    <h2 class="h2">Regulamento</h2>
     <h3>Formato</h3>${li([`Duas divisões com ${state.players.filter((p) => p.division === 1).length} jogadores cada.`, `${n} rodadas, duas por semana: uma de domingo a quarta, até 23:59, e outra de quinta a sábado, até 23:59. A temporada termina em ${fmtDate(last)}.`, "Todos se enfrentam duas vezes dentro da divisão.", "Cada confronto tem 3 partidas, e as 3 contam para a pontuação."])}
     <h3>Pontuação e desempate</h3>${li(["Vence o confronto quem ganhar mais partidas.", "Cada partida vencida vale 1 ponto.", "A classificação segue esta ordem: vitórias em confrontos, pontos, saldo de coroas e coroas ganhas."])}
     <h3>Fim da temporada</h3>${li(["<b>1ª divisão:</b> do 1º ao 4º, vaga na Copa. Do 8º ao 10º, rebaixamento.", "<b>2ª divisão:</b> do 1º ao 3º, acesso à 1ª divisão e vaga na Copa. O 4º também vai para a Copa."])}
     ${state.rules ? `<h3>Outras regras</h3><div class="rules-x">${esc(state.rules)}</div>` : ""}
-    ${isEditor() ? `<p class="mini">${state.rules ? "" : "Ainda não há regras de W.O., atraso ou remarcação. Só os organizadores veem este aviso."}</p><button class="btn sm" id="edit-rules">✏️ Editar outras regras</button>` : ""}
+    ${isEditor() ? `<p class="mini">${state.rules ? "" : "Ainda não há regras de W.O., atraso ou remarcação. Só os organizadores veem este aviso."}</p><button class="btn sm" id="edit-rules">Editar outras regras</button>` : ""}
   </section>`;
 }
 function dialog(title, inner, w = 560) {
@@ -522,10 +479,10 @@ const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.onlo
 async function shareImage(kind, div, num) {
   const W = 1080, rows = kind === "t" ? standings(div) : state.rounds.find((r) => r.division === div && r.number === num).matches;
   const RH = kind === "t" ? 78 : 128, top = kind === "t" ? 330 : 280, H = top + rows.length * RH + 90;
-  const [logo, king] = await Promise.all([loadImg("assets/logo.webp"), loadImg("assets/rei.webp"), document.fonts.load("60px 'Lilita One'"), document.fonts.load("800 30px Inter")]);
+  const [logo, king] = await Promise.all([loadImg("assets/logo.webp"), loadImg("assets/rei.webp"), document.fonts.load("60px 'Barlow Condensed'"), document.fonts.load("800 30px Barlow")]);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
-  const x = c.getContext("2d"), F = "'Lilita One',sans-serif", I = "Inter,sans-serif";
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#4a0d1c"); g.addColorStop(.5, "#0d1230"); g.addColorStop(1, "#10307a");
+  const x = c.getContext("2d"), F = "'Barlow Condensed',sans-serif", I = "Barlow,sans-serif";
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#0a1130"); g.addColorStop(1, "#0a1130");
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = div === 1 ? "#e3263b" : "#2563ff"; x.fillRect(0, 0, W, 12);
   const rr = (X, Y, w, h, r, f) => { x.beginPath(); x.roundRect(X, Y, w, h, r); x.fillStyle = f; x.fill(); };
@@ -598,7 +555,7 @@ function openMatch(id) {
       }
       if (!d) return `<div class="deck-side"><h5>${esc(p.nick)}</h5><div class="empty" style="padding:16px">Deck não cadastrado</div></div>`;
       return `<div class="deck-side"><h5>${esc(p.nick)}</h5><div class="deck">${(d.troops || []).map((n) => cardTile(n)).join("")}</div>
-        ${d.tower ? `<div class="tw">🏰 Torre: <b>${esc(d.tower)}</b></div>` : ""}<div style="margin-top:10px">${copyBtn(d)}</div></div>`;
+        ${d.tower ? `<div class="tw">Torre: <b>${esc(d.tower)}</b></div>` : ""}<div style="margin-top:10px">${copyBtn(d)}</div></div>`;
     };
     const edit = ed ? `
       <section class="panel" style="padding:14px;margin-bottom:12px">
@@ -609,19 +566,19 @@ function openMatch(id) {
         <div class="form-row"><div><label class="f">Data</label><input class="input" type="date" id="dt" value="${esc(m.date)}"></div>
         <div><label class="f">Horário</label><input class="input" type="time" id="tm" value="${esc(m.time)}"></div></div>
         <label style="display:flex;gap:8px;align-items:center;font-size:14px;margin:4px 0 12px"><input type="checkbox" id="pl" ${m.played ? "checked" : ""}> Confronto realizado (conta na tabela)</label>
-        <button class="btn" id="save-res">💾 Salvar resultado e decks</button>
+        <button class="btn" id="save-res">Salvar resultado e decks</button>
       </section>` : "";
     modal.innerHTML = `<div class="modal-box">
       <div class="modal-h"><h3>Rodada ${r.number} · ${r.division}ª divisão</h3><button class="x" aria-label="Fechar">×</button></div>
       <div class="modal-b">
         <div class="scoreline"><a href="${purl(a.id)}">${avatar(a, "duel-ava")}<b>${esc(a.nick)}</b></a>
-          <div><div class="big">${m.played ? `${m.s1} x ${m.s2}` : "VS"}</div>${m.played ? `<div class="mini">👑 coroas ${m.c1} · ${m.c2}</div>` : `<div class="mini">${fmtDate(r.start)} – ${fmtDate(r.end)}</div>`}</div>
+          <div><div class="big">${m.played ? `${m.s1} x ${m.s2}` : "VS"}</div>${m.played ? `<div class="mini">Coroas ${m.c1} a ${m.c2}</div>` : `<div class="mini">${fmtDate(r.start)} – ${fmtDate(r.end)}</div>`}</div>
           <a href="${purl(b.id)}">${avatar(b, "duel-ava")}<b>${esc(b.nick)}</b></a></div>
-        <p class="vs-lk"><a class="btn ghost sm" href="#/rivalidade?a=${pid2q(a.id)}&b=${pid2q(b.id)}">🥊 Tela de confronto</a></p>
+        <p class="vs-lk"><a class="btn ghost sm" href="#/rivalidade?a=${pid2q(a.id)}&b=${pid2q(b.id)}">Tela de confronto</a></p>
         ${edit}
         <div class="tabs games-tabs">${[0, 1, 2].map((i) => `<button data-g="${i}" class="${gameTab === i ? "on" : ""}">Partida ${i + 1}</button>`).join("")}</div>
         ${ed ? `<div class="winpick"><span>Quem venceu a partida ${gameTab + 1}?</span>${[a, b].map((p) => `<button class="${m.w?.[gameTab] === p.id ? "on" : ""}" data-w="${p.id}">${esc(p.nick)}</button>`).join("")}</div>`
-          : (() => { const w = gameWinner(m, gameTab); return w ? `<p class="gwin">🏆 Vitória de <b>${esc(P(w).nick)}</b></p>` : ""; })()}
+          : (() => { const w = gameWinner(m, gameTab); return w ? `<p class="gwin">Vitória de <b>${esc(P(w).nick)}</b></p>` : ""; })()}
         <div class="grid2">${deckView(a)}${deckView(b)}</div>
         <datalist id="cardlist">${CATALOG.map((c) => `<option value="${esc(c.name)}">`).join("")}</datalist>
       </div></div>`;
@@ -641,7 +598,7 @@ function openMatch(id) {
       if (m.played && m.s1 + m.s2 !== 3) return toast("O placar precisa somar 3 partidas.");
       const won = (p) => (m.w || []).filter((v) => v === p).length;
       if (m.played && (won(m.p1) > m.s1 || won(m.p2) > m.s2)) return toast("O placar não bate com os vencedores marcados nas partidas.");
-      if (m.played && !m.at) m.at = new Date().toISOString();
+      if (m.played && !m.at && !orig.played) m.at = new Date().toISOString(); // completar decks de jogo antigo não muda preços do Cartola
       sv.disabled = true;
       const before = canon(orig), draft = structuredClone(m); let sure = false;
       const ok = await commit((s) => {

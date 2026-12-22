@@ -78,15 +78,15 @@ export function jogosDe(state, pid) {
 export function maiorSequencia(state, pid) { let n = 0, max = 0; for (const x of jogosDe(state, pid)) if (x.m.played) { n = x.won ? n + 1 : 0; max = Math.max(max, n); } return max; }
 
 export const SELOS = {
-  invicto: ["🛡️", "Invicto", "3 ou mais confrontos e nenhuma derrota."],
-  chamas: ["🔥", "Em chamas", "3 ou mais vitórias seguidas em algum momento."],
-  vassoura: ["🧹", "Vassourada", "Venceu um confronto por 3 x 0."],
-  lider: ["🎯", "Matador de líder", "Venceu quem liderava a divisão antes da rodada."],
-  coroas: ["👑", "Rei das Coroas", "Quem mais ganhou coroas na divisão."],
-  muralha: ["🧱", "Muralha", "Quem menos levou coroas na divisão, com 3 ou mais confrontos."],
-  massacre: ["💥", "Atropelo", "Venceu um confronto com 5 ou mais coroas de saldo."],
-  camaleao: ["🦎", "Camaleão", "Usou 8 ou mais decks diferentes."],
-  topo: ["🚀", "Foi líder", "Terminou uma rodada em 1º lugar."],
+  invicto: ["invicto", "Invicto", "3 ou mais confrontos e nenhuma derrota."],
+  chamas: ["chamas", "Em chamas", "3 ou mais vitórias seguidas em algum momento."],
+  vassoura: ["vassoura", "Vassourada", "Venceu um confronto por 3 x 0."],
+  lider: ["lider", "Matador de líder", "Venceu quem liderava a divisão antes da rodada."],
+  coroas: ["coroas", "Rei das Coroas", "Quem mais ganhou coroas na divisão."],
+  muralha: ["muralha", "Muralha", "Quem menos levou coroas na divisão, com 3 ou mais confrontos."],
+  massacre: ["massacre", "Atropelo", "Venceu um confronto com 5 ou mais coroas de saldo."],
+  camaleao: ["camaleao", "Camaleão", "Usou 8 ou mais decks diferentes."],
+  topo: ["topo", "Foi líder", "Terminou uma rodada em 1º lugar."],
 };
 export function conquistas(state) {
   const out = new Map(state.players.map((p) => [p.id, []]));
@@ -290,7 +290,7 @@ export function premios(state) {
 }
 
 // Títulos do bolão: só contam palpites que já têm resultado.
-export const TITULOS = { mestre: ["👑", "Mestre dos Palpites", "1º lugar do ranking"], ouro: ["🥇", "Vidente de Ouro", "entre os 20% melhores"], vidente: ["🔮", "Vidente", "na metade de cima do ranking"], perfeita: ["💯", "Rodada perfeita", "acertou os 5 vencedores da rodada numa divisão"], palpiteiro: ["🎟️", "Palpiteiro", "já tem palpite com resultado"] };
+export const TITULOS = { mestre: ["coroas", "Mestre dos Palpites", "1º lugar do ranking"], ouro: ["medalha", "Vidente de Ouro", "entre os 20% melhores"], vidente: ["olho", "Vidente", "na metade de cima do ranking"], perfeita: ["perfeita", "Rodada perfeita", "acertou os 5 vencedores da rodada numa divisão"], palpiteiro: ["bilhete", "Palpiteiro", "já tem palpite com resultado"] };
 export function titulosBolao(state, lista) {
   const rk = ranking(state, lista).filter((r) => r.feitos), o = new Map(), v = validos(state, lista).filter((x) => x.m.played);
   rk.forEach((r, i) => { const p = i + 1, k = r.pts && p === 1 ? "mestre" : r.pts && p <= Math.ceil(rk.length * .2) ? "ouro" : r.pts && p <= Math.ceil(rk.length / 2) ? "vidente" : "palpiteiro"; o.set(r.a, [k]); });

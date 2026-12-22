@@ -41,3 +41,7 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Tela de confronto (`#/rivalidade?a=&b=`), jogo da rodada, Ranking de Força, Seleção da Rodada, recordes, prêmios e meta. O meta do Clash Royale fica em `data/meta.json` e é atualizado à mão. Contas no fim de `js/calc.js`.
 - Tudo é recalculado a partir dos resultados; nada novo no banco. As cartas só aparecem no confronto quando os dois jogadores têm decks cadastrados.
 - Aviso de recorde novo e a revelação do top 10 (um nome por dia) usam a hora `at` dos resultados.
+
+## Visual (dezembro de 2026)
+- `css/visual.css` vem depois do `style.css` e define o estilo sóbrio. Página inicial em `js/inicio.js`, ícones em `js/icones.js`.
+- O visual anterior está no ramo `backup-visual-antigo`. Para voltar só o desenho sem perder resultados, publique os arquivos desse ramo: os resultados ficam no Supabase. Confira antes se `data/liga.json` tem algum resultado mais novo e mantenha o mais novo.

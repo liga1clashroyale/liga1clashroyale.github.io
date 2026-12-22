@@ -1,5 +1,5 @@
 // Página inicial: placares, jogo da rodada, classificação, agenda e destaques.
-import * as C from "./calc.js?v=7";
+import * as C from "./calc.js?v=8";
 
 export function viewInicio({ S, esc, P, avatar, purl, pid2q, fmtDate, todayISO, standings, zone, latest, upcoming, whenText, roundStar, currentRound, nov }) {
   const nick = (id) => esc(P(id).nick), conf = (m) => `#/rivalidade?a=${pid2q(m.p1)}&b=${pid2q(m.p2)}`;
@@ -33,7 +33,7 @@ export function viewInicio({ S, esc, P, avatar, purl, pid2q, fmtDate, todayISO, 
   const mk = nov.mercado(), part = [["cartola", "Cartola da Liga", mk ? (mk.meu ? `Seu time da rodada ${mk.r} está salvo` : `Mercado da rodada ${mk.r} fecha ${mk.fecha}`) : "Escale 3 jogadores de cada divisão"], ["bolao", "Bolão", "Palpite os placares da rodada"], ["selecao", "Seleção da Rodada", "Os 6 melhores da última rodada"], ["meta", "Meta do Clash Royale", "Cartas e decks do topo da ranqueada"]];
   return `<h1 class="sr">Liga 1 de Clash Royale</h1>
     ${placar ? `<section class="pls" aria-label="Últimos resultados">${placar}</section>` : ""}
-    ${jogo}
+    ${jogo}${nov.recorde()}
     <div class="tm-l"><h2>Classificação</h2><p>Temporada ${S.season?.number || 1}, rodada ${Math.max(currentRound(1), 1)} de 18. ${feitos} de ${todos} confrontos jogados.</p></div>
     <div class="duplo">${tab(1)}${tab(2)}</div>
     <section>${cab("Próximos confrontos", "Ver calendário", "#/partidas")}<div class="duplo">${agenda(1)}${agenda(2)}</div></section>
