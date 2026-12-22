@@ -341,5 +341,5 @@ export function criarNovidades(ctx) {
   const esp = criarEsporte({ ...ctx, topo, quem, nick, plural, selos, falas, fala, pc, desenhar, bolao: () => (comEstado === "ok" ? C.ranking(S(), com.palpites) : []) });
   return { views: { ...esp.views, mais: viewMais, cartola: cart.view, bolao: viewBolao, craque: viewCraque, mural: viewMural, simulador: viewSimulador, chances: viewChances, posicoes: viewPosicoes, conquistas: viewConquistas, figurinhas: viewFigurinhas, rivalidades: viewRivalidades, rivalidade: esp.confronto, retro: viewRetro, inscricao: viewInscricao, ativar: viewAtivar },
     titulos: { ...esp.titulos, cartola: "Cartola da Liga", bolao: "Bolão", craque: "Craque da rodada", mural: "Mural da resenha", simulador: "Simulador", chances: "Chances", posicoes: "Sobe e desce", conquistas: "Conquistas", figurinhas: "Figurinhas", rivalidades: "Clássicos", rivalidade: "Confronto", retro: "Retrospectiva", inscricao: "Inscrição", ativar: "Ativar" },
-    inicio, destaque: esp.destaque, craques, selosDe, clique, mudou, carregar };
+    inicio, mercado: () => cart.aviso(), destaque: esp.destaque, craques, selosDe, clique, mudou, carregar };
 }

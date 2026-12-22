@@ -3,6 +3,7 @@ import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=7";
 import { DECK_IDS } from "./deckids.js?v=7";
 import { tabela } from "./calc.js?v=7";
 import { criarNovidades } from "./novidades.js?v=7";
+import { viewInicio } from "./inicio.js?v=7";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -97,11 +98,18 @@ const canon = (v) => JSON.stringify(v, (_k, x) => (x && typeof x === "object" &&
 
 /* ============ Cálculos ============ */
 const P = (id) => state.players.find((p) => p.id === id) || { id, nick: "?", name: "", city: "" };
-const COLORS = ["#e3263b", "#2563ff", "#f59e0b", "#10b981", "#8b5cf6", "#ec4899", "#0ea5e9", "#ef4444", "#14b8a6", "#6366f1", "#d946ef", "#f97316"];
+// Escudo do jogador: cores da liga, desenho próprio e iniciais. Com foto cadastrada, a foto entra no escudo.
+const CORES = [["#c4213a", "#7d1226", "#fff"], ["#2456d6", "#16348a", "#fff"], ["#eab92d", "#b98a10", "#1a1300"], ["#e9ecf7", "#bcc4e0", "#0d1636"], ["#34427f", "#1d2756", "#fff"], ["#c4213a", "#2456d6", "#fff"]];
+const FAIXAS = ["M24 2H46V31C46 42 36 49 24 53Z", "M46 2V31C46 42 36 49 24 53L10 46Z", "M2 2H46V17H2Z", "M16 2H32V50L24 53L16 50Z"];
+function iniciais(p) {
+  const w = (p.nick || "?").normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^A-Za-z0-9]+/).filter(Boolean).map((x) => (x.length > 6 ? x.replace(/^x+/i, "") : x));
+  return ((w.length > 1 ? w[0][0] + w[1][0] : (w[0] || "?").slice(0, 2)) || "?").toUpperCase();
+}
 function avatar(p, cls = "ava") {
-  let h = 0; for (const ch of p.id || p.nick || "?") h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  // Sem foto cadastrada, mostra o rei da logo da liga (a borda muda de cor por jogador)
-  return `<span class="${cls} king" style="--c:${COLORS[h % COLORS.length]};background-image:url('${esc(p.photo || "assets/rei.webp")}')"></span>`;
+  const i = Math.max(0, state.players.findIndex((x) => x.id === p.id)), [a, b, t] = CORES[i % 6], id = "e" + i;
+  return `<span class="${cls} escudo"><svg viewBox="0 0 48 55" aria-hidden="true"><path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z" fill="${a}"/>${p.photo
+    ? `<clipPath id="${id}"><path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z"/></clipPath><image href="${esc(p.photo)}" width="48" height="55" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`
+    : `<path d="${FAIXAS[Math.floor(i / 6) % 4]}" fill="${b}"/><text x="24" y="33" fill="${t}">${iniciais(p)}</text>`}<path d="M2 2H46V31C46 42 36 49 24 53C12 49 2 42 2 31Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/></svg></span>`;
 }
 const loc = (p) => [p.city, p.state].filter(Boolean).join("/");
 
@@ -220,7 +228,7 @@ const ICONS = {
   mais: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
   campeoes: '<path d="m2 7 5 4 5-7 5 7 5-4-2 12H4L2 7Z"/>',
 };
-const ROUTES = [["tabela", "Tabela"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
+const ROUTES = [["tabela", "Início"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
 const route = () => (location.hash.replace(/^#\/?/, "").split("?")[0] || "tabela");
 const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
 const pid2q = (id) => encodeURIComponent(String(id).replace("#", ""));
@@ -231,18 +239,17 @@ const TITLES = { campeoes: "Campeões", jogador: "Jogador", comparar: "Comparar 
 function chrome(inner) {
   const r = ROUTES.some(([k]) => k === route()) ? route() : TITLES[route()] && !["jogador"].includes(route()) || nov.views[route()] ? "mais" : "tabela";
   const nav = ROUTES.map(([k, l]) => `<a href="#/${k}" class="${r === k ? "on" : ""}">${l}</a>`).join("");
-  const mob = ROUTES.map(([k, l]) => `<a href="#/${k}" class="${r === k ? "on" : ""}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${l}</a>`).join("");
   const acct = user
     ? `<button class="btn ghost sm" id="logout" title="${esc(user.email)}">Sair</button>`
     : `<button class="btn sm" id="login">Entrar</button>`;
   return `
   <header class="top"><div class="top-in">
     <a class="brand" href="#/tabela"><img src="assets/logo.webp" alt="Logo da Liga 1 de Clash Royale"><span><b>LIGA 1</b><small>Rei das Coroas</small></span></a>
-    <span class="spacer"></span><nav class="nav-desk" aria-label="Seções">${nav}</nav>${acct}
+    <nav class="secoes" aria-label="Seções">${nav}</nav>${acct}
   </div></header>
   <main>${editorBar()}${inner}</main>
-  <footer><p><a href="#/regulamento">Regulamento</a> · <a href="#/comparar">Comparar jogadores</a></p>Liga 1 de Clash Royale · Temporada ${state.season?.number || 1} · Atualizado em ${new Date(state.updatedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</footer>
-  <nav class="nav-mob" aria-label="Seções">${mob}</nav>`;
+  <footer class="rodape"><div class="rp-in"><img src="assets/logo.webp" alt=""><div><b>Liga 1 de Clash Royale</b><p>Temporada ${state.season?.number || 1}. Atualizado em ${new Date(state.updatedAt).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}.</p></div>
+    <nav aria-label="Rodapé">${[["regulamento", "Regulamento"], ["comparar", "Comparar jogadores"], ["campeoes", "Campeões"], ["recordes", "Recordes"], ["inscricao", "Inscrição"], ["mais", "Todas as seções"]].map(([k, l]) => `<a href="#/${k}">${l}</a>`).join("")}</nav></div></footer>`;
 }
 function editorBar() {
   if (!user) return "";
@@ -251,25 +258,7 @@ function editorBar() {
 }
 
 /* ============ Telas ============ */
-function viewTabela() {
-  const total = state.rounds.reduce((n, r) => n + r.matches.filter((m) => m.played).length, 0);
-  const all = state.rounds.reduce((n, r) => n + r.matches.length, 0);
-  const rd = Math.max(currentRound(1), 1);
-  const leaders = [1, 2].map((d) => standings(d)[0]);
-  return `
-  <section class="hero"><img src="assets/logo.webp" alt="">
-    <div><h1>Liga 1 de Clash Royale</h1><p>Campeonato de Clash Royale em duas divisões, com duas rodadas por semana e 3 partidas por confronto. Acompanhe a classificação, os resultados, os decks e as cartas mais usadas.</p>
-    <div class="chips"><span class="chip">Rodada <b>${rd}</b> de 18</span><span class="chip"><b>${total}</b>/${all} confrontos jogados</span>
-    ${leaders.map((l, i) => l ? `<span class="chip">Líder ${i + 1}ª: <b>${esc(l.p.nick)}</b></span>` : "").join("")}</div>
-    <div class="chips"><a class="btn ghost sm" href="#/regulamento">📜 Regulamento</a><a class="btn ghost sm" href="#/comparar">⚔️ Comparar jogadores</a></div></div>
-  </section>
-  ${nov.destaque()}
-  ${nov.inicio()}
-  ${nextStrip()}
-  <div class="grid2">${standingsPanel(1)}${standingsPanel(2)}</div>
-  ${highlights()}
-  ${latestPanel()}`;
-}
+const viewTabela = () => viewInicio({ S: state, esc, P, avatar, purl, pid2q, fmtDate, todayISO, standings, zone, latest, upcoming, whenText, roundStar, currentRound, nov });
 function matchRow({ r, m }, tag = true) {
   const a = P(m.p1), b = P(m.p2), w1 = m.played && m.s1 > m.s2, w2 = m.played && m.s2 > m.s1;
   const score = m.played ? `<span class="score">${m.s1} x ${m.s2}</span>` : `<span class="score pend">${m.date ? fmtDate(m.date) + (m.time ? " " + esc(m.time) : "") : "vs"}</span>`;

@@ -106,6 +106,7 @@ export function criarCartola(ctx) {
     const bar = D.eu ? `<div class="conta"><span>Você está como <b>${esc(D.eu.a)}</b>${D.eu.j ? ` (${nick(D.eu.j)})` : ""}</span><button class="btn ghost sm" data-n="sair">Trocar conta</button></div>` : `<div class="conta"><span>Entre com um apelido e um PIN para salvar o seu time. É a mesma conta do bolão.</span><button class="btn sm" data-n="conta">Entrar ou criar conta</button></div>`;
     return `${cab}${bar}<div class="tabs" role="group" aria-label="Cartola">${[["time", "Meu time"], ["ranking", "Ranking"], ["rodada", "Times"]].map(([k, l]) => `<button data-n="@aba:${k}" aria-pressed="${aba === k}" class="${aba === k ? "on" : ""}">${l}</button>`).join("")}</div>${{ time: viewTime, ranking: viewRanking, rodada: viewRodada }[aba]()}${regras()}`;
   }
+  function aviso() { const w = st === "ok" && aberto(); return w ? { r: w.r, fecha: fechaEm(w), meu: !!(D.eu && D.times.some((t) => t.a === D.eu.a && t.r === w.r)) } : null; }
   function faixa() {
     const w = st === "ok" && aberto(); if (!w) return "";
     const meu = D.eu && D.times.some((t) => t.a === D.eu.a && t.r === w.r);
@@ -141,5 +142,5 @@ export function criarCartola(ctx) {
     $("#cps", md).onclick = async () => { const v = $("#cpz", md).value; if (!v) return; const x = await rpc("liga_admin_cartola", { p_acao: "prazo", p_temporada: temp(), p_rodada: r, p_fecha: v + ":00-03:00" }); if (!x) return; toast(x.erro || "Prazo mudado."); if (x.ok) { md.remove(); await carregar(); desenhar(); } };
   }
   function mudou(t) { if (t.dataset.nc === "@ver") { ver = +t.value; t.blur(); desenhar(); } }
-  return { view, faixa, clique, mudou, carregar, estado: () => st, saiu: () => { if (D) { D.eu = null; txt = ""; } ras = null; carregar(); }, nicks: () => Object.fromEntries((D?.gente || []).filter((g) => g.j).map((g) => [g.a, g.j])) };
+  return { view, faixa, aviso, clique, mudou, carregar, estado: () => st, saiu: () => { if (D) { D.eu = null; txt = ""; } ras = null; carregar(); }, nicks: () => Object.fromEntries((D?.gente || []).filter((g) => g.j).map((g) => [g.a, g.j])) };
 }
