@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=9";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=9";
-import { DECK_IDS } from "./deckids.js?v=9";
-import { tabela } from "./calc.js?v=9";
-import { criarNovidades } from "./novidades.js?v=9";
-import { viewInicio } from "./inicio.js?v=9";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=10";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=10";
+import { DECK_IDS } from "./deckids.js?v=10";
+import { tabela } from "./calc.js?v=10";
+import { criarNovidades } from "./novidades.js?v=10";
+import { viewInicio } from "./inicio.js?v=10";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -208,13 +208,13 @@ function cardTile(name, extra = "") {
   return `<div class="card"><div class="img">${img}${badge}</div>${esc(name.replace(/ · (Evoluída|Heróico)$/, ""))}${extra}</div>`;
 }
 
-const ROUTES = [["tabela", "Início"], ["classificacao", "Tabela"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
+const ROUTES = [["tabela", "Início"], ["classificacao", "Tabela"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
 const route = () => (location.hash.replace(/^#\/?/, "").split("?")[0] || "tabela");
 const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
 const pid2q = (id) => encodeURIComponent(String(id).replace("#", ""));
 const purl = (id) => `#/jogador?id=${pid2q(id)}`;
 const byQ = (v) => state.players.find((p) => p.id.replace("#", "") === v);
-const TITLES = { campeoes: "Campeões", jogador: "Jogador", comparar: "Comparar jogadores", regulamento: "Regulamento" };
+const TITLES = { duelo: "Telas da live", campeoes: "Campeões", jogador: "Jogador", comparar: "Comparar jogadores", regulamento: "Regulamento" };
 
 function chrome(inner) {
   const r = ROUTES.some(([k]) => k === route()) ? route() : TITLES[route()] && !["jogador"].includes(route()) || nov.views[route()] ? "mais" : "tabela";
@@ -234,7 +234,7 @@ function chrome(inner) {
 function editorBar() {
   if (!user) return "";
   if (!isEditor()) return `<div class="bar" style="background:rgba(227,38,59,.12);border-color:rgba(227,38,59,.4)">Você entrou como ${esc(user.email)}, mas este e-mail não tem permissão para editar.</div>`;
-  return `<div class="bar"><span>Modo edição ativo: ${esc(user.email)}. Toque em um confronto para lançar o resultado.</span><button class="btn ghost sm" id="history">Histórico</button></div>`;
+  return `<div class="bar"><span>Modo edição ativo: ${esc(user.email)}. Para lançar um resultado, abra Partidas e toque no confronto.</span><span class="acts"><a class="btn sm" href="#/partidas">Lançar resultado</a><a class="btn ghost sm" href="#/duelo">Telas da live</a><button class="btn ghost sm" id="history">Histórico</button></span></div>`;
 }
 
 /* ============ Telas ============ */
@@ -667,7 +667,7 @@ function render() {
   if (!state) return;
   if (OVERLAY) return renderOverlay();
   const r = route();
-  const view = { tabela: viewTabela, classificacao: viewClassificacao, duelo: viewDuelo, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento, ...nov.views }[r] || viewTabela;
+  const view = { tabela: viewTabela, classificacao: viewClassificacao, duelo: isEditor() ? viewDuelo : viewPartidas, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento, ...nov.views }[r] || viewTabela;
   app.innerHTML = chrome(view());
   document.title = `${(r === "jogador" && byQ(query().get("id"))?.nick) || TITLES[r] || nov.titulos[r] || ROUTES.find(([k]) => k === r)?.[1] || "Tabela"} · Liga 1 de Clash Royale`;
 }

@@ -1,5 +1,5 @@
 // Cartola da Liga: mercado, escalação, ranking e times da rodada. As contas ficam em calc.js.
-import * as C from "./calc.js?v=9";
+import * as C from "./calc.js?v=10";
 
 export function criarCartola(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, toast, dialog, route, token, rpc, contaDialog, topo, nick, plural, desenhar, indisponivel } = ctx;

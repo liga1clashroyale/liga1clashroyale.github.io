@@ -9,6 +9,7 @@ cartas mais usadas, duelo para transmissão (OBS) e Copa Liga 1.
 - Banco: `supabase/setup.sql`
 
 ## Transmissão (OBS / Streamlabs)
+A escolha dos dois jogadores da live fica em `#/duelo` ("Telas da live"), só para organizadores logados. Resultados são lançados em `#/partidas`.
 Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atualiza sozinho):
 - Duelo: `https://liga1clashroyale.github.io/?overlay=vs`
 - Jogador 1 / 2: `?overlay=j1` / `?overlay=j2`

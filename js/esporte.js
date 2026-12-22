@@ -1,6 +1,6 @@
 // Telas de esporte: tela de confronto, jogo da rodada, Ranking de Força, Seleção, recordes, prêmios e meta. As contas ficam em calc.js.
-import * as C from "./calc.js?v=9";
-import { ic } from "./icones.js?v=9";
+import * as C from "./calc.js?v=10";
+import { ic } from "./icones.js?v=10";
 
 export function criarEsporte(ctx) {
   const { S, esc, avatar, P, purl, pid2q, byQ, query, matchRow, cardTile, cardUsage, eachDeck, deckKey, copyBtn, fmtDate, todayISO, topo, quem, nick, plural, selos, falas, fala, pc, bolao, desenhar } = ctx;
