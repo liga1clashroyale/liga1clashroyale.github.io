@@ -99,23 +99,19 @@ export function criarEsporte(ctx) {
       ${dk ? `<section class="panel cx sec"><h2 class="h2">🃏 Melhor deck</h2><p class="mini">Usado por ${[...dk.q].map(nick).join(" e ")}: ${dk.w} de ${dk.n} vencidas. Só entram partidas com deck cadastrado e vencedor conhecido.</p><div class="deck eight">${dk.d.troops.map((n) => cardTile(n)).join("")}</div><div style="margin-top:12px">${copyBtn(dk.d)}</div></section>` : ""}`;
   }
 
-  /* ---------- meta da Liga ---------- */
+  /* ---------- meta do Clash Royale (data/meta.json, atualizado à mão) ---------- */
+  let M = null, mSt = "";
+  async function lerMeta() { if (mSt === "lendo") return; mSt = "lendo"; try { M = await fetch(`data/meta.json?v=${todayISO()}`).then((r) => { if (!r.ok) throw 0; return r.json(); }); mSt = ""; } catch { mSt = "erro"; } if (location.hash.startsWith("#/meta")) desenhar(); }
   function viewMeta() {
-    const us = new Map(), rd = new Map(); let n = 0; const divs = new Set();
-    eachDeck(({ r, d, won }) => { if (d.troops.length !== 8) return; n++; divs.add(r.division); rd.set(r.number, (rd.get(r.number) || 0) + 1); for (const t of d.troops) { const o = us.get(t) || { u: 0, w: 0, n: 0, r: {} }; o.u++; o.r[r.number] = (o.r[r.number] || 0) + 1; if (won !== null) { o.n++; if (won) o.w++; } us.set(t, o); } });
-    const cab = topo("🧠 Meta da Liga", "O que mais ganha, o que está em alta e quem joga diferente.");
-    if (!n) return cab + `<section class="panel"><div class="empty">O relatório aparece quando houver decks cadastrados.</div></section>`;
-    const ok = [...rd].filter(([, q]) => q >= 20).map(([x]) => x).sort((a, b) => a - b), u = ok.at(-1), a = ok.at(-2), tx = (o, r) => (o.r[r] || 0) / rd.get(r);
-    const bar = (t, v, l, w) => `<div class="wr"><div class="wr-c">${cardTile(t)}</div><div><b>${esc(t)}</b><div class="wr-bar"><i style="width:${w}%"></i></div><small>${l}</small></div><strong>${v}</strong></div>`;
-    const win = [...us].filter(([, o]) => o.n >= 6).sort((x, y) => (y[1].w + 1) / (y[1].n + 2) - (x[1].w + 1) / (x[1].n + 2)).slice(0, 6).map(([t, o]) => bar(t, pc(o.w / o.n), `${o.w} de ${o.n} partidas`, (100 * o.w) / o.n)).join("");
-    const alta = a ? [...us].map(([t, o]) => [t, o, tx(o, u) - tx(o, a)]).filter((x) => x[2] > .04).sort((x, y) => y[2] - x[2]).slice(0, 5).map(([t, o, d]) => bar(t, "+" + Math.round(100 * d), `De ${pc(tx(o, a))} para ${pc(tx(o, u))} dos decks`, 100 * tx(o, u))).join("") : "";
-    const dif = decks().filter((o) => o.uses > 1).map((o) => ({ ...o, i: o.d.troops.reduce((s, t) => s + us.get(t).u, 0) / 8 })).sort((x, y) => x.i - y.i)[0];
-    return `${cab}<div class="bar">Feito com ${plural(n, "deck cadastrado", "decks cadastrados")}, das rodadas ${[...rd.keys()].sort((x, y) => x - y).join(", ")}. ${divs.has(2) ? "" : "A 2ª divisão ainda não tem decks cadastrados."}</div>
-      <div class="grid2"><section class="panel cx"><h2 class="h2">Cartas que mais ganham</h2>${win || `<div class="empty">Poucas partidas com vencedor conhecido.</div>`}<p class="mini">Mínimo de 6 partidas com vencedor conhecido.</p></section>
-      <section class="panel cx"><h2 class="h2">Em alta</h2>${alta || `<div class="empty">Precisa de duas rodadas com decks.</div>`}${a ? `<p class="mini">Da rodada ${a} para a ${u}, em pontos percentuais.</p>` : ""}</section></div>
-      ${dif ? `<section class="panel cx sec"><h2 class="h2">🦄 O deck mais diferente</h2><p class="mini">De ${[...dif.q].map(nick).join(" e ")}: cartas que quase ninguém mais usa na Liga. Usado ${plural(dif.uses, "vez", "vezes")}.</p><div class="deck eight">${dif.d.troops.map((x) => cardTile(x)).join("")}</div><div style="margin-top:12px">${copyBtn(dif.d)}</div></section>` : ""}`;
+    const cab = topo("🧠 Meta do Clash Royale", "O que domina a ranqueada no topo do mundo, e como jogar contra.");
+    if (!M) { if (!mSt) lerMeta(); return cab + `<section class="panel"><div class="empty">${mSt === "erro" ? "Não consegui abrir o relatório. Recarregue a página." : "Carregando…"}</div></section>`; }
+    const n1 = (x) => x.toFixed(1).replace(".", ",") + "%";
+    return `${cab}<div class="bar">Atualizado em ${fmtDate(M.data)}. ${esc(M.amostra)}</div>
+      <h2 class="h2 sec">Cartas mais fortes</h2><section class="panel cx mt">${M.cartas.map((c) => `<div class="mt-c"><div class="wr-c">${cardTile(c.n)}</div><div><b>${esc(c.n)}</b><small>${n1(c.uso)} dos decks</small><p>${esc(c.txt)}</p></div></div>`).join("")}</section>
+      <h2 class="h2 sec">Decks do topo e como combater</h2>${M.decks.map((d) => `<section class="panel cx mt-d"><div class="mt-h"><h3>${esc(d.n)}</h3><strong>${n1(d.v)}<small>de vitórias</small></strong></div><div class="deck eight">${d.c.map((x) => cardTile(x)).join("")}</div><p><b>Como combater:</b> ${esc(d.txt)}</p><p class="mini">${d.j.toLocaleString("pt-BR")} partidas</p>${copyBtn({ troops: d.c })}</section>`).join("")}
+      <p class="mini">Números dos sites topbuilds.gg e royaletrack.com, só de partidas ranqueadas dos melhores jogadores. No topo, 50% é o normal: até as cartas mais fortes ficam perto disso, porque os dois lados usam.</p>`;
   }
 
-  return { destaque, confronto, views: { forca: viewForca, selecao: viewSelecao, recordes: viewRecordes, premios: viewPremios, meta: viewMeta }, titulos: { forca: "Ranking de Força", selecao: "Seleção da Rodada", recordes: "Recordes", premios: "Prêmios", meta: "Meta da Liga" },
+  return { destaque, confronto, views: { forca: viewForca, selecao: viewSelecao, recordes: viewRecordes, premios: viewPremios, meta: viewMeta }, titulos: { forca: "Ranking de Força", selecao: "Seleção da Rodada", recordes: "Recordes", premios: "Prêmios", meta: "Meta do Clash Royale" },
     vezes: (id) => vezes().get(id) || 0, mudou(t) { if (t.dataset.nc === "%sel") { rodada = +t.value; t.blur(); desenhar(); } } };
 }

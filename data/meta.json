@@ -1,0 +1,129 @@
+{
+ "data": "2026-12-22",
+ "amostra": "Partidas ranqueadas dos melhores jogadores do mundo, últimos 7 dias: 149.901 batalhas de 12.500 jogadores.",
+ "cartas": [
+  {
+   "n": "Rainha Arqueira · Evoluída",
+   "uso": 33.5,
+   "txt": "Está em 1 de cada 3 decks do topo. Guarde o Relâmpago: ele leva a Rainha e as arqueiras que vêm com ela. Bárbaros e Exército de Esqueletos também incomodam."
+  },
+  {
+   "n": "Vácuo",
+   "uso": 30.0,
+   "txt": "O Void. Machuca muito um alvo sozinho e perde força quando pega vários. Não deixe a sua carta principal isolada: acompanhe com tropas baratas."
+  },
+  {
+   "n": "Domadora de Carneiro",
+   "uso": 15.0,
+   "txt": "Puxe para o meio com Canhão ou Tesla quando ela cruzar o rio, para as duas torres baterem. Segure a construção para ela, e não para a Bandida."
+  },
+  {
+   "n": "Rei Bárbaro",
+   "uso": 7.7,
+   "txt": "P.E.K.K.A, Ronin e Mago Elétrico são os que mais derrubam decks com ele. Não junte tropas perto: a habilidade puxa todo mundo."
+  },
+  {
+   "n": "Gigante Servo",
+   "uso": 7.6,
+   "txt": "Voa e só ataca construções e torres; empurrão não funciona. Tesla ou Torre Inferno puxam e batem ao mesmo tempo. Megasservo, Mosqueteira e Dragão Infernal também resolvem."
+  }
+ ],
+ "decks": [
+  {
+   "n": "Gigante Servo com Mago de Gelo",
+   "v": 56.6,
+   "j": 4812,
+   "c": [
+    "Mago de Gelo · Heróico",
+    "Morcegos · Evoluída",
+    "Canhão · Evoluída",
+    "Esqueletos",
+    "Barril de Bárbaro",
+    "Cavaleiro",
+    "Gigante Servo",
+    "Relâmpago"
+   ],
+   "txt": "O que mais vence entre os populares. Guarde a construção que acerta o ar para o Gigante Servo e não coloque ela junto da torre, senão o Relâmpago pega as duas."
+  },
+  {
+   "n": "Domadora com Rei Bárbaro",
+   "v": 53.1,
+   "j": 2858,
+   "c": [
+    "Mago · Evoluída",
+    "Rei Bárbaro",
+    "Zap · Evoluída",
+    "Domadora de Carneiro",
+    "Vácuo",
+    "Fantasma Real",
+    "Bandida",
+    "Barril de Bárbaro"
+   ],
+   "txt": "Pressão na ponte o jogo inteiro. Não gaste muito elixir no fundo: ele responde na outra rota. Pare a Domadora no meio e guarde P.E.K.K.A ou Ronin para o Rei."
+  },
+  {
+   "n": "Lava Hound com Gigante Servo",
+   "v": 52.8,
+   "j": 4163,
+   "c": [
+    "Megasservo · Heróico",
+    "Zap · Evoluída",
+    "Bebê Dragão · Evoluída",
+    "Lápide",
+    "Gigante Servo",
+    "Vácuo",
+    "Bárbaros",
+    "Lava Hound"
+   ],
+   "txt": "Quando o Lava descer no fundo, ataque forte na outra rota. Na defesa, mate o Gigante Servo primeiro, porque é ele que tira dano da torre, e guarde área para os filhotes."
+  },
+  {
+   "n": "Domadora com Megacavaleiro",
+   "v": 52.3,
+   "j": 3235,
+   "c": [
+    "Rainha Arqueira · Evoluída",
+    "Megacavaleiro · Evoluída",
+    "Espírito Elétrico",
+    "Fúria",
+    "Fantasma Real",
+    "Bandida",
+    "Domadora de Carneiro",
+    "Vácuo"
+   ],
+   "txt": "Defenda espalhado para o Megacavaleiro não cair em cima de tudo. Construção no meio para a Domadora e uma tropa forte só para ele."
+  },
+  {
+   "n": "Aríete com Rainha",
+   "v": 51.4,
+   "j": 5844,
+   "c": [
+    "Aríete de Batalha · Evoluída",
+    "Rainha Arqueira · Evoluída",
+    "Espírito Curador",
+    "Fantasma Real",
+    "Bandida",
+    "Flechas",
+    "Bárbaros",
+    "Coletor de Elixir"
+   ],
+   "txt": "Puna o Coletor na hora, com feitiço pesado ou ataque na outra rota. Quebre o Aríete antes da torre, com construção ou tropa barata, e tenha área para os bárbaros que saem."
+  },
+  {
+   "n": "Porcos com Rainha",
+   "v": 51.2,
+   "j": 13491,
+   "c": [
+    "Porcos Reais · Evoluída",
+    "Rainha Arqueira · Evoluída",
+    "Esqueletos",
+    "Espírito de Gelo",
+    "Tronco",
+    "Terremoto",
+    "Encomenda Real",
+    "Canhão"
+   ],
+   "txt": "O mais jogado do topo. Valquíria no caminho dos Porcos logo depois do rio. Não dependa só de construção, porque o Terremoto acaba com ela."
+  }
+ ]
+}

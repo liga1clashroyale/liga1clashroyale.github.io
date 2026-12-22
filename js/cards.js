@@ -2,9 +2,9 @@
 // Formato: [slug da imagem, nome, variantes extras]  — "e" = Evoluída, "h" = Heróico
 // Imagens: RoyaleAPI (cr-api-assets). Se a imagem da variante não existir, usa a da carta normal.
 const CARD_BASE = [
-  ["archer-queen","Rainha Arqueira",""],["archers","Arqueiras","e"],["arrows","Flechas",""],
+  ["archer-queen","Rainha Arqueira","e"],["archers","Arqueiras","e"],["arrows","Flechas",""],
   ["baby-dragon","Bebê Dragão","e"],["balloon","Balão","h"],["bandit","Bandida",""],
-  ["barbarian-barrel","Barril de Bárbaro","h"],["barbarian-hut","Cabana de Bárbaros",""],
+  ["barbarian-king","Rei Bárbaro",""],["barbarian-barrel","Barril de Bárbaro","h"],["barbarian-hut","Cabana de Bárbaros",""],
   ["barbarian-launcher","Lança-Bárbaros",""],["barbarians","Bárbaros","e"],["bats","Morcegos","e"],
   ["battle-healer","Curadora Guerreira",""],["battle-ram","Aríete de Batalha","e"],["berserker","Berserker","h"],
   ["bomb-tower","Torre de Bombas",""],["bomber","Bombardeiro","e"],["boss-bandit","Bandida Líder",""],
@@ -29,7 +29,7 @@ const CARD_BASE = [
   ["mini-pekka","Mini P.E.K.K.A","h"],["minion-horde","Horda de Servos","e"],["minions","Servos",""],["mirror","Espelho","e"],
   ["monk","Monge",""],["mortar","Morteiro","e"],["mother-witch","Bruxa Mãe",""],["musketeer","Mosqueteira","eh"],
   ["night-witch","Bruxa Sombria",""],["pekka","P.E.K.K.A","e"],["phoenix","Fênix",""],["poison","Veneno",""],
-  ["prince","Príncipe",""],["princess","Princesa","e"],["rage","Fúria",""],["raging-prince","Gigante Servo",""],
+  ["prince","Príncipe",""],["princess","Princesa","e"],["rage","Fúria",""],["minion-giant","Gigante Servo",""],
   ["ram-rider","Domadora de Carneiro",""],["rascals","Patifes",""],["ronin","Ronin",""],["rocket","Foguete",""],
   ["royal-delivery","Encomenda Real",""],["royal-ghost","Fantasma Real","e"],["royal-giant","Gigante Real","e"],
   ["royal-hogs","Porcos Reais","e"],["royal-recruits","Recrutas Reais","e"],["rune-giant","Gigante das Runas",""],

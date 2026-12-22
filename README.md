@@ -38,6 +38,6 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Coroas: valem 1 ponto cada (sofrida, -0,5) e entram na pontuação. Preço: meta = metade do preço da abertura do mercado (teto 9,5); cada ponto acima ou abaixo mexe C$ 0,25 (`metaCartola`, `mercado`). Resultados sem `at` usam a conta antiga, sem coroas, para manter os preços de abertura da rodada 7.
 
 ## Telas de esporte (`js/esporte.js`)
-- Tela de confronto (`#/rivalidade?a=&b=`), jogo da rodada, Ranking de Força, Seleção da Rodada, recordes, prêmios e meta. Contas no fim de `js/calc.js`.
+- Tela de confronto (`#/rivalidade?a=&b=`), jogo da rodada, Ranking de Força, Seleção da Rodada, recordes, prêmios e meta. O meta do Clash Royale fica em `data/meta.json` e é atualizado à mão. Contas no fim de `js/calc.js`.
 - Tudo é recalculado a partir dos resultados; nada novo no banco. As cartas só aparecem no confronto quando os dois jogadores têm decks cadastrados.
 - Aviso de recorde novo e a revelação do top 10 (um nome por dia) usam a hora `at` dos resultados.
