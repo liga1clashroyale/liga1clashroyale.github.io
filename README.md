@@ -36,3 +36,8 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - **Todo resultado novo precisa de `at` com a hora real em que foi lançado. Nunca use hora retroativa nem apague o `at` de um resultado: isso muda preços já usados.**
 - Nova temporada: inserir as rodadas em `liga_mercado` com o número da temporada.
 - Coroas: valem 1 ponto cada (sofrida, -0,5) e entram na pontuação. Preço: meta = metade do preço da abertura do mercado (teto 9,5); cada ponto acima ou abaixo mexe C$ 0,25 (`metaCartola`, `mercado`). Resultados sem `at` usam a conta antiga, sem coroas, para manter os preços de abertura da rodada 7.
+
+## Telas de esporte (`js/esporte.js`)
+- Tela de confronto (`#/rivalidade?a=&b=`), jogo da rodada, Ranking de Força, Seleção da Rodada, recordes, prêmios e meta. Contas no fim de `js/calc.js`.
+- Tudo é recalculado a partir dos resultados; nada novo no banco. As cartas só aparecem no confronto quando os dois jogadores têm decks cadastrados.
+- Aviso de recorde novo e a revelação do top 10 (um nome por dia) usam a hora `at` dos resultados.

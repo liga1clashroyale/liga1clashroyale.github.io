@@ -228,3 +228,73 @@ export function cartola(state, dados, passos = mercado(state, dados.mercado)) {
   }
   return { gente: out, elencos: el };
 }
+
+/* ---------- Ranking de Força, Seleção, recordes e prêmios ---------- */
+const jogados = (state) => state.rounds.flatMap((r) => r.matches.filter((m) => m.played).map((m) => ({ r, m }))).sort((a, b) => a.r.number - b.r.number || (a.m.at || "").localeCompare(b.m.at || "") || (a.m.id < b.m.id ? -1 : 1));
+export const FORCA = { d1: 1550, d2: 1450 }; // as divisões não se enfrentam: a 1ª começa 100 pontos na frente
+// Elo das duas divisões. Vale vencer o confronto (metade) e cada partida (metade); rodadas do fim pesam mais.
+export function elo(state, { ate = Infinity } = {}) {
+  const e = new Map(state.players.map((p) => [p.id, p.division === 1 ? FORCA.d1 : FORCA.d2])), passos = [];
+  for (const { r, m } of jogados(state)) {
+    if (r.number > ate || !e.has(m.p1) || !e.has(m.p2)) continue;
+    const a = e.get(m.p1), b = e.get(m.p2), esp = 1 / (1 + 10 ** ((b - a) / 400)), real = m.s1 / 6 + (m.s1 > m.s2 ? .5 : 0), d = (40 + 2 * r.number) * (real - esp);
+    e.set(m.p1, a + d); e.set(m.p2, b - d); passos.push({ r, m, a, b });
+  }
+  return { e, passos };
+}
+export function rankingForca(state) {
+  const cheias = [1, 2].map((d) => rodadasSeguidas(state, d).length), n = Math.min(...cheias), jog = new Set(jogados(state).flatMap(({ m }) => [m.p1, m.p2]));
+  const lista = (o) => { const { e } = elo(state, o); return state.players.map((p) => ({ p, e: e.get(p.id) })).sort((x, y) => y.e - x.e || x.p.nick.localeCompare(y.p.nick)); };
+  const antes = n > 1 ? new Map(lista({ ate: n - 1 }).map((x, i) => [x.p.id, i + 1])) : null;
+  return { base: antes ? n - 1 : 0, linhas: lista({}).map((x, i) => ({ ...x, pos: i + 1, jogou: jog.has(x.p.id), mov: antes ? antes.get(x.p.id) - i - 1 : 0 })) };
+}
+// Confrontos mais fortes que faltam na rodada: jogadores fortes e equilibrados. Um por divisão.
+export function jogoDaRodada(state, hoje) {
+  const { e } = elo(state), faltam = state.rounds.filter((r) => r.end >= hoje && r.matches.some((m) => !m.played)), n = Math.min(...faltam.map((r) => r.number));
+  return faltam.filter((r) => r.number === n).map((r) => r.matches.filter((m) => !m.played).map((m) => { const a = e.get(m.p1), b = e.get(m.p2); return { r, m, nota: (a + b) / 2 - Math.abs(a - b) * .6 }; }).sort((x, y) => y.nota - x.nota)[0]).sort((x, y) => y.nota - x.nota);
+}
+// Os 3 melhores de cada divisão na rodada, pela pontuação do Cartola.
+export function selecao(state, n) {
+  const l = state.rounds.filter((r) => r.number === n).flatMap((r) => r.matches.filter((m) => m.played).flatMap((m) => [[m.p1, m.p2, m.s1, m.s2, m.c1, m.c2], [m.p2, m.p1, m.s2, m.s1, m.c2, m.c1]].map(([id, opp, s, os, c, oc]) => ({ id, opp, s, os, c, oc, div: r.division, pts: pontosCartola(s, os, c, oc) }))));
+  const o = (a, b) => b.pts - a.pts || b.c - b.oc - a.c + a.oc || (a.id < b.id ? -1 : 1);
+  return [1, 2].flatMap((d) => l.filter((x) => x.div === d).sort(o).slice(0, 3)).sort(o);
+}
+export const rodadasSelecao = (state) => { const b = new Set(rodadasCheias(state, 2)); return rodadasCheias(state, 1).filter((n) => b.has(n)); };
+export function vezesSelecao(state) { const t = new Map(); for (const n of rodadasSelecao(state)) for (const x of selecao(state, n)) t.set(x.id, (t.get(x.id) || 0) + 1); return t; }
+
+// Cada recorde devolve { v, quem: [{ id, info }] }. Empates dividem o recorde.
+export function recordes(state) {
+  const js = jogados(state), lado = js.flatMap(({ r, m }) => [{ r, m, id: m.p1, opp: m.p2, s: m.s1, os: m.s2, c: m.c1, oc: m.c2 }, { r, m, id: m.p2, opp: m.p1, s: m.s2, os: m.s1, c: m.c2, oc: m.c1 }]);
+  const max = (l, min = 1) => { const v = Math.max(0, ...l.map((x) => x.v)); return v >= min ? { v, quem: l.filter((x) => x.v === v) } : null; };
+  const soma = (f) => state.players.map((p) => ({ id: p.id, v: lado.filter((x) => x.id === p.id).reduce((s, x) => s + f(x), 0) }));
+  const seq = (f) => state.players.map((p) => { let n = 0, v = 0; for (const x of lado) if (x.id === p.id) { n = f(x) ? n + 1 : 0; v = Math.max(v, n); } return { id: p.id, v }; });
+  const { passos } = elo(state), zebra = passos.filter((x) => x.r.number > 2).map(({ r, m, a, b }) => { const w = m.s1 > m.s2; return { r, m, id: w ? m.p1 : m.p2, opp: w ? m.p2 : m.p1, v: Math.round(w ? b - a : a - b) }; });
+  return {
+    seq: max(seq((x) => x.s > x.os), 2), coroas: max(lado.map((x) => ({ ...x, v: x.c }))), goleada: max(lado.filter((x) => x.s > x.os).map((x) => ({ ...x, v: x.c - x.oc }))),
+    jogo: max(js.map(({ r, m }) => ({ r, m, id: m.p1, opp: m.p2, v: m.c1 + m.c2 }))), total: max(soma((x) => x.c)), vassoura: max(soma((x) => +(x.s === 3))),
+    zerado: max(soma((x) => +(x.oc === 0))), zebra: max(zebra, 40),
+  };
+}
+// Recordes superados nos últimos dias (compara com a liga sem esses resultados).
+export function recordesNovos(state, agora = Date.now(), dias = 3) {
+  const lim = agora - dias * 864e5, velho = { ...state, rounds: state.rounds.map((r) => ({ ...r, matches: r.matches.map((m) => (m.played && m.at && Date.parse(m.at) > lim ? { ...m, played: false } : m)) })) };
+  const a = recordes(state), b = recordes(velho); return Object.keys(a).filter((k) => a[k] && b[k] && a[k].v > b[k].v);
+}
+// Prêmios da temporada. Top 10: Ranking de Força mais 15 pontos por vez na Seleção da Rodada.
+export function premios(state) {
+  const { e } = elo(state), sel = vezesSelecao(state), n = Math.max(...state.rounds.map((r) => r.number)), fim = state.rounds.every((r) => r.matches.every((m) => m.played));
+  const top = state.players.map((p) => ({ p, nota: e.get(p.id) + 15 * (sel.get(p.id) || 0), sel: sel.get(p.id) || 0 })).sort((a, b) => b.nota - a.nota).slice(0, 10);
+  const meio = elo(state, { ate: Math.floor(n / 2) }).e, feitas = Math.max(0, ...jogados(state).map((x) => x.r.number)), sobe = state.players.map((p) => ({ id: p.id, v: Math.round(e.get(p.id) - meio.get(p.id)) })).sort((a, b) => b.v - a.v);
+  const ult = Math.max(0, ...jogados(state).map((x) => Date.parse(x.m.at || 0) || 0)), t = [1, 2].flatMap((d) => tabela(state, d)).filter((r) => r.pj);
+  return { fim, ult, n, top, revelacao: feitas > n / 2 && sobe[0]?.v > 0 ? sobe[0] : null, zebra: recordes(state).zebra?.quem[0] || null, ataque: [...t].sort((a, b) => b.cg - a.cg)[0], defesa: [...t].sort((a, b) => a.cp / a.pj - b.cp / b.pj)[0] };
+}
+
+// Títulos do bolão: só contam palpites que já têm resultado.
+export const TITULOS = { mestre: ["👑", "Mestre dos Palpites", "1º lugar do ranking"], ouro: ["🥇", "Vidente de Ouro", "entre os 20% melhores"], vidente: ["🔮", "Vidente", "na metade de cima do ranking"], perfeita: ["💯", "Rodada perfeita", "acertou os 5 vencedores da rodada numa divisão"], palpiteiro: ["🎟️", "Palpiteiro", "já tem palpite com resultado"] };
+export function titulosBolao(state, lista) {
+  const rk = ranking(state, lista).filter((r) => r.feitos), o = new Map(), v = validos(state, lista).filter((x) => x.m.played);
+  rk.forEach((r, i) => { const p = i + 1, k = r.pts && p === 1 ? "mestre" : r.pts && p <= Math.ceil(rk.length * .2) ? "ouro" : r.pts && p <= Math.ceil(rk.length / 2) ? "vidente" : "palpiteiro"; o.set(r.a, [k]); });
+  const g = new Map(); for (const x of v) { const k = x.a + "\n" + x.r.division + "/" + x.r.number; g.set(k, [...(g.get(k) || []), pontos(x.m, x.s)]); }
+  for (const [k, l] of g) { const a = k.split("\n")[0]; if (l.length >= 5 && l.every(Boolean) && !o.get(a).includes("perfeita")) o.get(a).push("perfeita"); }
+  return o;
+}

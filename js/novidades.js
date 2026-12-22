@@ -1,6 +1,7 @@
 // Telas novas: bolão, craque, mural, simulador, chances, posições, conquistas, figurinhas, clássicos, retrospectiva e inscrição.
 import * as C from "./calc.js?v=7";
 import { criarCartola } from "./cartola.js?v=7";
+import { criarEsporte } from "./esporte.js?v=7";
 
 export function criarNovidades(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render, fmtDate, todayISO, saveCanvas, zone } = ctx;
@@ -77,11 +78,11 @@ export function criarNovidades(ctx) {
     const jogos = rds.map((r) => `<section class="panel d${div} bl"><div class="round-h"><div>Rodada ${r.number}</div><span>${fmtDate(r.start)} a ${fmtDate(r.end)}</span></div>${r.matches.filter((m) => C.aberto(m)).map((m) => {
       const g = galera.get(m.id), n = g ? g[0] + g[1] : 0;
       return `<div class="pal">${dupla(m)}${botoes(m, meus.get(m.id), "pal")}<small>${m.date && m.time ? `Fecha ${fmtDate(m.date)} às ${esc(m.time)}` : ""}${n && m.date && m.time ? " · " : ""}${n ? `${g[0] === g[1] ? "galera dividida" : `${Math.round((100 * Math.max(...g)) / n)}% da galera vai de ${nick(g[0] > g[1] ? m.p1 : m.p2)}`}` : ""}</small></div>`; }).join("")}</section>`).join("");
-    const rk = C.ranking(S(), com.palpites), feitos = v.filter((x) => x.a === com.eu && x.m.played).sort((a, b) => b.r.number - a.r.number).slice(0, 8);
+    const rk = C.ranking(S(), com.palpites), tit = C.titulosBolao(S(), com.palpites), feitos = v.filter((x) => x.a === com.eu && x.m.played).sort((a, b) => b.r.number - a.r.number).slice(0, 8);
     return `${cab}${contaBarra("palpitar")}<div class="duas"><div>${abas()}${jogos || `<section class="panel"><div class="empty">Nenhum confronto aberto nesta divisão.</div></section>`}</div>
-      <div><section class="panel cx"><h2 class="h2">🏆 Ranking</h2>${rk.length ? `<ol class="rk">${rk.slice(0, 30).map((r) => `<li class="${r.a === com.eu ? "eu" : ""}"><b>${esc(r.a)}</b><span>${r.feitos ? `${plural(r.exatos, "exato", "exatos")} · acertou ${r.certos} de ${r.feitos}` : plural(r.abertos, "palpite esperando resultado", "palpites esperando resultado")}</span><strong>${r.pts}</strong></li>`).join("")}</ol>` : `<div class="empty">Ninguém palpitou ainda. Seja o primeiro!</div>`}</section>
+      <div><section class="panel cx"><h2 class="h2">🏆 Ranking</h2>${rk.length ? `<ol class="rk">${rk.slice(0, 30).map((r) => `<li class="${r.a === com.eu ? "eu" : ""}"><b>${esc(r.a)}${(tit.get(r.a) || []).map((k) => ` <i class="tit" title="${C.TITULOS[k][1]}: ${C.TITULOS[k][2]}">${C.TITULOS[k][0]}${k === "perfeita" ? "" : " " + C.TITULOS[k][1]}</i>`).join("")}</b><span>${r.feitos ? `${plural(r.exatos, "exato", "exatos")} · acertou ${r.certos} de ${r.feitos}` : plural(r.abertos, "palpite esperando resultado", "palpites esperando resultado")}</span><strong>${r.pts}</strong></li>`).join("")}</ol>` : `<div class="empty">Ninguém palpitou ainda. Seja o primeiro!</div>`}</section>
       ${feitos.length ? `<section class="panel cx"><h2 class="h2">Seus últimos palpites</h2>${feitos.map((x) => { const p = C.pontos(x.m, x.s); return `<div class="lin"><span>${nick(x.m.p1)} <b>${x.m.s1}x${x.m.s2}</b> ${nick(x.m.p2)}<small>Você: ${x.s}x${3 - x.s}</small></span><strong class="${p ? "ok" : ""}">+${p}</strong></div>`; }).join("")}</section>` : ""}
-      <p class="mini">O palpite pode ser trocado até fechar. Confronto com horário marcado fecha nesse horário. Sem horário, valem os palpites feitos até ${C.MARGEM_H} horas antes de o resultado entrar no site.</p></div></div>`;
+      <details class="panel cx ca-r"><summary>Títulos do bolão</summary><ul>${Object.values(C.TITULOS).map(([i, t, d]) => `<li>${i} <b>${t}:</b> ${d}.</li>`).join("")}</ul></details><p class="mini">O palpite pode ser trocado até fechar. Confronto com horário marcado fecha nesse horário. Sem horário, valem os palpites feitos até ${C.MARGEM_H} horas antes de o resultado entrar no site.</p></div></div>`;
   }
 
   /* ---------- craque ---------- */
@@ -171,7 +172,7 @@ export function criarNovidades(ctx) {
 
   /* ---------- conquistas ---------- */
   const selo = (k, info) => `<span class="selo"><i>${C.SELOS[k][0]}</i><span><b>${C.SELOS[k][1]}</b><small>${esc(info)}</small></span></span>`;
-  function selosDe(id) { const l = selos().get(id) || []; return l.length ? `<section class="panel sec cx"><h2 class="h2">🏅 Conquistas</h2><div class="selos">${l.map((x) => selo(x.k, x.info)).join("")}</div></section>` : ""; }
+  function selosDe(id) { const l = selos().get(id) || [], v = esp.vezes(id); return l.length || v ? `<section class="panel sec cx"><h2 class="h2">🏅 Conquistas</h2><div class="selos">${v ? `<a class="selo" href="#/selecao"><i>🏟️</i><span><b>Seleção da Rodada</b><small>${plural(v, "vez", "vezes")}</small></span></a>` : ""}${l.map((x) => selo(x.k, x.info)).join("")}</div></section>` : ""; }
   function viewConquistas() {
     const m = selos();
     return topo("🏅 Conquistas", "Selos que o site entrega sozinho, a cada resultado novo.") + `<div class="cqs">${Object.entries(C.SELOS).map(([k, [ic, n, d]]) => {
@@ -229,18 +230,6 @@ export function criarNovidades(ctx) {
       return `<a class="cl d${div}" href="#/rivalidade?a=${pid2q(x.a)}&b=${pid2q(x.b)}"><span class="cl-p">${avatar(P(x.a))}<b>${nick(x.a)}</b><small>${x.pa}º</small></span><span class="cl-m">${t.n ? `<strong>${t.pa} x ${t.pb}</strong><small>partidas</small>` : `<strong>VS</strong><small>inédito</small>`}</span><span class="cl-p">${avatar(P(x.b))}<b>${nick(x.b)}</b><small>${x.pb}º</small></span></a>`; }).join("")}</div>
       <p class="mini">Quer outro par? Use <a href="#/comparar">Comparar jogadores</a>.</p>`;
   }
-  function viewRivalidade() {
-    const a = byQ(query().get("a")), b = byQ(query().get("b"));
-    if (!a || !b || a === b) return `<section class="panel"><div class="empty">Clássico não encontrado. <a href="#/rivalidades">Ver todos</a></div></section>`;
-    const js = C.jogosDe(S(), a.id).filter((x) => x.opp === b.id), t = resumo(js, a.id, b.id), pr = js.find((x) => !x.m.played), fs = falas().filter((f) => [a.id, b.id].includes(f.quem) && [a.id, b.id].includes(f.alvo));
-    const ch = pr && C.chanceConfronto(C.forca(S()), a.id, b.id), lin = (l, x, y) => `<div class="cmp"><b class="${x > y ? "best" : ""}">${x}</b><span>${l}</span><b class="${y > x ? "best" : ""}">${y}</b></div>`;
-    return `<section class="panel d${a.division} cx clas"><div class="scoreline"><a href="${purl(a.id)}">${avatar(a, "duel-ava")}<b>${esc(a.nick)}</b></a><div class="big">VS</div><a href="${purl(b.id)}">${avatar(b, "duel-ava")}<b>${esc(b.nick)}</b></a></div>
-      ${t.n ? lin("Confrontos vencidos", t.va, t.vb) + lin("Partidas vencidas", t.pa, t.pb) + lin("Coroas", t.ca, t.cb) : `<p class="empty">${js.length ? "Eles ainda não se enfrentaram nesta temporada." : "Eles estão em divisões diferentes e não se enfrentam nesta temporada."}</p>`}</section>
-      ${js.length ? `<section class="panel sec"><div class="panel-h"><h2 class="h2">Todos os confrontos</h2></div>${js.map((x) => matchRow(x)).join("")}</section>` : ""}
-      ${pr ? `<section class="panel sec cx"><h2 class="h2">Quem leva o próximo?</h2><div class="cabo"><i style="width:${100 * ch}%"></i></div><div class="cabo-l"><span>${esc(a.nick)} <b>${pc(ch)}</b></span><span><b>${pc(1 - ch)}</b> ${esc(b.nick)}</span></div><p class="mini">Estimativa pelas partidas vencidas até aqui. <a href="#/bolao">Dê o seu palpite</a></p></section>` : ""}
-      ${fs.length ? `<h2 class="h2 sec">No mural</h2><div class="mural">${fs.map((f) => fala(f)).join("")}</div>` : ""}`;
-  }
-
   /* ---------- retrospectiva ---------- */
   function retro(p) {
     const js = C.jogosDe(S(), p.id), f = js.filter((x) => x.m.played), v = f.filter((x) => x.won), saldo = (x) => x.c - x.oc, t = ficha(p), ps = C.posicoes(S(), p.division).linhas.get(p.id);
@@ -311,11 +300,11 @@ export function criarNovidades(ctx) {
   }
 
   /* ---------- entradas ---------- */
-  const TILES = [["cartola", "🎩", "Cartola da Liga", "Escale 6 e dispute"], ["bolao", "🎯", "Bolão", "Palpite e dispute o ranking", 1], ["craque", "⭐", "Craque da rodada", "Vote em quem jogou mais", 1], ["mural", "💬", "Mural da resenha", "Promessas com carimbo"], ["simulador", "🔮", "Simulador", "Monte o fim da temporada"], ["chances", "📊", "Chances", "Título, G4 e queda"], ["posicoes", "📈", "Sobe e desce", "A corrida rodada a rodada"], ["conquistas", "🏅", "Conquistas", "Os selos de cada um"], ["figurinhas", "🎴", "Figurinhas", "O álbum da Liga"], ["rivalidades", "🔥", "Clássicos", "Os duelos mais quentes"], ["retro", "🎬", "Retrospectiva", "A temporada em cartões"], ["inscricao", "📝", "Inscrição", "Jogue a próxima temporada", 1], ["campeoes", "👑", "Campeões", "Os donos da coroa"], ["comparar", "⚔️", "Comparar", "Dois jogadores lado a lado"], ["regulamento", "📜", "Regulamento", "Como funciona a Liga"]];
+  const TILES = [["cartola", "🎩", "Cartola da Liga", "Escale 6 e dispute"], ["bolao", "🎯", "Bolão", "Palpite e dispute o ranking", 1], ["craque", "⭐", "Craque da rodada", "Vote em quem jogou mais", 1], ["forca", "⚡", "Ranking de Força", "As duas divisões numa lista"], ["selecao", "🏟️", "Seleção da Rodada", "Os 6 melhores na arena"], ["recordes", "📖", "Recordes", "As maiores marcas"], ["premios", "🏆", "Prêmios", "O top 10 da temporada"], ["meta", "🧠", "Meta da Liga", "O que mais ganha"], ["mural", "💬", "Mural da resenha", "Promessas com carimbo"], ["simulador", "🔮", "Simulador", "Monte o fim da temporada"], ["chances", "📊", "Chances", "Título, G4 e queda"], ["posicoes", "📈", "Sobe e desce", "A corrida rodada a rodada"], ["conquistas", "🏅", "Conquistas", "Os selos de cada um"], ["figurinhas", "🎴", "Figurinhas", "O álbum da Liga"], ["rivalidades", "🔥", "Clássicos", "Os duelos mais quentes"], ["retro", "🎬", "Retrospectiva", "A temporada em cartões"], ["inscricao", "📝", "Inscrição", "Jogue a próxima temporada", 1], ["campeoes", "👑", "Campeões", "Os donos da coroa"], ["comparar", "⚔️", "Comparar", "Dois jogadores lado a lado"], ["regulamento", "📜", "Regulamento", "Como funciona a Liga"]];
   const tiles = (l) => `<div class="tiles">${l.map(([k, i, t, d, s]) => `<a class="tile" href="#/${k}"><i>${i}</i><b>${t}</b><span>${(s && comEstado === "desligado") || (k === "cartola" && cart.estado() === "desligado") ? "Abre em breve" : d}</span></a>`).join("")}</div>`;
   const viewMais = () => topo("Mais da Liga", "Tudo o que dá para fazer por aqui.") + tiles(TILES);
   function inicio() {
-    const f = falas()[0], ids = comEstado === "ok" ? ["cartola", "bolao", "craque", "simulador"] : ["simulador", "chances", "posicoes", "figurinhas"];
+    const f = falas()[0], ids = comEstado === "ok" ? ["cartola", "bolao", "forca", "selecao"] : ["forca", "selecao", "chances", "recordes"];
     return `<section class="sec"><div class="sec-h"><h2 class="h2">Entre no jogo</h2><a href="#/mais">Ver tudo</a></div>${cart.faixa()}${tiles(TILES.filter((t) => ids.includes(t[0])))}${f ? `<div class="mural um">${fala(f)}</div>` : ""}</section>`;
   }
 
@@ -345,11 +334,12 @@ export function criarNovidades(ctx) {
     if (a[0] === "@") return cart.clique(t);
     if (a === "copiar") { try { await navigator.clipboard.writeText((await Promise.all((comEstado === "ok" ? ["cartola"] : ["novidades", "cartola"]).map(async (f) => (await fetch(`supabase/${f}.sql?v=7`)).text()))).join("\n\n")); toast("Código copiado!"); } catch { toast("Não consegui copiar. Abra pelo Chrome ou Safari."); } }
   }
-  function mudou(t) { if (t.dataset.nc[0] === "@") return cart.mudou(t); if (t.dataset.nc === "foco") { foco[div] = t.value; t.blur(); render(); } if (t.dataset.nc === "retro") { t.blur(); location.hash = t.value ? `#/retro?id=${t.value}` : "#/retro"; } }
+  function mudou(t) { if (t.dataset.nc[0] === "@") return cart.mudou(t); if (t.dataset.nc[0] === "%") return esp.mudou(t); if (t.dataset.nc === "foco") { foco[div] = t.value; t.blur(); render(); } if (t.dataset.nc === "retro") { t.blur(); location.hash = t.value ? `#/retro?id=${t.value}` : "#/retro"; } }
   document.addEventListener("click", (e) => { const g = e.target.closest?.("[data-foco]"); if (g) { foco[div] = g.dataset.foco; render(); } });
 
   const cart = criarCartola({ ...ctx, token, rpc, contaDialog, topo, quem, nick, plural, desenhar, indisponivel: (o, st) => indisponivel(o, st) });
-  return { views: { mais: viewMais, cartola: cart.view, bolao: viewBolao, craque: viewCraque, mural: viewMural, simulador: viewSimulador, chances: viewChances, posicoes: viewPosicoes, conquistas: viewConquistas, figurinhas: viewFigurinhas, rivalidades: viewRivalidades, rivalidade: viewRivalidade, retro: viewRetro, inscricao: viewInscricao, ativar: viewAtivar },
-    titulos: { cartola: "Cartola da Liga", bolao: "Bolão", craque: "Craque da rodada", mural: "Mural da resenha", simulador: "Simulador", chances: "Chances", posicoes: "Sobe e desce", conquistas: "Conquistas", figurinhas: "Figurinhas", rivalidades: "Clássicos", rivalidade: "Clássico", retro: "Retrospectiva", inscricao: "Inscrição", ativar: "Ativar" },
-    inicio, craques, selosDe, clique, mudou, carregar };
+  const esp = criarEsporte({ ...ctx, topo, quem, nick, plural, selos, falas, fala, pc, desenhar, bolao: () => (comEstado === "ok" ? C.ranking(S(), com.palpites) : []) });
+  return { views: { ...esp.views, mais: viewMais, cartola: cart.view, bolao: viewBolao, craque: viewCraque, mural: viewMural, simulador: viewSimulador, chances: viewChances, posicoes: viewPosicoes, conquistas: viewConquistas, figurinhas: viewFigurinhas, rivalidades: viewRivalidades, rivalidade: esp.confronto, retro: viewRetro, inscricao: viewInscricao, ativar: viewAtivar },
+    titulos: { ...esp.titulos, cartola: "Cartola da Liga", bolao: "Bolão", craque: "Craque da rodada", mural: "Mural da resenha", simulador: "Simulador", chances: "Chances", posicoes: "Sobe e desce", conquistas: "Conquistas", figurinhas: "Figurinhas", rivalidades: "Clássicos", rivalidade: "Confronto", retro: "Retrospectiva", inscricao: "Inscrição", ativar: "Ativar" },
+    inicio, destaque: esp.destaque, craques, selosDe, clique, mudou, carregar };
 }

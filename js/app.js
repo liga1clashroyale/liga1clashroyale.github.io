@@ -263,6 +263,7 @@ function viewTabela() {
     ${leaders.map((l, i) => l ? `<span class="chip">Líder ${i + 1}ª: <b>${esc(l.p.nick)}</b></span>` : "").join("")}</div>
     <div class="chips"><a class="btn ghost sm" href="#/regulamento">📜 Regulamento</a><a class="btn ghost sm" href="#/comparar">⚔️ Comparar jogadores</a></div></div>
   </section>
+  ${nov.destaque()}
   ${nov.inicio()}
   ${nextStrip()}
   <div class="grid2">${standingsPanel(1)}${standingsPanel(2)}</div>
@@ -627,6 +628,7 @@ function openMatch(id) {
         <div class="scoreline"><a href="${purl(a.id)}">${avatar(a, "duel-ava")}<b>${esc(a.nick)}</b></a>
           <div><div class="big">${m.played ? `${m.s1} x ${m.s2}` : "VS"}</div>${m.played ? `<div class="mini">👑 coroas ${m.c1} · ${m.c2}</div>` : `<div class="mini">${fmtDate(r.start)} – ${fmtDate(r.end)}</div>`}</div>
           <a href="${purl(b.id)}">${avatar(b, "duel-ava")}<b>${esc(b.nick)}</b></a></div>
+        <p class="vs-lk"><a class="btn ghost sm" href="#/rivalidade?a=${pid2q(a.id)}&b=${pid2q(b.id)}">🥊 Tela de confronto</a></p>
         ${edit}
         <div class="tabs games-tabs">${[0, 1, 2].map((i) => `<button data-g="${i}" class="${gameTab === i ? "on" : ""}">Partida ${i + 1}</button>`).join("")}</div>
         ${ed ? `<div class="winpick"><span>Quem venceu a partida ${gameTab + 1}?</span>${[a, b].map((p) => `<button class="${m.w?.[gameTab] === p.id ? "on" : ""}" data-w="${p.id}">${esc(p.nick)}</button>`).join("")}</div>`
@@ -636,7 +638,7 @@ function openMatch(id) {
       </div></div>`;
     $(".x", modal).onclick = close;
     modal.querySelectorAll("[data-g]").forEach((bt) => bt.onclick = () => { collect(); gameTab = +bt.dataset.g; draw(); });
-    modal.querySelectorAll(".scoreline a").forEach((l) => l.addEventListener("click", close));
+    modal.querySelectorAll(".scoreline a, .vs-lk a").forEach((l) => l.addEventListener("click", close));
     modal.querySelectorAll("[data-w]").forEach((bt) => bt.onclick = () => {
       collect();
       const w = [0, 1, 2].map((i) => m.w?.[i] || null);
@@ -772,7 +774,7 @@ function loginDialog() {
 
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 
-const nov = criarNovidades({ S: () => state, sb: () => sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render: () => render(), fmtDate, todayISO, saveCanvas, streak, zone });
+const nov = criarNovidades({ S: () => state, sb: () => sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render: () => render(), fmtDate, todayISO, saveCanvas, streak, zone, eachDeck, deckKey, copyBtn });
 
 (async function start() {
   await loadSupabase();
