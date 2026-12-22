@@ -43,5 +43,6 @@ Adicione uma fonte "Navegador" com um destes endereços (fundo transparente, atu
 - Aviso de recorde novo e a revelação do top 10 (um nome por dia) usam a hora `at` dos resultados.
 
 ## Visual (dezembro de 2026)
+- A página inicial (`#/tabela`) mostra a tabela resumida; a completa, com coroas e critérios, fica em `#/classificacao` (`viewClassificacao`, em `js/app.js`).
 - `css/visual.css` vem depois do `style.css` e define o estilo sóbrio. Página inicial em `js/inicio.js`, ícones em `js/icones.js`.
 - O visual anterior está no ramo `backup-visual-antigo`. Para voltar só o desenho sem perder resultados, publique os arquivos desse ramo: os resultados ficam no Supabase. Confira antes se `data/liga.json` tem algum resultado mais novo e mantenha o mais novo.

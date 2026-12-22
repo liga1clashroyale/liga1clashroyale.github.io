@@ -1,9 +1,9 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=8";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=8";
-import { DECK_IDS } from "./deckids.js?v=8";
-import { tabela } from "./calc.js?v=8";
-import { criarNovidades } from "./novidades.js?v=8";
-import { viewInicio } from "./inicio.js?v=8";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=9";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=9";
+import { DECK_IDS } from "./deckids.js?v=9";
+import { tabela } from "./calc.js?v=9";
+import { criarNovidades } from "./novidades.js?v=9";
+import { viewInicio } from "./inicio.js?v=9";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
@@ -208,7 +208,7 @@ function cardTile(name, extra = "") {
   return `<div class="card"><div class="img">${img}${badge}</div>${esc(name.replace(/ · (Evoluída|Heróico)$/, ""))}${extra}</div>`;
 }
 
-const ROUTES = [["tabela", "Início"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
+const ROUTES = [["tabela", "Início"], ["classificacao", "Tabela"], ["duelo", "Duelo"], ["partidas", "Partidas"], ["cartas", "Cartas"], ["torneio", "Torneio"], ["mais", "Mais"]];
 const route = () => (location.hash.replace(/^#\/?/, "").split("?")[0] || "tabela");
 const query = () => new URLSearchParams(location.hash.split("?")[1] || "");
 const pid2q = (id) => encodeURIComponent(String(id).replace("#", ""));
@@ -268,6 +268,19 @@ function standingsPanel(div, live = true) {
       <div class="legend">${legend}<span class="mini" style="flex-basis:100%">V = confrontos vencidos · P = partidas vencidas (de 3 por confronto) · Ordem: vitórias, pontos, saldo de coroas, coroas ganhas.</span></div>
     </section>`;
   }
+}
+
+// Aba "Tabela": classificação completa, com todas as colunas e os critérios de desempate.
+function viewClassificacao() {
+  const jogados = (d) => state.rounds.filter((r) => r.division === d).flatMap((r) => r.matches).filter((m) => m.played).length;
+  const cols = [["J", "Confrontos jogados"], ["V", "Vitórias em confrontos"], ["D", "Derrotas em confrontos"], ["Pts", "Partidas vencidas (até 3 por confronto)"], ["CG", "Coroas ganhas"], ["CP", "Coroas perdidas"], ["SC", "Saldo de coroas"]];
+  const bloco = (d) => `<section class="tb tc d${d}"><header class="cab"><h2>${d}ª divisão</h2><button class="lk" data-share="t:${d}">Compartilhar</button></header>
+    <table class="cl-t"><thead><tr><th>Pos.</th><th class="l">Jogador</th>${cols.map(([k, t]) => `<th><abbr title="${t}">${k}</abbr></th>`).join("")}</tr></thead><tbody>${standings(d).map((r, i) => `<tr class="${zone(d, i + 1)}"><td>${i + 1}</td><td class="l"><a class="who" href="${purl(r.p.id)}">${avatar(r.p)}<b>${esc(r.p.nick)}</b></a></td><td>${r.pj}</td><td class="f">${r.v}</td><td>${r.d}</td><td class="f">${r.pts}</td><td>${r.cg}</td><td>${r.cp}</td><td>${r.sc > 0 ? "+" : ""}${r.sc}</td></tr>`).join("")}</tbody></table>
+    <p class="lg">${d === 1 ? `<i class="copa"></i>Vaga na Copa <i class="rebx"></i>Rebaixamento` : `<i class="acesso"></i>Acesso e Copa <i class="copa2"></i>Vaga na Copa`}</p></section>`;
+  return `<div class="tm-l tc-t"><h2>Tabela completa</h2><p>Temporada ${state.season?.number || 1}. Confrontos jogados: ${jogados(1)} na 1ª divisão e ${jogados(2)} na 2ª.</p></div>
+    ${bloco(1)}${bloco(2)}
+    <div class="duplo tc-x"><section><header class="cab"><h2>Critérios de desempate</h2></header><ol><li>Vitórias em confrontos (V)</li><li>Partidas vencidas (Pts)</li><li>Saldo de coroas (SC)</li><li>Coroas ganhas (CG)</li></ol></section>
+    <section><header class="cab"><h2>O que é cada coluna</h2></header><dl>${cols.map(([k, t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join("")}</dl></section></div>`;
 }
 
 let duelDiv = 1;
@@ -654,7 +667,7 @@ function render() {
   if (!state) return;
   if (OVERLAY) return renderOverlay();
   const r = route();
-  const view = { tabela: viewTabela, duelo: viewDuelo, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento, ...nov.views }[r] || viewTabela;
+  const view = { tabela: viewTabela, classificacao: viewClassificacao, duelo: viewDuelo, partidas: viewPartidas, cartas: viewCartas, torneio: viewTorneio, campeoes: viewCampeoes, jogador: viewJogador, comparar: viewComparar, regulamento: viewRegulamento, ...nov.views }[r] || viewTabela;
   app.innerHTML = chrome(view());
   document.title = `${(r === "jogador" && byQ(query().get("id"))?.nick) || TITLES[r] || nov.titulos[r] || ROUTES.find(([k]) => k === r)?.[1] || "Tabela"} · Liga 1 de Clash Royale`;
 }

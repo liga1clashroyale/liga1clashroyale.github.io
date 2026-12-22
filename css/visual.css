@@ -92,3 +92,11 @@ a.jr-p{color:#fff;text-decoration:none}a.jr-p:hover h3{text-decoration:underline
 .fz-l .tag{padding:2px 7px;border-radius:3px;font-size:13px;font-weight:600}
 .players{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 @media (max-width:640px){.secoes{padding:0 6px;justify-content:space-between}.secoes a{padding:0 7px}.players{grid-template-columns:1fr 1fr;gap:10px}.live-b{width:100%}.live-b small{flex-basis:100%}.pcard .stat{gap:8px}}
+
+/* Aba Tabela: classificação completa */
+.tc{margin-bottom:34px}.tc .cl-t th,.tc .cl-t td{padding-left:8px;padding-right:8px}.tc .who b{max-width:none}
+.tc-x ol{margin:0;padding-left:22px}.tc-x li{padding:5px 0;color:#d5daf0}.tc-x dl{margin:0}.tc-x dl div{display:flex;gap:14px;padding:5px 0}.tc-x dt{width:36px;font-weight:700;color:#fff}.tc-x dd{margin:0;color:#d5daf0}
+@media (max-width:640px){.tc .cl-t{font-size:14px}.tc .cl-t th{font-size:12px}.tc .cl-t th,.tc .cl-t td{padding-left:1px;padding-right:1px}.tc .cl-t td:first-child{width:26px}.tc .who{gap:6px}.tc .who .ava{width:24px;height:24px}.tc .who b{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.15}}
+@media (max-width:480px){.secoes{gap:0;padding:0 4px}.secoes a{padding:0 4px;font-size:13.5px}}
+@media (max-width:640px){.tm-l .btn{width:100%;text-align:center}}
+.tc-t{margin-top:24px}

@@ -1,5 +1,5 @@
 // Página inicial: placares, jogo da rodada, classificação, agenda e destaques.
-import * as C from "./calc.js?v=8";
+import * as C from "./calc.js?v=9";
 
 export function viewInicio({ S, esc, P, avatar, purl, pid2q, fmtDate, todayISO, standings, zone, latest, upcoming, whenText, roundStar, currentRound, nov }) {
   const nick = (id) => esc(P(id).nick), conf = (m) => `#/rivalidade?a=${pid2q(m.p1)}&b=${pid2q(m.p2)}`;
@@ -34,7 +34,7 @@ export function viewInicio({ S, esc, P, avatar, purl, pid2q, fmtDate, todayISO, 
   return `<h1 class="sr">Liga 1 de Clash Royale</h1>
     ${placar ? `<section class="pls" aria-label="Últimos resultados">${placar}</section>` : ""}
     ${jogo}${nov.recorde()}
-    <div class="tm-l"><h2>Classificação</h2><p>Temporada ${S.season?.number || 1}, rodada ${Math.max(currentRound(1), 1)} de 18. ${feitos} de ${todos} confrontos jogados.</p></div>
+    <div class="tm-l"><h2>Classificação</h2><p>Temporada ${S.season?.number || 1}, rodada ${Math.max(currentRound(1), 1)} de 18. ${feitos} de ${todos} confrontos jogados.</p><a class="btn" href="#/classificacao">Ver tabela completa</a></div>
     <div class="duplo">${tab(1)}${tab(2)}</div>
     <section>${cab("Próximos confrontos", "Ver calendário", "#/partidas")}<div class="duplo">${agenda(1)}${agenda(2)}</div></section>
     <div class="duplo largo"><section>${cab("Destaques", "Ver recordes", "#/recordes")}<div class="ds">${linhas.map(([t, p, x, d]) => `<a href="${purl(p.id)}">${avatar(p)}<span><small>${t}, ${d}ª divisão</small><b>${esc(p.nick)}</b></span><em>${x}</em></a>`).join("")}</div></section>
