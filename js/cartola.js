@@ -1,5 +1,5 @@
 // Cartola da Liga: mercado, escalação, ranking e times da rodada. As contas ficam em calc.js.
-import * as C from "./calc.js?v=6";
+import * as C from "./calc.js?v=7";
 
 export function criarCartola(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, toast, dialog, route, token, rpc, contaDialog, topo, nick, plural, desenhar, indisponivel } = ctx;
@@ -53,7 +53,7 @@ export function criarCartola(ctx) {
     const media = (id) => { const j = C.jogosDe(S(), id).filter((x) => x.m.played); return j.length ? j.reduce((s, x) => s + C.pontosCartola(x.s, x.os, x.c, x.oc), 0) / j.length : 0; };
     return `<section class="panel d${d}"><div class="panel-h"><h2 class="h2">${d}ª divisão</h2><span class="mini">${ras.js.filter((i) => el.get(i).div === d).length} de 3</span></div>${[...el.values()].filter((x) => x.div === d).sort((a, b) => b.preco - a.preco).map((x) => {
       const on = ras.js.includes(x.id), mot = on ? "" : D.eu?.j && x.adv === D.eu.j ? "Seu adversário" : x.jogou ? "Já jogou" : cheio ? "" : x.preco > sobra + 1e-6 ? "Sem saldo" : "", trava = !on && (mot || cheio);
-      return `<div class="jg ${on ? "on" : ""} ${trava ? "tr" : ""}">${avatar(P(x.id))}<div class="jg-i"><b>${nick(x.id)}</b><small>${x.adv ? `x ${nick(x.adv)}` : "Sem jogo"} · média ${pt(media(x.id))}</small></div><div class="jg-p"><b>${cs(x.preco)}</b><small class="${x.ultima > 0 ? "sobe" : x.ultima < 0 ? "cai" : ""}">${x.ultima ? `${x.ultima > 0 ? "▲" : "▼"} ${pt(Math.abs(x.ultima))}` : "–"}</small></div>
+      return `<div class="jg ${on ? "on" : ""} ${trava ? "tr" : ""}">${avatar(P(x.id))}<div class="jg-i"><b>${nick(x.id)}</b><small>${x.adv ? `x ${nick(x.adv)}` : "Sem jogo"} · média ${pt(media(x.id))}</small><small class="meta">Precisa de ${pt(C.metaCartola(x.preco))} para valorizar</small></div><div class="jg-p"><b>${cs(x.preco)}</b><small class="${x.ultima > 0 ? "sobe" : x.ultima < 0 ? "cai" : ""}">${x.ultima ? `${x.ultima > 0 ? "▲" : "▼"} ${pt(Math.abs(x.ultima))}` : "–"}</small></div>
         <button class="btn ${on ? "" : "ghost"} sm" data-n="@${on ? "tira" : "poe"}:${x.id}" ${trava ? "disabled" : ""} aria-label="${on ? "Tirar" : "Escalar"} ${nick(x.id)}">${on ? "✓" : mot || "＋"}</button></div>`; }).join("")}</section>`;
   }
   function viewTime() {
@@ -93,13 +93,14 @@ export function criarCartola(ctx) {
   const regras = () => `<details class="panel cx ca-r"><summary>Como funciona</summary><ul>
     <li><b>Time:</b> 3 jogadores da 1ª divisão e 3 da 2ª. Confirme de novo a cada rodada.</li>
     <li><b>Pontos:</b> 2 por partida vencida, mais 3 por vencer o confronto e 1 por coroa feita. Cada coroa sofrida tira 0,5. O capitão pontua em dobro.</li>
-    <li><b>Dinheiro:</b> todos começam com ${cs(C.CARTOLA.inicial)}. Quem ganha valoriza e quem perde desvaloriza; vencer alguém mais caro vale mais, e quanto maior o saldo de coroas, maior a mudança. O que o seu time valorizar ou perder muda o seu dinheiro.</li>
+    <li><b>Dinheiro:</b> todos começam com ${cs(C.CARTOLA.inicial)}. O que o seu time valorizar ou perder muda o seu dinheiro.</li>
+    <li><b>Valorização:</b> cada jogador tem uma meta, que é metade do preço dele (no máximo ${pt(C.CARTOLA.teto)} pontos). Fez mais que a meta, valoriza; fez menos, desvaloriza. Cada ponto de diferença mexe C$ 0,25, e o adversário não importa. O dobro do capitão não conta aqui. O preço vai de C$ 3 a C$ 28.</li>
     <li><b>Mercado:</b> fecha quarta e sábado, às 23:59. Abre ao meio-dia de domingo e de quinta, para a rodada seguinte.</li>
     <li><b>Preços:</b> ficam parados enquanto o mercado está aberto. Resultado que entrar no site depois da abertura só mexe no preço do mercado seguinte.</li>
     <li><b>Jogo adiantado:</b> confronto com resultado antes de o mercado fechar não vale pontos. Jogo atrasado vale quando o resultado sair.</li>
     <li><b>Adversário:</b> quem joga a Liga não pode escalar quem vai enfrentar na rodada.</li></ul></details>`;
   function view() {
-    const cab = topo("🎩 Cartola da Liga", "Escale 3 jogadores de cada divisão com dinheiro contado. Quem ganha valoriza, quem perde desvaloriza.");
+    const cab = topo("🎩 Cartola da Liga", "Escale 3 jogadores de cada divisão com dinheiro contado. Quem passa da meta de pontos valoriza.");
     if (st !== "ok") return cab + indisponivel("O Cartola", st);
     if (!D.mercado.length) return cab + `<section class="panel"><div class="empty">O mercado desta temporada ainda não foi aberto.</div></section>`;
     const bar = D.eu ? `<div class="conta"><span>Você está como <b>${esc(D.eu.a)}</b>${D.eu.j ? ` (${nick(D.eu.j)})` : ""}</span><button class="btn ghost sm" data-n="sair">Trocar conta</button></div>` : `<div class="conta"><span>Entre com um apelido e um PIN para salvar o seu time. É a mesma conta do bolão.</span><button class="btn sm" data-n="conta">Entrar ou criar conta</button></div>`;

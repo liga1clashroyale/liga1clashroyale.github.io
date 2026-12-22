@@ -152,26 +152,37 @@ export function ranking(state, lista) {
 }
 
 /* ---------- Cartola da Liga ---------- */
-export const CARTOLA = { inicial: 60, base: 10, folga: 2 };
+export const CARTOLA = { inicial: 60, base: 10, folga: 2, teto: 9.5, ponto: .25 };
 const um = (n) => Math.round(n * 10) / 10;
 // Valor interno -> preço. Acima de 12 o preço sobe em dobro: craque custa caro de verdade.
 const preco = (v) => um(Math.min(28, Math.max(3, v + Math.max(0, v - 12) * CARTOLA.luxo)));
 CARTOLA.luxo = .8;  // quanto encarece quem passa de 12
-CARTOLA.passo = 2;   // quanto o preço mexe a cada rodada
+CARTOLA.passo = 2;   // só para os resultados antigos, sem hora
 // Pontos de um jogador no confronto: 2 por partida vencida, 3 pela vitória, 1 por coroa feita e -0,5 por coroa sofrida.
 export const pontosCartola = (s, os, c, oc) => 2 * s + (s > os ? 3 : 0) + c - oc / 2;
-// Passa por todos os resultados na ordem em que entraram no site. Quem ganha sempre valoriza e quem perde sempre desvaloriza;
-// ganhar de alguém mais caro vale mais, o 3 x 0 mexe mais que o 2 x 1 e cada coroa de saldo do vencedor mexe mais ainda.
-export function mercado(state) {
-  const v = new Map(state.players.map((p) => [p.id, CARTOLA.base])), passos = [];
+// Meta: quantos pontos o jogador precisa passar para valorizar. Metade do preço, com teto para os caros.
+export const metaCartola = (p) => Math.min(CARTOLA.teto, p / 2);
+const interno = (p) => p > 12 ? (p + 12 * CARTOLA.luxo) / (1 + CARTOLA.luxo) : p;  // preço -> valor interno
+// Passa por todos os resultados na ordem em que entraram no site. Só a pontuação do jogador conta, nunca o adversário:
+// cada ponto acima ou abaixo da meta mexe CARTOLA.ponto no preço. A meta usa o preço congelado do mercado da rodada (ws).
+// Resultados antigos (sem hora) seguem a primeira regra, para não mudar os preços com que a rodada 7 abriu.
+export function mercado(state, ws = []) {
+  const v = new Map(state.players.map((p) => [p.id, CARTOLA.base])), passos = [], abre = new Map(ws.map((w) => [w.r, Date.parse(w.abre)]));
   const js = state.rounds.flatMap((r) => r.matches.filter((m) => m.played).map((m) => ({ r, m, t: m.at ? Date.parse(m.at) : 0 }))).sort((a, b) => a.t - b.t || a.r.number - b.r.number || (a.m.id < b.m.id ? -1 : 1));
   for (const { r, m, t } of js) {
     if (!v.has(m.p1) || !v.has(m.p2)) continue;
-    const g = m.s1 > m.s2 ? [m.p1, m.p2] : [m.p2, m.p1], esperado = 1 / (1 + 10 ** ((v.get(g[1]) - v.get(g[0])) / 10));
-    // Resultados antigos (sem hora) seguem a primeira regra, sem coroas, para não mudar os preços com que a rodada 7 abriu.
-    const saldo = Math.min(9, Math.max(-3, m.s1 > m.s2 ? m.c1 - m.c2 : m.c2 - m.c1));
-    const d = t ? CARTOLA.passo * Math.max(.15, 1 - esperado) * ((Math.abs(m.s1 - m.s2) === 3 ? .9 : .7) + .1 * saldo) : Math.max(.3, (r.number > 5 ? CARTOLA.passo : 3.6) * (1 - esperado) * (Math.abs(m.s1 - m.s2) === 3 ? 1.25 : .9)), var_ = {};
-    for (const [id, x] of [[g[0], d], [g[1], -d]]) { const a = preco(v.get(id)); v.set(id, Math.max(3, v.get(id) + x)); var_[id] = um(preco(v.get(id)) - a); }
+    const var_ = {};
+    if (t) {
+      const cong = precos(state, passos, abre.get(r.number) ?? Infinity);
+      for (const [id, s, os, c, oc] of [[m.p1, m.s1, m.s2, m.c1, m.c2], [m.p2, m.s2, m.s1, m.c2, m.c1]]) {
+        const a = um(preco(v.get(id))), n = um(Math.min(28, Math.max(3, a + CARTOLA.ponto * (pontosCartola(s, os, c, oc) - metaCartola(cong.get(id).preco)))));
+        v.set(id, interno(n)); var_[id] = um(n - a);
+      }
+    } else {
+      const g = m.s1 > m.s2 ? [m.p1, m.p2] : [m.p2, m.p1], esperado = 1 / (1 + 10 ** ((v.get(g[1]) - v.get(g[0])) / 10));
+      const d = Math.max(.3, (r.number > 5 ? CARTOLA.passo : 3.6) * (1 - esperado) * (Math.abs(m.s1 - m.s2) === 3 ? 1.25 : .9));
+      for (const [id, x] of [[g[0], d], [g[1], -d]]) { const a = preco(v.get(id)); v.set(id, Math.max(3, v.get(id) + x)); var_[id] = um(preco(v.get(id)) - a); }
+    }
     passos.push({ t, r, m, v: var_ });
   }
   return passos;
@@ -196,7 +207,7 @@ export function defeitoTime(state, el, js, cap, dinheiro, eu) {
   return "";
 }
 // Refaz a história de todo mundo a partir dos times salvos. dados = { gente:[{a,j}], mercado:[{r,abre,fecha}], times:[{a,r,js,c}] }
-export function cartola(state, dados, passos = mercado(state)) {
+export function cartola(state, dados, passos = mercado(state, dados.mercado)) {
   const ws = [...dados.mercado].sort((a, b) => a.r - b.r), el = new Map(ws.map((w) => [w.r, elenco(state, passos, w)])), porJogo = new Map(passos.map((x) => [x.m.id, x])), out = new Map();
   for (const g of dados.gente) {
     const ganhos = [], rod = {}, meus = new Map(dados.times.filter((t) => t.a === g.a).map((t) => [t.r, t]));

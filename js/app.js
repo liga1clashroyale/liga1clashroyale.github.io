@@ -1,8 +1,8 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=6";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=6";
-import { DECK_IDS } from "./deckids.js?v=6";
-import { tabela } from "./calc.js?v=6";
-import { criarNovidades } from "./novidades.js?v=6";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=7";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=7";
+import { DECK_IDS } from "./deckids.js?v=7";
+import { tabela } from "./calc.js?v=7";
+import { criarNovidades } from "./novidades.js?v=7";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
