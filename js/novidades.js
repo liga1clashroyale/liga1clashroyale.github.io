@@ -1,8 +1,8 @@
 // Telas novas: bolão, craque, mural, simulador, chances, posições, conquistas, figurinhas, clássicos, retrospectiva e inscrição.
-import * as C from "./calc.js?v=10";
-import { ic } from "./icones.js?v=10";
-import { criarCartola } from "./cartola.js?v=10";
-import { criarEsporte } from "./esporte.js?v=10";
+import * as C from "./calc.js?v=11";
+import { ic } from "./icones.js?v=11";
+import { criarCartola } from "./cartola.js?v=11";
+import { criarEsporte } from "./esporte.js?v=11";
 
 export function criarNovidades(ctx) {
   const { S, sb, isEditor, esc, $, avatar, P, purl, pid2q, byQ, query, route, matchRow, cardTile, cardUsage, commit, toast, dialog, render, fmtDate, todayISO, saveCanvas, zone } = ctx;
@@ -327,7 +327,7 @@ export function criarNovidades(ctx) {
     if (a === "contas") return contasDialog();
     if (a === "abrir") return commit((s) => { s.signup = { ...(s.signup || {}), open: s.signup?.open === false }; }, "Inscrições atualizadas!", "Abriu ou fechou as inscrições");
     if (a[0] === "@") return cart.clique(t);
-    if (a === "copiar") { try { await navigator.clipboard.writeText((await Promise.all((comEstado === "ok" ? ["cartola"] : ["novidades", "cartola"]).map(async (f) => (await fetch(`supabase/${f}.sql?v=10`)).text()))).join("\n\n")); toast("Código copiado!"); } catch { toast("Não consegui copiar. Abra pelo Chrome ou Safari."); } }
+    if (a === "copiar") { try { await navigator.clipboard.writeText((await Promise.all((comEstado === "ok" ? ["cartola"] : ["novidades", "cartola"]).map(async (f) => (await fetch(`supabase/${f}.sql?v=11`)).text()))).join("\n\n")); toast("Código copiado!"); } catch { toast("Não consegui copiar. Abra pelo Chrome ou Safari."); } }
   }
   function mudou(t) { if (t.dataset.nc[0] === "@") return cart.mudou(t); if (t.dataset.nc[0] === "%") return esp.mudou(t); if (t.dataset.nc === "foco") { foco[div] = t.value; t.blur(); render(); } if (t.dataset.nc === "retro") { t.blur(); location.hash = t.value ? `#/retro?id=${t.value}` : "#/retro"; } }
   document.addEventListener("click", (e) => { const g = e.target.closest?.("[data-foco]"); if (g) { foco[div] = g.dataset.foco; render(); } });

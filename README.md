@@ -5,7 +5,8 @@ cartas mais usadas, duelo para transmissão (OBS) e Copa Liga 1.
 
 - Site: https://liga1clashroyale.github.io/
 - Dados iniciais: `data/liga.json`
-- Edição pelo site: login por e-mail (link de acesso) via Supabase, só para os organizadores
+- Edição pelo site: login via Supabase com e-mail e senha ou Google, só para os organizadores. O link por e-mail serve para o primeiro acesso e para quem esqueceu a senha
+- O botão "Entrar com o Google" aparece sozinho quando o provedor Google está ligado no Supabase (Authentication > Sign In / Providers)
 - Banco: `supabase/setup.sql`
 
 ## Transmissão (OBS / Streamlabs)

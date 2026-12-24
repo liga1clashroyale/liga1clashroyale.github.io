@@ -1,14 +1,16 @@
-import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=10";
-import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=10";
-import { DECK_IDS } from "./deckids.js?v=10";
-import { tabela } from "./calc.js?v=10";
-import { criarNovidades } from "./novidades.js?v=10";
-import { viewInicio } from "./inicio.js?v=10";
+import { SUPABASE_URL, SUPABASE_KEY, EDITORS } from "./config.js?v=11";
+import { CATALOG, findCard, cardImg, cardBaseImg, norm } from "./cards.js?v=11";
+import { DECK_IDS } from "./deckids.js?v=11";
+import { tabela } from "./calc.js?v=11";
+import { criarNovidades } from "./novidades.js?v=11";
+import { viewInicio } from "./inicio.js?v=11";
 
 /* ============ Estado ============ */
 let state = null;          // dados da liga
 let sb = null;             // cliente Supabase
 let user = null;           // usuário logado
+const viaLink = /[#&]access_token=/.test(location.hash) && /[#&]type=(magiclink|signup|recovery|invite)/.test(location.hash);   // chegou pelo link do e-mail
+const erroVolta = /[#&?]error(_code|_description)?=/.test(location.hash + location.search);   // link vencido ou login do Google cancelado
 const isEditor = () => !!user && EDITORS.includes((user.email || "").toLowerCase());
 const app = document.getElementById("app");
 const params = new URLSearchParams(location.search);
@@ -234,7 +236,7 @@ function chrome(inner) {
 function editorBar() {
   if (!user) return "";
   if (!isEditor()) return `<div class="bar" style="background:rgba(227,38,59,.12);border-color:rgba(227,38,59,.4)">Você entrou como ${esc(user.email)}, mas este e-mail não tem permissão para editar.</div>`;
-  return `<div class="bar"><span>Modo edição ativo: ${esc(user.email)}. Para lançar um resultado, abra Partidas e toque no confronto.</span><span class="acts"><a class="btn sm" href="#/partidas">Lançar resultado</a><a class="btn ghost sm" href="#/duelo">Telas da live</a><button class="btn ghost sm" id="history">Histórico</button></span></div>`;
+  return `<div class="bar"><span>Modo edição ativo: ${esc(user.email)}. Para lançar um resultado, abra Partidas e toque no confronto.</span><span class="acts"><a class="btn sm" href="#/partidas">Lançar resultado</a><a class="btn ghost sm" href="#/duelo">Telas da live</a><button class="btn ghost sm" id="history">Histórico</button><button class="btn ghost sm" id="senha">${user.user_metadata?.tem_senha ? "Trocar senha" : "Criar senha"}</button></span></div>`;
 }
 
 /* ============ Telas ============ */
@@ -677,6 +679,7 @@ app.addEventListener("click", async (e) => {
   if (!t) return;
   if (t.dataset.n) return nov.clique(t);
   if (t.id === "login") return loginDialog();
+  if (t.id === "senha") return senhaDialog();
   if (t.id === "logout") { await sb.auth.signOut(); user = null; toast("Você saiu."); return render(); }
   if (t.dataset.div) { duelDiv = +t.dataset.div; return render(); }
   if (t.dataset.pdiv) { partDiv = +t.dataset.pdiv; render(); const c = currentRound(partDiv); if (c) document.getElementById(`r${partDiv}-${c}`)?.scrollIntoView({ block: "start" }); return; }
@@ -710,24 +713,97 @@ app.addEventListener("input", (e) => {
   }
 });
 
-function loginDialog() {
+const ERROS = {
+  invalid_credentials: "E-mail ou senha errados. Se você ainda não criou a senha, toque em “Primeiro acesso ou esqueci a senha”.",
+  weak_password: "Senha fraca. Use pelo menos 8 caracteres, com letras e números.",
+  same_password: "Essa já é a sua senha atual. Escolha outra.",
+  over_request_rate_limit: "Muitas tentativas seguidas. Espere alguns minutos.",
+  over_email_send_rate_limit: "Muitos e-mails enviados. Espere alguns minutos e tente de novo.",
+  reauthentication_needed: "Por segurança, saia, entre de novo pelo link do e-mail e crie a senha em seguida.",
+  session_not_found: "Seu acesso venceu. Saia e entre de novo.",
+};
+const erroAuth = (e) => ERROS[e.code] || "Não deu certo: " + e.message;
+const voltaPara = () => location.origin + location.pathname;
+
+function caixa(titulo, corpo) {
   const modal = document.createElement("div");
   modal.className = "modal";
-  modal.innerHTML = `<div class="modal-box" style="width:min(440px,100%)"><div class="modal-h"><h3>Entrar para editar</h3><button class="x" aria-label="Fechar">×</button></div>
-    <form class="modal-b" id="lf"><p class="mini" style="margin-top:0">Digite o seu e-mail de organizador. Você vai receber um link de acesso — é só tocar nele para entrar. Sem senha.</p>
-    <label class="f" for="em">E-mail</label><input class="input" id="em" type="email" required autocomplete="email" placeholder="seuemail@gmail.com">
-    <button class="btn" style="width:100%;margin-top:14px">Enviar link de acesso</button><p class="mini" id="lmsg"></p></form></div>`;
+  modal.innerHTML = `<div class="modal-box" style="width:min(440px,100%)"><div class="modal-h"><h3>${titulo}</h3><button class="x" aria-label="Fechar">×</button></div>${corpo}</div>`;
   document.body.appendChild(modal);
   const close = () => modal.remove();
   $(".x", modal).onclick = close;
-  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
-  $("#lf", modal).onsubmit = async (e) => {
-    e.preventDefault();
+  modal.addEventListener("mousedown", (e) => { if (e.target === modal) close(); });
+  return { modal, close };
+}
+
+// O botão do Google só aparece quando o Google está ligado no Supabase.
+const googleLigado = () => fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
+  .then((r) => r.json()).then((c) => !!c.external?.google).catch(() => false);
+
+function loginDialog() {
+  const { modal, close } = caixa("Entrar para editar", `<form class="modal-b" id="lf">
+    <div id="gbox" hidden><button type="button" class="btn ghost" id="lg" style="width:100%">Entrar com o Google</button><p class="mini" style="text-align:center">ou com e-mail e senha</p></div>
+    <label class="f" for="em">E-mail</label><input class="input" id="em" type="email" required autocomplete="username" placeholder="seuemail@gmail.com">
+    <label class="f" for="pw" style="margin-top:12px">Senha</label><input class="input" id="pw" type="password" required autocomplete="current-password">
+    <button class="btn" id="lok" style="width:100%;margin-top:14px">Entrar</button>
+    <button type="button" class="btn ghost sm" id="ll" style="width:100%;margin-top:10px">Primeiro acesso ou esqueci a senha</button>
+    <p class="mini" id="lmsg" role="status"></p></form>`);
+  const diz = (m) => { $("#lmsg", modal).textContent = m; };
+  const emailOk = () => {
     const email = $("#em", modal).value.trim().toLowerCase();
-    if (!EDITORS.includes(email)) { $("#lmsg", modal).textContent = "Esse e-mail não está na lista de organizadores."; return; }
-    if (!sb) { $("#lmsg", modal).textContent = "Sem conexão com o servidor. Tente de novo."; return; }
-    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
-    $("#lmsg", modal).textContent = error ? "Erro: " + error.message : "Pronto! Abra o seu e-mail e toque no link para entrar.";
+    if (!email) return diz("Digite o seu e-mail primeiro."), null;
+    if (!EDITORS.includes(email)) return diz("Esse e-mail não está na lista de organizadores."), null;
+    if (!sb) return diz("Sem conexão com o servidor. Recarregue a página."), null;
+    return email;
+  };
+  const ocupado = async (botao, fn) => {
+    botao.disabled = true;
+    try { await fn(); } catch (e) { console.error(e); diz("Sem conexão com o servidor. Tente de novo."); }
+    botao.disabled = false;
+  };
+  googleLigado().then((on) => { $("#gbox", modal).hidden = !on; });
+  $("#lg", modal).onclick = (e) => ocupado(e.currentTarget, async () => {
+    if (!sb) return diz("Sem conexão com o servidor. Recarregue a página.");
+    const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: voltaPara(), queryParams: { prompt: "select_account" } } });
+    if (error) diz(erroAuth(error));
+  });
+  $("#lf", modal).onsubmit = (e) => {
+    e.preventDefault();
+    const email = emailOk(); if (!email) return;
+    ocupado($("#lok", modal), async () => {
+      const { data, error } = await sb.auth.signInWithPassword({ email, password: $("#pw", modal).value });
+      if (error) return diz(erroAuth(error));
+      user = data.user; close(); render(); toast("Você entrou!");
+    });
+  };
+  $("#ll", modal).onclick = (e) => {
+    const email = emailOk(); if (!email) return;
+    ocupado(e.currentTarget, async () => {
+      const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: voltaPara() } });
+      diz(error ? erroAuth(error) : "Pronto! Abra o link que chegou no seu e-mail. O site vai pedir para você criar a senha.");
+    });
+  };
+}
+
+function senhaDialog() {
+  if (!isEditor()) return;
+  const { modal, close } = caixa(user.user_metadata?.tem_senha ? "Trocar senha" : "Criar senha", `<form class="modal-b" id="sf">
+    <p class="mini" style="margin-top:0">Da próxima vez, é só entrar com o seu e-mail e esta senha. Ela é só sua: não use a mesma senha do e-mail.</p>
+    <input type="email" value="${esc(user.email)}" autocomplete="username" readonly hidden>
+    <label class="f" for="p1">Nova senha (8 caracteres ou mais)</label><input class="input" id="p1" type="password" required minlength="8" autocomplete="new-password">
+    <label class="f" for="p2" style="margin-top:12px">Repita a senha</label><input class="input" id="p2" type="password" required minlength="8" autocomplete="new-password">
+    <button class="btn" id="sok" style="width:100%;margin-top:14px">Salvar senha</button><p class="mini" id="smsg" role="status"></p></form>`);
+  $("#sf", modal).onsubmit = async (e) => {
+    e.preventDefault();
+    const msg = $("#smsg", modal), senha = $("#p1", modal).value;
+    if (senha !== $("#p2", modal).value) { msg.textContent = "As duas senhas estão diferentes."; return; }
+    $("#sok", modal).disabled = true;
+    try {
+      const { data, error } = await sb.auth.updateUser({ password: senha, data: { tem_senha: true } });
+      if (error) msg.textContent = erroAuth(error);
+      else { user = data.user; close(); render(); toast("Senha salva!"); }
+    } catch (err) { console.error(err); msg.textContent = "Sem conexão com o servidor. Tente de novo."; }
+    $("#sok", modal).disabled = false;
   };
 }
 
@@ -739,6 +815,8 @@ const nov = criarNovidades({ S: () => state, sb: () => sb, isEditor, esc, $, ava
   await loadSupabase();
   await loadData();
   render();
+  if (!OVERLAY && viaLink && isEditor()) senhaDialog();
+  if (!OVERLAY && erroVolta && !user) toast("O login não foi concluído. Tente de novo.");
   if (!OVERLAY) nov.carregar();
   // atualiza sozinho: a cada 5 s na transmissão, a cada 60 s no site
   setInterval(async () => {

@@ -1,5 +1,5 @@
 // Página inicial: placares, jogo da rodada, classificação, agenda e destaques.
-import * as C from "./calc.js?v=10";
+import * as C from "./calc.js?v=11";
 
 export function viewInicio({ S, esc, P, avatar, purl, pid2q, fmtDate, todayISO, standings, zone, latest, upcoming, whenText, roundStar, currentRound, nov }) {
   const nick = (id) => esc(P(id).nick), conf = (m) => `#/rivalidade?a=${pid2q(m.p1)}&b=${pid2q(m.p2)}`;
